@@ -203,5 +203,14 @@
   "cardSizeWidthIncrease": "Aumentar el ancho",
   "cardSizeHeightDecrease": "Reducir el alto",
   "cardSizeHeightIncrease": "Aumentar el alto",
-  "cardSizeNotFit": "El tamaño elegido ya no cabe. Ajústalo y guarda de nuevo."
+  "cardSizeNotFit": "El tamaño elegido ya no cabe. Ajústalo y guarda de nuevo.",
+  "boardPrint": "Imprimir",
+  "boardSharePdf": "Compartir PDF",
+  "pdfPreparing": "Preparando el PDF…",
+  "pdfEmptyBoard": "Este tablero todavía no tiene tarjetas. Añade una tarjeta antes de generar el PDF.",
+  "pdfFailed": "No se pudo generar el PDF. Vuelve a intentarlo.",
+  "pdfMissingTitle": "Faltan pictogramas",
+  "pdfMissingMessage": "{count, plural, =1{No se pudo descargar 1 pictograma. Revisa la conexión. Si continúas, esa tarjeta saldrá sin la imagen.} other{No se pudieron descargar {count} pictogramas. Revisa la conexión. Si continúas, esas tarjetas saldrán sin las imágenes.}}",
+  "pdfMissingContinue": "Continuar de todos modos",
+  "creditsLicenses": "Licencias"
 }

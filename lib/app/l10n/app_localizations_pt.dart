@@ -660,4 +660,41 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get cardSizeNotFit =>
       'O tamanho escolhido não cabe mais. Ajuste e salve de novo.';
+
+  @override
+  String get boardPrint => 'Imprimir';
+
+  @override
+  String get boardSharePdf => 'Compartilhar PDF';
+
+  @override
+  String get pdfPreparing => 'Preparando o PDF…';
+
+  @override
+  String get pdfEmptyBoard =>
+      'Esta prancha ainda não tem cards. Adicione um card antes de gerar o PDF.';
+
+  @override
+  String get pdfFailed => 'Não foi possível gerar o PDF. Tente novamente.';
+
+  @override
+  String get pdfMissingTitle => 'Faltam pictogramas';
+
+  @override
+  String pdfMissingMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Não foi possível baixar $count pictogramas. Verifique a internet. Se continuar, esses cards sairão sem as figuras.',
+      one: 'Não foi possível baixar 1 pictograma. Verifique a internet. Se continuar, esse card sairá sem a figura.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pdfMissingContinue => 'Continuar mesmo assim';
+
+  @override
+  String get creditsLicenses => 'Licenças';
 }

@@ -1197,6 +1197,60 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'O tamanho escolhido não cabe mais. Ajuste e salve de novo.'**
   String get cardSizeNotFit;
+
+  /// No description provided for @boardPrint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imprimir'**
+  String get boardPrint;
+
+  /// No description provided for @boardSharePdf.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhar PDF'**
+  String get boardSharePdf;
+
+  /// No description provided for @pdfPreparing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preparando o PDF…'**
+  String get pdfPreparing;
+
+  /// No description provided for @pdfEmptyBoard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta prancha ainda não tem cards. Adicione um card antes de gerar o PDF.'**
+  String get pdfEmptyBoard;
+
+  /// No description provided for @pdfFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível gerar o PDF. Tente novamente.'**
+  String get pdfFailed;
+
+  /// No description provided for @pdfMissingTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Faltam pictogramas'**
+  String get pdfMissingTitle;
+
+  /// No description provided for @pdfMissingMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Não foi possível baixar 1 pictograma. Verifique a internet. Se continuar, esse card sairá sem a figura.} other{Não foi possível baixar {count} pictogramas. Verifique a internet. Se continuar, esses cards sairão sem as figuras.}}'**
+  String pdfMissingMessage(int count);
+
+  /// No description provided for @pdfMissingContinue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar mesmo assim'**
+  String get pdfMissingContinue;
+
+  /// No description provided for @creditsLicenses.
+  ///
+  /// In pt, this message translates to:
+  /// **'Licenças'**
+  String get creditsLicenses;
 }
 
 class _AppLocalizationsDelegate

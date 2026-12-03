@@ -1,0 +1,125 @@
+import 'package:flutter/material.dart';
+import 'package:prifono_caa/app/app_scope.dart';
+import 'package:prifono_caa/app/l10n/app_localizations.dart';
+import 'package:prifono_caa/features/board_pdf/domain/arasaac_footer.dart';
+import 'package:prifono_caa/features/board_pdf/domain/printable_text.dart';
+import 'package:prifono_caa/features/board_pdf/domain/sheet_geometry.dart';
+import 'package:prifono_caa/features/board_pdf/presentation/board_sheet_assembler.dart';
+import 'package:prifono_caa/features/boards/domain/board.dart';
+
+enum BoardPdfTarget { printer, share }
+
+/// Monta o PDF de [board] e entrega à impressão ou ao compartilhamento do
+/// sistema (ADR-053).
+///
+/// [onPrepared] é chamado quando o preparo terminou e a janela do sistema vai
+/// abrir. [origin] posiciona o compartilhamento no iPad.
+///
+/// Se a edição travar durante o preparo (segundo plano ou inatividade), nada
+/// mais é aberto.
+Future<void> exportBoardPdf(
+  BuildContext context,
+  Board board, {
+  required BoardPdfTarget target,
+  required VoidCallback onPrepared,
+  Rect? origin,
+}) async {
+  // Capturados ANTES dos awaits.
+  final scope = AppScope.of(context);
+  final l10n = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+
+  void say(String text) {
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  try {
+    final cards = await scope.boards.listCards(board.id);
+    if (cards.isEmpty) {
+      say(l10n.pdfEmptyBoard);
+      return;
+    }
+    say(l10n.pdfPreparing);
+    final assembled = await BoardSheetAssembler(
+      scope.symbolImages,
+    ).assemble(board, cards);
+    if (!context.mounted || !scope.editMode.isEditing) return;
+    if (assembled.missingImages > 0) {
+      messenger.hideCurrentSnackBar();
+      final proceed = await _confirmMissing(context, assembled.missingImages);
+      if (!proceed || !scope.editMode.isEditing) return;
+    }
+
+    final bytes = await scope.pdfRenderer.render(
+      assembled.sheet,
+      footerLines: arasaacFooterLines(
+        official: l10n.creditsArasaacOfficial,
+        localized: l10n.creditsArasaacBody,
+        terms: l10n.creditsArasaacTerms,
+      ),
+    );
+    if (!scope.editMode.isEditing) return;
+
+    messenger.hideCurrentSnackBar();
+    onPrepared();
+    final fileName = pdfFileName(board.name);
+    switch (target) {
+      case BoardPdfTarget.printer:
+        await scope.pdfOutput.printPdf(
+          bytes: bytes,
+          // Nome do trabalho de impressão, sem a extensão.
+          name: fileName.substring(0, fileName.length - '.pdf'.length),
+          landscape: sheetIsLandscape(
+            columns: board.gridColumns,
+            rows: board.gridRows,
+          ),
+        );
+      case BoardPdfTarget.share:
+        await scope.pdfOutput.sharePdf(
+          bytes: bytes,
+          fileName: fileName,
+          origin: origin,
+        );
+    }
+  } on Exception catch (error) {
+    debugPrint('Falha ao gerar o PDF: $error');
+    say(l10n.pdfFailed);
+  }
+}
+
+/// Faltam figuras: o usuário decide se quer o PDF assim mesmo.
+Future<bool> _confirmMissing(BuildContext context, int count) async {
+  final answer = await showDialog<bool>(
+    context: context,
+    builder: (context) => _MissingImagesDialog(count: count),
+  );
+  return answer ?? false;
+}
+
+class _MissingImagesDialog extends StatelessWidget {
+  const _MissingImagesDialog({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      scrollable: true,
+      title: Text(l10n.pdfMissingTitle),
+      content: Text(l10n.pdfMissingMessage(count)),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(l10n.commonCancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(l10n.pdfMissingContinue),
+        ),
+      ],
+    );
+  }
+}

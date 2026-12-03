@@ -203,5 +203,14 @@
   "cardSizeWidthIncrease": "Increase width",
   "cardSizeHeightDecrease": "Decrease height",
   "cardSizeHeightIncrease": "Increase height",
-  "cardSizeNotFit": "The chosen size no longer fits. Adjust it and save again."
+  "cardSizeNotFit": "The chosen size no longer fits. Adjust it and save again.",
+  "boardPrint": "Print",
+  "boardSharePdf": "Share PDF",
+  "pdfPreparing": "Preparing the PDF…",
+  "pdfEmptyBoard": "This board has no cards yet. Add a card before creating the PDF.",
+  "pdfFailed": "Couldn’t create the PDF. Please try again.",
+  "pdfMissingTitle": "Missing pictograms",
+  "pdfMissingMessage": "{count, plural, =1{Couldn’t download 1 pictogram. Check your connection. If you continue, that card will have no picture.} other{Couldn’t download {count} pictograms. Check your connection. If you continue, those cards will have no pictures.}}",
+  "pdfMissingContinue": "Continue anyway",
+  "creditsLicenses": "Licenses"
 }

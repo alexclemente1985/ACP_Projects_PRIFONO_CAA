@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:prifono_caa/app/app_scope.dart';
 import 'package:prifono_caa/app/l10n/app_localizations.dart';
+import 'package:prifono_caa/features/board_pdf/presentation/board_pdf_export.dart';
 import 'package:prifono_caa/features/boards/domain/board.dart';
 import 'package:prifono_caa/features/boards/domain/board_capacity.dart';
 import 'package:prifono_caa/features/boards/presentation/board_form_dialog.dart';
@@ -10,7 +11,7 @@ import 'package:prifono_caa/features/editing/presentation/edit_lock_button.dart'
 import 'package:prifono_caa/features/editing/presentation/edit_lock_on_background.dart';
 import 'package:prifono_caa/features/settings/presentation/settings_page.dart';
 
-enum _BoardAction { edit, delete }
+enum _BoardAction { edit, printPdf, sharePdf, delete }
 
 /// Tela inicial: lista de pranchas.
 class BoardsListPage extends StatefulWidget {
@@ -25,6 +26,9 @@ class _BoardsListPageState extends State<BoardsListPage> {
   // no initState; dependOn... não poderia.
   late final BoardsController _controller =
       BoardsController(AppScope.of(context).boards);
+
+  /// Há um PDF sendo preparado: outro pedido é ignorado.
+  bool _preparingPdf = false;
 
   @override
   void initState() {
@@ -95,6 +99,34 @@ class _BoardsListPageState extends State<BoardsListPage> {
     );
     if (confirmed != true) return;
     await _run(() => _controller.delete(board.id));
+  }
+
+  /// Um PDF por vez: dois toques seguidos não abrem duas janelas do sistema.
+  /// A trava é solta quando o preparo termina, sem depender de a janela do
+  /// sistema avisar que fechou.
+  Future<void> _exportPdf(
+    Board board,
+    BoardPdfTarget target,
+    Rect? origin,
+  ) async {
+    if (_preparingPdf) return;
+    _preparingPdf = true;
+    var prepared = false;
+    try {
+      await exportBoardPdf(
+        context,
+        board,
+        target: target,
+        origin: origin,
+        onPrepared: () {
+          prepared = true;
+          _preparingPdf = false;
+        },
+      );
+    } finally {
+      // Se o preparo terminou, a trava pode já ser de um pedido novo.
+      if (!prepared) _preparingPdf = false;
+    }
   }
 
   void _open(Board board) {
@@ -191,6 +223,8 @@ class _BoardsListPageState extends State<BoardsListPage> {
                       editing: editing,
                       onOpen: () => _open(board),
                       onEdit: () => _edit(board),
+                      onPdf: (target, origin) =>
+                          _exportPdf(board, target, origin),
                       onDelete: () => _delete(board),
                     );
                   },
@@ -209,16 +243,25 @@ class _BoardTile extends StatelessWidget {
     required this.editing,
     required this.onOpen,
     required this.onEdit,
+    required this.onPdf,
     required this.onDelete,
   });
 
   final Board board;
 
-  /// Só no modo de edição aparece o menu de editar e excluir.
+  /// Só no modo de edição aparece o menu da prancha.
   final bool editing;
   final VoidCallback onOpen;
   final VoidCallback onEdit;
+  final void Function(BoardPdfTarget target, Rect? origin) onPdf;
   final VoidCallback onDelete;
+
+  /// Área do item na tela: o iPad abre o compartilhamento a partir dela.
+  static Rect? _areaOf(BuildContext context) {
+    final box = context.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return null;
+    return box.localToGlobal(Offset.zero) & box.size;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -240,6 +283,10 @@ class _BoardTile extends StatelessWidget {
                   switch (action) {
                     case _BoardAction.edit:
                       onEdit();
+                    case _BoardAction.printPdf:
+                      onPdf(BoardPdfTarget.printer, _areaOf(context));
+                    case _BoardAction.sharePdf:
+                      onPdf(BoardPdfTarget.share, _areaOf(context));
                     case _BoardAction.delete:
                       onDelete();
                   }
@@ -248,6 +295,14 @@ class _BoardTile extends StatelessWidget {
                   PopupMenuItem(
                     value: _BoardAction.edit,
                     child: Text(l10n.boardEdit),
+                  ),
+                  PopupMenuItem(
+                    value: _BoardAction.printPdf,
+                    child: Text(l10n.boardPrint),
+                  ),
+                  PopupMenuItem(
+                    value: _BoardAction.sharePdf,
+                    child: Text(l10n.boardSharePdf),
                   ),
                   PopupMenuItem(
                     value: _BoardAction.delete,

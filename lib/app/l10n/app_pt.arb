@@ -352,5 +352,21 @@
   "cardSizeWidthIncrease": "Aumentar a largura",
   "cardSizeHeightDecrease": "Diminuir a altura",
   "cardSizeHeightIncrease": "Aumentar a altura",
-  "cardSizeNotFit": "O tamanho escolhido não cabe mais. Ajuste e salve de novo."
+  "cardSizeNotFit": "O tamanho escolhido não cabe mais. Ajuste e salve de novo.",
+  "boardPrint": "Imprimir",
+  "boardSharePdf": "Compartilhar PDF",
+  "pdfPreparing": "Preparando o PDF…",
+  "pdfEmptyBoard": "Esta prancha ainda não tem cards. Adicione um card antes de gerar o PDF.",
+  "pdfFailed": "Não foi possível gerar o PDF. Tente novamente.",
+  "pdfMissingTitle": "Faltam pictogramas",
+  "pdfMissingMessage": "{count, plural, =1{Não foi possível baixar 1 pictograma. Verifique a internet. Se continuar, esse card sairá sem a figura.} other{Não foi possível baixar {count} pictogramas. Verifique a internet. Se continuar, esses cards sairão sem as figuras.}}",
+  "@pdfMissingMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfMissingContinue": "Continuar mesmo assim",
+  "creditsLicenses": "Licenças"
 }

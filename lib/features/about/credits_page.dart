@@ -64,6 +64,15 @@ class CreditsPage extends StatelessWidget {
                     title: l10n.aboutPolicyTitle,
                     paragraphs: [l10n.aboutPolicyBody, privacyPolicyUrl],
                   ),
+                  const SizedBox(height: 16),
+                  // Licenças dos pacotes e da fonte do PDF (ADR-053).
+                  OutlinedButton(
+                    onPressed: () => showLicensePage(
+                      context: context,
+                      applicationName: l10n.appName,
+                    ),
+                    child: Text(l10n.creditsLicenses),
+                  ),
                 ],
               ),
             ),

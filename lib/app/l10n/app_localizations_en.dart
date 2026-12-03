@@ -657,4 +657,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cardSizeNotFit =>
       'The chosen size no longer fits. Adjust it and save again.';
+
+  @override
+  String get boardPrint => 'Print';
+
+  @override
+  String get boardSharePdf => 'Share PDF';
+
+  @override
+  String get pdfPreparing => 'Preparing the PDF…';
+
+  @override
+  String get pdfEmptyBoard =>
+      'This board has no cards yet. Add a card before creating the PDF.';
+
+  @override
+  String get pdfFailed => 'Couldn’t create the PDF. Please try again.';
+
+  @override
+  String get pdfMissingTitle => 'Missing pictograms';
+
+  @override
+  String pdfMissingMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Couldn’t download $count pictograms. Check your connection. If you continue, those cards will have no pictures.',
+      one: 'Couldn’t download 1 pictogram. Check your connection. If you continue, that card will have no picture.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pdfMissingContinue => 'Continue anyway';
+
+  @override
+  String get creditsLicenses => 'Licenses';
 }

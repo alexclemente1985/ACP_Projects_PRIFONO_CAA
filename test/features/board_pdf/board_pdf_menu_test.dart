@@ -1,0 +1,287 @@
+import 'dart:async';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter/foundation.dart' show LicenseRegistry;
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:prifono_caa/app/app.dart';
+import 'package:prifono_caa/app/app_scope.dart';
+import 'package:prifono_caa/app/l10n/app_localizations.dart';
+import 'package:prifono_caa/features/about/credits_page.dart';
+import 'package:prifono_caa/features/board_pdf/domain/board_pdf_output.dart';
+import 'package:prifono_caa/features/board_pdf/domain/board_pdf_renderer.dart';
+import 'package:prifono_caa/features/board_pdf/domain/board_sheet.dart';
+import 'package:prifono_caa/features/boards/data/in_memory_board_repository.dart';
+import 'package:prifono_caa/features/boards/domain/board_card.dart';
+import 'package:prifono_caa/features/editing/presentation/edit_mode_controller.dart';
+import 'package:prifono_caa/features/settings/settings_controller.dart';
+import 'package:prifono_caa/features/symbols/data/arasaac_provider.dart';
+import 'package:prifono_caa/features/symbols/data/symbol_image_store.dart';
+import 'package:prifono_caa/features/symbols/domain/symbol_ref.dart';
+
+import '../../support/unlock_edit_mode.dart';
+
+class _FakeOutput implements BoardPdfOutput {
+  final List<({String name, bool landscape})> printed = [];
+  final List<({String fileName, Rect? origin})> shared = [];
+
+  @override
+  Future<bool> printPdf({
+    required Uint8List bytes,
+    required String name,
+    required bool landscape,
+  }) async {
+    printed.add((name: name, landscape: landscape));
+    return true;
+  }
+
+  @override
+  Future<bool> sharePdf({
+    required Uint8List bytes,
+    required String fileName,
+    Rect? origin,
+  }) async {
+    shared.add((fileName: fileName, origin: origin));
+    return true;
+  }
+}
+
+class _FakeRenderer implements BoardPdfRenderer {
+  final List<BoardSheet> sheets = [];
+  List<String> footer = const [];
+
+  /// Preenchido = o desenho fica preso até o teste soltar.
+  Completer<void>? gate;
+  Exception? failure;
+
+  @override
+  Future<Uint8List> render(
+    BoardSheet sheet, {
+    required List<String> footerLines,
+  }) async {
+    sheets.add(sheet);
+    footer = footerLines;
+    final pending = gate;
+    if (pending != null) await pending.future;
+    final error = failure;
+    if (error != null) throw error;
+    return Uint8List.fromList([1, 2, 3]);
+  }
+}
+
+class _App {
+  final _FakeOutput output = _FakeOutput();
+  final _FakeRenderer renderer = _FakeRenderer();
+  final EditModeController editMode = EditModeController();
+}
+
+/// Sobe o app com a prancha "Casa" (4 × 3) e já em modo de edição. A rede das
+/// imagens está sempre fora do ar.
+Future<_App> _pumpApp(
+  WidgetTester tester, {
+  List<CardContent> cards = const [CardContent(label: 'Água')],
+}) async {
+  final app = _App();
+  final repository = InMemoryBoardRepository();
+  final board = await repository.createBoard(name: 'Casa', gridRows: 3);
+  for (final card in cards) {
+    await repository.addCard(board.id, card);
+  }
+  final provider = ArasaacProvider(
+    client: MockClient((_) async => http.Response('[]', 404)),
+  );
+  final root = Directory.systemTemp.createTempSync('privox_pdf_');
+  addTearDown(() => root.deleteSync(recursive: true));
+
+  await tester.pumpWidget(
+    AppScope(
+      settings: SettingsController(),
+      boards: repository,
+      symbols: provider,
+      symbolImages: SymbolImageStore(
+        root: root,
+        provider: provider,
+        client: MockClient((_) async => throw http.ClientException('sem rede')),
+      ),
+      editMode: app.editMode,
+      pdfRenderer: app.renderer,
+      pdfOutput: app.output,
+      child: const PrifonoApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  await unlockEditMode(tester);
+  return app;
+}
+
+Future<void> _choose(WidgetTester tester, String item) async {
+  await tester.tap(find.byTooltip('Mais opções de Casa'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(item));
+  await tester.pumpAndSettle();
+}
+
+const _waterWithPicture = CardContent(
+  label: 'Água',
+  symbol: SymbolRef(source: SymbolRef.arasaac, id: '2265'),
+);
+
+void main() {
+  group('menu da prancha: PDF', () {
+    testWidgets('oferece imprimir e compartilhar entre editar e excluir', (
+      tester,
+    ) async {
+      await _pumpApp(tester);
+
+      await tester.tap(find.byTooltip('Mais opções de Casa'));
+      await tester.pumpAndSettle();
+
+      final tops = [
+        for (final item in ['Editar', 'Imprimir', 'Compartilhar PDF', 'Excluir'])
+          tester.getTopLeft(find.text(item)).dy,
+      ];
+      expect(tops, orderedEquals([...tops]..sort()));
+    });
+
+    testWidgets('imprimir usa o nome, a orientação e o rodapé de licença', (
+      tester,
+    ) async {
+      final app = await _pumpApp(tester);
+
+      await _choose(tester, 'Imprimir');
+
+      expect(app.output.printed, [(name: 'Casa', landscape: true)]);
+      expect(app.output.shared, isEmpty);
+      expect(app.renderer.sheets.single.cells.single.label, 'Água');
+      expect(app.renderer.footer.join(' '), contains('Sergio Palao'));
+      expect(app.renderer.footer.join(' '), contains('CC BY-NC-SA'));
+    });
+
+    testWidgets('compartilhar entrega o arquivo .pdf', (tester) async {
+      final app = await _pumpApp(tester);
+
+      await _choose(tester, 'Compartilhar PDF');
+
+      expect(app.output.shared.single.fileName, 'Casa.pdf');
+      expect(app.output.shared.single.origin, isNotNull);
+      expect(app.output.printed, isEmpty);
+    });
+
+    testWidgets('prancha sem cards: avisa e não gera', (tester) async {
+      final app = await _pumpApp(tester, cards: const []);
+
+      await _choose(tester, 'Imprimir');
+
+      expect(
+        find.textContaining('Esta prancha ainda não tem cards'),
+        findsOneWidget,
+      );
+      expect(app.renderer.sheets, isEmpty);
+      expect(app.output.printed, isEmpty);
+    });
+
+    testWidgets('falta pictograma: pergunta, e Cancelar não gera nada', (
+      tester,
+    ) async {
+      final app = await _pumpApp(tester, cards: const [_waterWithPicture]);
+
+      await _choose(tester, 'Imprimir');
+      expect(find.text('Faltam pictogramas'), findsOneWidget);
+
+      await tester.tap(find.text('Cancelar'));
+      await tester.pumpAndSettle();
+
+      expect(app.renderer.sheets, isEmpty);
+      expect(app.output.printed, isEmpty);
+    });
+
+    testWidgets('falta pictograma: continuar gera sem a figura', (
+      tester,
+    ) async {
+      final app = await _pumpApp(tester, cards: const [_waterWithPicture]);
+
+      await _choose(tester, 'Imprimir');
+      await tester.tap(find.text('Continuar mesmo assim'));
+      await tester.pumpAndSettle();
+
+      expect(app.renderer.sheets.single.cells.single.image, isNull);
+      expect(app.output.printed, hasLength(1));
+    });
+
+    testWidgets('falha ao gerar mostra aviso e permite tentar de novo', (
+      tester,
+    ) async {
+      final app = await _pumpApp(tester);
+      app.renderer.failure = Exception('sem fonte');
+
+      await _choose(tester, 'Imprimir');
+
+      expect(
+        find.text('Não foi possível gerar o PDF. Tente novamente.'),
+        findsOneWidget,
+      );
+      expect(app.output.printed, isEmpty);
+
+      app.renderer.failure = null;
+      await _choose(tester, 'Imprimir');
+
+      expect(app.output.printed, hasLength(1));
+    });
+
+    testWidgets('se a edição travar durante o preparo, nada é aberto', (
+      tester,
+    ) async {
+      final app = await _pumpApp(tester);
+      final gate = app.renderer.gate = Completer<void>();
+
+      await _choose(tester, 'Imprimir');
+      app.editMode.lock();
+      await tester.pumpAndSettle();
+      gate.complete();
+      await tester.pumpAndSettle();
+
+      expect(app.renderer.sheets, hasLength(1));
+      expect(app.output.printed, isEmpty);
+    });
+
+    testWidgets('um segundo pedido durante o preparo é ignorado', (
+      tester,
+    ) async {
+      final app = await _pumpApp(tester);
+      final gate = app.renderer.gate = Completer<void>();
+
+      await _choose(tester, 'Imprimir');
+      await _choose(tester, 'Compartilhar PDF');
+      gate.complete();
+      await tester.pumpAndSettle();
+
+      expect(app.renderer.sheets, hasLength(1));
+      expect(app.output.printed, hasLength(1));
+      expect(app.output.shared, isEmpty);
+    });
+  });
+
+  testWidgets('Sobre e créditos tem o botão Licenças', (tester) async {
+    // Sem os coletores do sistema: a lista de pacotes não é o que se testa.
+    LicenseRegistry.reset();
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('pt'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: CreditsPage(),
+      ),
+    );
+
+    await tester.ensureVisible(find.text('Licenças'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('Licenças'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.byType(LicensePage), findsOneWidget);
+  });
+}

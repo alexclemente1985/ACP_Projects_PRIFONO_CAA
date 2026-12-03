@@ -7,6 +7,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:prifono_caa/app/app.dart';
 import 'package:prifono_caa/app/app_scope.dart';
 import 'package:prifono_caa/core/db/app_database.dart';
+import 'package:prifono_caa/features/board_pdf/data/font_licenses.dart';
+import 'package:prifono_caa/features/board_pdf/data/printing_board_pdf_output.dart';
 import 'package:prifono_caa/features/boards/data/sqlite_board_repository.dart';
 import 'package:prifono_caa/features/settings/data/sqlite_settings_repository.dart';
 import 'package:prifono_caa/features/settings/domain/app_language.dart';
@@ -17,6 +19,8 @@ import 'package:prifono_caa/features/symbols/data/symbol_image_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // A fonte embutida no PDF aparece na tela de licenças (ADR-053).
+  registerFontLicenses();
 
   final database = await AppDatabase.open();
   // Sem escolha gravada, o idioma segue o aparelho (ADR-034).
@@ -51,6 +55,7 @@ Future<void> main() async {
       symbols: symbols,
       symbolImages: symbolImages,
       speech: speech,
+      pdfOutput: const PrintingBoardPdfOutput(),
       child: const PrifonoApp(),
     ),
   );

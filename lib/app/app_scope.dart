@@ -1,4 +1,8 @@
 import 'package:flutter/widgets.dart';
+import 'package:prifono_caa/features/board_pdf/data/asset_board_pdf_renderer.dart';
+import 'package:prifono_caa/features/board_pdf/data/silent_board_pdf_output.dart';
+import 'package:prifono_caa/features/board_pdf/domain/board_pdf_output.dart';
+import 'package:prifono_caa/features/board_pdf/domain/board_pdf_renderer.dart';
 import 'package:prifono_caa/features/boards/domain/board_repository.dart';
 import 'package:prifono_caa/features/editing/presentation/edit_mode_controller.dart';
 import 'package:prifono_caa/features/sentence/presentation/sentence_controller.dart';
@@ -22,6 +26,8 @@ class AppScope extends InheritedWidget {
     required this.symbolImages,
     required super.child,
     this.speech = const SilentSpeechService(),
+    this.pdfRenderer = const AssetBoardPdfRenderer(),
+    this.pdfOutput = const SilentBoardPdfOutput(),
     SentenceController? sentence,
     EditModeController? editMode,
     super.key,
@@ -36,6 +42,13 @@ class AppScope extends InheritedWidget {
   /// Voz do app. O padrão é silencioso (testes não precisam passar nada);
   /// o `main.dart` entrega a voz real (ADR-033).
   final SpeechService speech;
+
+  /// Quem desenha o PDF das pranchas (E8-2, ADR-053).
+  final BoardPdfRenderer pdfRenderer;
+
+  /// Para onde o PDF vai. O padrão não faz nada; o `main.dart` entrega a
+  /// impressão e o compartilhamento do sistema.
+  final BoardPdfOutput pdfOutput;
 
   /// Frase em montagem (E5-2). Vive aqui para sobreviver à navegação entre
   /// pranchas. Se ninguém passar uma, o escopo cria a sua: o `AppScope` é
@@ -60,6 +73,8 @@ class AppScope extends InheritedWidget {
         symbols != oldWidget.symbols ||
         symbolImages != oldWidget.symbolImages ||
         speech != oldWidget.speech ||
+        pdfRenderer != oldWidget.pdfRenderer ||
+        pdfOutput != oldWidget.pdfOutput ||
         sentence != oldWidget.sentence ||
         editMode != oldWidget.editMode;
   }
