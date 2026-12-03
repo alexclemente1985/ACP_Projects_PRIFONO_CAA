@@ -42,6 +42,8 @@ dependencies:
   http: ^1.6.0
   path_provider: ^2.1.6
   flutter_tts: ^4.2.5
+  pdf: ^3.13.1
+  printing: ^5.15.1
 
 dev_dependencies:
   flutter_test:
@@ -66,6 +68,12 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   generate: true
+
+  # Fonte embutida no PDF das pranchas (ADR-051). Licença em OFL.txt.
+  assets:
+    - assets/fonts/LiberationSans-Regular.ttf
+    - assets/fonts/LiberationSans-Bold.ttf
+    - assets/fonts/OFL.txt
 
   # To add assets to your application, add an assets section, like this:
   # assets:
