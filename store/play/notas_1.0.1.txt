@@ -1,0 +1,6 @@
+<pt-BR>
+Novidades desta versão:
+• Imprima uma prancha ou compartilhe em PDF.
+• Exporte pranchas para um arquivo e importe quando quiser.
+• Abertura do app mais suave, na cor do tema.
+</pt-BR>
