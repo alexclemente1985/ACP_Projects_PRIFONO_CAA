@@ -15,6 +15,9 @@ import 'package:prifono_caa/features/settings/presentation/settings_page.dart';
 
 enum _BoardAction { edit, printPdf, sharePdf, exportFile, delete }
 
+/// O menu "Arquivo de pranchas" do cabeçalho (ADR-054, E8-4).
+enum _FilesAction { importBoards, exportAll }
+
 /// Tela inicial: lista de pranchas.
 class BoardsListPage extends StatefulWidget {
   const BoardsListPage({super.key});
@@ -155,20 +158,18 @@ class _BoardsListPageState extends State<BoardsListPage> {
     );
   }
 
-  /// Exportar tudo e importar são pedidos nos Ajustes, mas rodam aqui: esta
-  /// tela está sempre na pilha e é ela que mostra a lista que muda.
-  Future<void> _openSettings() async {
-    final request = await Navigator.of(context).push(
-      MaterialPageRoute<SettingsRequest>(builder: (_) => const SettingsPage()),
+  void _openSettings() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const SettingsPage()),
     );
-    if (!mounted) return;
-    switch (request) {
-      case SettingsRequest.exportAllBoards:
-        await _exportFile(null);
-      case SettingsRequest.importBoards:
-        await _import();
-      case null:
-        break;
+  }
+
+  void _onFilesAction(_FilesAction action) {
+    switch (action) {
+      case _FilesAction.importBoards:
+        _import();
+      case _FilesAction.exportAll:
+        _exportFile(null);
     }
   }
 
@@ -197,6 +198,23 @@ class _BoardsListPageState extends State<BoardsListPage> {
       appBar: AppBar(
         title: Text(l10n.boardsTitle),
         actions: [
+          // Antes do cadeado: ele e os Ajustes continuam no mesmo canto.
+          if (editing)
+            PopupMenuButton<_FilesAction>(
+              tooltip: l10n.boardFilesSectionTitle,
+              icon: const Icon(Icons.import_export),
+              onSelected: _onFilesAction,
+              itemBuilder: (context) => [
+                PopupMenuItem(
+                  value: _FilesAction.importBoards,
+                  child: Text(l10n.boardFilesImport),
+                ),
+                PopupMenuItem(
+                  value: _FilesAction.exportAll,
+                  child: Text(l10n.boardFilesExportAll),
+                ),
+              ],
+            ),
           const EditLockButton(),
           IconButton(
             tooltip: l10n.settingsTitle,

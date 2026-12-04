@@ -142,6 +142,11 @@ Future<void> _openBigCardEditor(WidgetTester tester) async {
 final List<_Scenario> _scenarios = [
   _Scenario('lista de pranchas (uso)', (tester) async {}),
   _Scenario('lista de pranchas (edição)', unlockEditMode),
+  _Scenario('menu do arquivo de pranchas', (tester) async {
+    await unlockEditMode(tester);
+    await tester.tap(find.byTooltip('Arquivo de pranchas'));
+    await tester.pumpAndSettle();
+  }),
   _Scenario('prancha 4×3 (uso)', (tester) => _openBoard(tester, 'Casa')),
   _Scenario('prancha 4×3 (edição)', (tester) async {
     await _openBoard(tester, 'Casa');
@@ -189,15 +194,6 @@ final List<_Scenario> _scenarios = [
   }),
   _Scenario('ajustes (início)', _openSettings),
   _Scenario('ajustes (página inteira)', _openSettings, tall: true),
-  // Em edição aparecem os botões do arquivo de pranchas (E8-3, ADR-054).
-  _Scenario(
-    'ajustes em edição (página inteira)',
-    (tester) async {
-      await unlockEditMode(tester);
-      await _openSettings(tester);
-    },
-    tall: true,
-  ),
   _Scenario('sobre e créditos', (tester) async {
     await _openSettings(tester);
     await _scrollTo(tester, find.text('Sobre e créditos'));

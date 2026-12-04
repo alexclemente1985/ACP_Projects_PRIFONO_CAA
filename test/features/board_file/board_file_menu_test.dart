@@ -12,6 +12,7 @@ import 'package:prifono_caa/features/board_file/domain/board_file_io.dart';
 import 'package:prifono_caa/features/boards/data/in_memory_board_repository.dart';
 import 'package:prifono_caa/features/boards/domain/board_card.dart';
 import 'package:prifono_caa/features/boards/domain/new_board.dart';
+import 'package:prifono_caa/features/editing/presentation/edit_lock_button.dart';
 import 'package:prifono_caa/features/editing/presentation/edit_mode_controller.dart';
 import 'package:prifono_caa/features/settings/settings_controller.dart';
 import 'package:prifono_caa/features/symbols/data/arasaac_provider.dart';
@@ -61,17 +62,23 @@ class _App {
   }
 }
 
-/// Sobe o app com "Casa" (que abre "Comidas"), "Comidas" e "Parque". A rede
-/// das imagens está sempre fora do ar.
-Future<_App> _pumpApp(WidgetTester tester, {bool editing = true}) async {
+/// Sobe o app com "Casa" (que abre "Comidas"), "Comidas" e "Parque", ou sem
+/// pranchas (`seed: false`). A rede das imagens está sempre fora do ar.
+Future<_App> _pumpApp(
+  WidgetTester tester, {
+  bool editing = true,
+  bool seed = true,
+}) async {
   final app = _App();
-  final home = await app.boards.createBoard(name: 'Casa');
-  final food = await app.boards.createBoard(name: 'Comidas');
-  await app.boards.createBoard(name: 'Parque');
-  await app.boards.addCard(
-    home.id,
-    CardContent(label: 'Comer', linkBoardId: food.id),
-  );
+  if (seed) {
+    final home = await app.boards.createBoard(name: 'Casa');
+    final food = await app.boards.createBoard(name: 'Comidas');
+    await app.boards.createBoard(name: 'Parque');
+    await app.boards.addCard(
+      home.id,
+      CardContent(label: 'Comer', linkBoardId: food.id),
+    );
+  }
   final provider = ArasaacProvider(
     client: MockClient((_) async => http.Response('[]', 404)),
   );
@@ -108,11 +115,15 @@ Future<void> _openSettings(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> _fromSettings(WidgetTester tester, String button) async {
-  await _openSettings(tester);
-  await tester.ensureVisible(find.text(button));
+/// Abre o menu "Arquivo de pranchas" do cabeçalho.
+Future<void> _openFiles(WidgetTester tester) async {
+  await tester.tap(find.byTooltip('Arquivo de pranchas'));
   await tester.pumpAndSettle();
-  await tester.tap(find.text(button));
+}
+
+Future<void> _fromHeader(WidgetTester tester, String item) async {
+  await _openFiles(tester);
+  await tester.tap(find.text(item));
   await tester.pumpAndSettle();
 }
 
@@ -194,21 +205,10 @@ void main() {
       );
     });
 
-    testWidgets('em uso, os Ajustes não mostram exportar nem importar', (
-      tester,
-    ) async {
-      await _pumpApp(tester, editing: false);
-
-      await _openSettings(tester);
-
-      expect(find.text('Arquivo de pranchas'), findsNothing);
-      expect(find.text('Importar pranchas'), findsNothing);
-    });
-
-    testWidgets('Ajustes: exportar todas', (tester) async {
+    testWidgets('cabeçalho: exportar todas', (tester) async {
       final app = await _pumpApp(tester);
 
-      await _fromSettings(tester, 'Exportar todas as pranchas');
+      await _fromHeader(tester, 'Exportar todas as pranchas');
 
       final file = app.files.saved.single;
       expect(
@@ -219,12 +219,71 @@ void main() {
     });
   });
 
+  group('cabeçalho (E8-4)', () {
+    testWidgets('em uso, não há o botão do arquivo', (tester) async {
+      await _pumpApp(tester, editing: false);
+
+      expect(find.byTooltip('Arquivo de pranchas'), findsNothing);
+    });
+
+    testWidgets('em edição, fica antes do cadeado e dos Ajustes', (
+      tester,
+    ) async {
+      await _pumpApp(tester);
+
+      final lefts = [
+        for (final finder in [
+          find.byTooltip('Arquivo de pranchas'),
+          find.byType(EditLockButton),
+          find.byTooltip('Ajustes'),
+        ])
+          tester.getCenter(finder).dx,
+      ];
+      expect(lefts, orderedEquals([...lefts]..sort()));
+    });
+
+    testWidgets('o menu tem Importar e Exportar todas, nesta ordem', (
+      tester,
+    ) async {
+      await _pumpApp(tester);
+
+      await _openFiles(tester);
+
+      expect(
+        tester.getTopLeft(find.text('Importar pranchas')).dy,
+        lessThan(
+          tester.getTopLeft(find.text('Exportar todas as pranchas')).dy,
+        ),
+      );
+    });
+
+    testWidgets('travar a edição fecha o menu e tira o botão', (tester) async {
+      final app = await _pumpApp(tester);
+      await _openFiles(tester);
+
+      app.editMode.lock();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Importar pranchas'), findsNothing);
+      expect(find.byTooltip('Arquivo de pranchas'), findsNothing);
+    });
+
+    testWidgets('os Ajustes não têm mais a parte do arquivo', (tester) async {
+      await _pumpApp(tester);
+
+      await _openSettings(tester);
+
+      expect(find.text('Arquivo de pranchas'), findsNothing);
+      expect(find.text('Importar pranchas'), findsNothing);
+    });
+  });
+
   group('importar', () {
     testWidgets('acrescenta e numera o nome repetido', (tester) async {
       final app = await _pumpApp(tester);
       app.files.toPick = _incoming();
 
-      await _fromSettings(tester, 'Importar pranchas');
+      await _fromHeader(tester, 'Importar pranchas');
 
       expect(await app.names(), ['Casa', 'Comidas', 'Parque', 'Casa (2)']);
       expect(find.text('Casa (2)'), findsOneWidget);
@@ -239,16 +298,26 @@ void main() {
         ..toPick = _incoming()
         ..whilePicking = app.editMode.lock;
 
-      await _fromSettings(tester, 'Importar pranchas');
+      await _fromHeader(tester, 'Importar pranchas');
 
       expect(app.editMode.isEditing, isFalse);
       expect(find.text('Casa (2)'), findsOneWidget);
     });
 
+    testWidgets('num app sem pranchas, dá para importar', (tester) async {
+      final app = await _pumpApp(tester, seed: false);
+      app.files.toPick = _incoming();
+
+      await _fromHeader(tester, 'Importar pranchas');
+
+      expect(await app.names(), ['Casa']);
+      expect(find.text('Casa'), findsOneWidget);
+    });
+
     testWidgets('desistir de escolher não muda nada', (tester) async {
       final app = await _pumpApp(tester);
 
-      await _fromSettings(tester, 'Importar pranchas');
+      await _fromHeader(tester, 'Importar pranchas');
 
       expect(await app.names(), hasLength(3));
       expect(find.byType(SnackBar), findsNothing);
@@ -258,7 +327,7 @@ void main() {
       final app = await _pumpApp(tester);
       app.files.toPick = Uint8List.fromList([1, 2, 3]);
 
-      await _fromSettings(tester, 'Importar pranchas');
+      await _fromHeader(tester, 'Importar pranchas');
 
       expect(await app.names(), hasLength(3));
       expect(
@@ -271,7 +340,7 @@ void main() {
       final app = await _pumpApp(tester);
       app.files.toPick = _incoming(symbol: _picture);
 
-      await _fromSettings(tester, 'Importar pranchas');
+      await _fromHeader(tester, 'Importar pranchas');
       expect(find.text('Faltam pictogramas'), findsOneWidget);
 
       await tester.tap(find.text('Cancelar'));
@@ -286,7 +355,7 @@ void main() {
       final app = await _pumpApp(tester);
       app.files.toPick = _incoming(symbol: _picture);
 
-      await _fromSettings(tester, 'Importar pranchas');
+      await _fromHeader(tester, 'Importar pranchas');
       await tester.tap(find.text('Importar assim mesmo'));
       await tester.pumpAndSettle();
 
