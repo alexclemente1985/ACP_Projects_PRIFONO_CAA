@@ -697,4 +697,82 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get creditsLicenses => 'Licenças';
+
+  @override
+  String get boardExportFile => 'Exportar arquivo';
+
+  @override
+  String get boardFilesSectionTitle => 'Arquivo de pranchas';
+
+  @override
+  String get boardFilesHelp =>
+      'Guarde uma cópia das pranchas no aparelho ou em um serviço de nuvem seu, ou traga pranchas de um arquivo. Importar só acrescenta: nada é substituído.';
+
+  @override
+  String get boardFilesExportAll => 'Exportar todas as pranchas';
+
+  @override
+  String get boardFilesImport => 'Importar pranchas';
+
+  @override
+  String boardFileSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Arquivo salvo com $count pranchas.',
+      one: 'Arquivo salvo com 1 prancha.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardFileNothingToExport => 'Ainda não há pranchas para exportar.';
+
+  @override
+  String get boardFileExportFailed =>
+      'Não foi possível salvar o arquivo. Tente novamente.';
+
+  @override
+  String get boardFileImporting => 'Importando as pranchas…';
+
+  @override
+  String boardFileImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pranchas importadas.',
+      one: '1 prancha importada.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardFileInvalid =>
+      'Este arquivo não é um arquivo de pranchas do Privox ou está danificado.';
+
+  @override
+  String get boardFileNewer =>
+      'Este arquivo foi criado por uma versão mais nova do Privox. Atualize o app.';
+
+  @override
+  String get boardFileTooLarge => 'O arquivo é grande demais.';
+
+  @override
+  String get boardFileImportFailed =>
+      'Não foi possível importar. Nada foi alterado.';
+
+  @override
+  String boardFileMissingMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Não foi possível baixar $count pictogramas. Verifique a internet. Se importar assim mesmo, os cards ficam sem as figuras; gerar o PDF da prancha com internet baixa o que faltar.',
+      one: 'Não foi possível baixar 1 pictograma. Verifique a internet. Se importar assim mesmo, o card fica sem a figura; gerar o PDF da prancha com internet baixa o que faltar.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardFileMissingContinue => 'Importar assim mesmo';
 }

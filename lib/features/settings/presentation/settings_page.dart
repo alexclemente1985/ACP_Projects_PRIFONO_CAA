@@ -8,13 +8,17 @@ import 'package:prifono_caa/features/pin/presentation/pin_flows.dart';
 import 'package:prifono_caa/features/settings/domain/app_language.dart';
 import 'package:prifono_caa/features/settings/domain/edit_idle_timeout.dart';
 
+/// O que os Ajustes pedem à tela de pranchas ao fechar (ADR-054).
+enum SettingsRequest { exportAllBoards, importBoards }
+
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final settings = AppScope.of(context).settings;
+    final scope = AppScope.of(context);
+    final settings = scope.settings;
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
@@ -162,6 +166,40 @@ class SettingsPage extends StatelessWidget {
                           onSelected: (_) =>
                               unawaited(settings.setLanguage(language)),
                         ),
+                    ],
+                  );
+                },
+              ),
+              // Arquivo de pranchas: só no modo de edição.
+              ListenableBuilder(
+                listenable: scope.editMode,
+                builder: (context, _) {
+                  if (!scope.editMode.isEditing) return const SizedBox.shrink();
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SizedBox(height: 24),
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          l10n.boardFilesSectionTitle,
+                          style: textTheme.titleLarge,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(l10n.boardFilesHelp, style: textTheme.bodyMedium),
+                      const SizedBox(height: 12),
+                      OutlinedButton(
+                        onPressed: () => Navigator.of(context)
+                            .pop(SettingsRequest.exportAllBoards),
+                        child: Text(l10n.boardFilesExportAll),
+                      ),
+                      const SizedBox(height: 8),
+                      OutlinedButton(
+                        onPressed: () => Navigator.of(context)
+                            .pop(SettingsRequest.importBoards),
+                        child: Text(l10n.boardFilesImport),
+                      ),
                     ],
                   );
                 },

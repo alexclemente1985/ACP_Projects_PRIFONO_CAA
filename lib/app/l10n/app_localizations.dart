@@ -1251,6 +1251,102 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Licenças'**
   String get creditsLicenses;
+
+  /// No description provided for @boardExportFile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar arquivo'**
+  String get boardExportFile;
+
+  /// No description provided for @boardFilesSectionTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arquivo de pranchas'**
+  String get boardFilesSectionTitle;
+
+  /// No description provided for @boardFilesHelp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Guarde uma cópia das pranchas no aparelho ou em um serviço de nuvem seu, ou traga pranchas de um arquivo. Importar só acrescenta: nada é substituído.'**
+  String get boardFilesHelp;
+
+  /// No description provided for @boardFilesExportAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar todas as pranchas'**
+  String get boardFilesExportAll;
+
+  /// No description provided for @boardFilesImport.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar pranchas'**
+  String get boardFilesImport;
+
+  /// No description provided for @boardFileSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Arquivo salvo com 1 prancha.} other{Arquivo salvo com {count} pranchas.}}'**
+  String boardFileSaved(int count);
+
+  /// No description provided for @boardFileNothingToExport.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ainda não há pranchas para exportar.'**
+  String get boardFileNothingToExport;
+
+  /// No description provided for @boardFileExportFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível salvar o arquivo. Tente novamente.'**
+  String get boardFileExportFailed;
+
+  /// No description provided for @boardFileImporting.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importando as pranchas…'**
+  String get boardFileImporting;
+
+  /// No description provided for @boardFileImported.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 prancha importada.} other{{count} pranchas importadas.}}'**
+  String boardFileImported(int count);
+
+  /// No description provided for @boardFileInvalid.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este arquivo não é um arquivo de pranchas do Privox ou está danificado.'**
+  String get boardFileInvalid;
+
+  /// No description provided for @boardFileNewer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este arquivo foi criado por uma versão mais nova do Privox. Atualize o app.'**
+  String get boardFileNewer;
+
+  /// No description provided for @boardFileTooLarge.
+  ///
+  /// In pt, this message translates to:
+  /// **'O arquivo é grande demais.'**
+  String get boardFileTooLarge;
+
+  /// No description provided for @boardFileImportFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível importar. Nada foi alterado.'**
+  String get boardFileImportFailed;
+
+  /// No description provided for @boardFileMissingMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Não foi possível baixar 1 pictograma. Verifique a internet. Se importar assim mesmo, o card fica sem a figura; gerar o PDF da prancha com internet baixa o que faltar.} other{Não foi possível baixar {count} pictogramas. Verifique a internet. Se importar assim mesmo, os cards ficam sem as figuras; gerar o PDF da prancha com internet baixa o que faltar.}}'**
+  String boardFileMissingMessage(int count);
+
+  /// No description provided for @boardFileMissingContinue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar assim mesmo'**
+  String get boardFileMissingContinue;
 }
 
 class _AppLocalizationsDelegate

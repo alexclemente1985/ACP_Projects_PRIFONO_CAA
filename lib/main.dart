@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:prifono_caa/app/app.dart';
 import 'package:prifono_caa/app/app_scope.dart';
 import 'package:prifono_caa/core/db/app_database.dart';
+import 'package:prifono_caa/features/board_file/data/system_board_file_io.dart';
 import 'package:prifono_caa/features/board_pdf/data/font_licenses.dart';
 import 'package:prifono_caa/features/board_pdf/data/printing_board_pdf_output.dart';
 import 'package:prifono_caa/features/boards/data/sqlite_board_repository.dart';
@@ -56,6 +57,7 @@ Future<void> main() async {
       symbolImages: symbolImages,
       speech: speech,
       pdfOutput: const PrintingBoardPdfOutput(),
+      boardFiles: const SystemBoardFileIo(),
       child: const PrifonoApp(),
     ),
   );

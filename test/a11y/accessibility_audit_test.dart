@@ -19,7 +19,7 @@ import '../support/unlock_edit_mode.dart';
 //
 // Roda os guidelines oficiais do `flutter_test` (alvo de toque Android 48 dp,
 // alvo de toque iOS 44 dp, rótulo em todo alvo tocável e contraste de texto
-// WCAG AA) em 15 telas, em telefone (390×844) e tablet (1280×800), com texto a
+// WCAG AA) em 18 telas, em telefone (390×844) e tablet (1280×800), com texto a
 // 100% e a 200%.
 //
 // Cada teste junta TODOS os achados da tela numa mensagem só (em vez de parar
@@ -189,6 +189,15 @@ final List<_Scenario> _scenarios = [
   }),
   _Scenario('ajustes (início)', _openSettings),
   _Scenario('ajustes (página inteira)', _openSettings, tall: true),
+  // Em edição aparecem os botões do arquivo de pranchas (E8-3, ADR-054).
+  _Scenario(
+    'ajustes em edição (página inteira)',
+    (tester) async {
+      await unlockEditMode(tester);
+      await _openSettings(tester);
+    },
+    tall: true,
+  ),
   _Scenario('sobre e créditos', (tester) async {
     await _openSettings(tester);
     await _scrollTo(tester, find.text('Sobre e créditos'));

@@ -40,7 +40,12 @@ class BoardPdfBuilder {
   static const double _gap = 6;
   static const double _cardPadding = 4;
   static const PdfColor _ink = PdfColor.fromInt(0xFF1B1B1F);
-  static const PdfColor _blankOutline = PdfColor.fromInt(0xFFBDBDBD);
+  static const PdfColor _blankOutline = PdfColor.fromInt(0xFF757575);
+  static const double _blankOutlineWidth = 1;
+
+  /// Folga em volta da grade: o contorno é desenhado metade para fora da
+  /// caixa, e a grade corta o que passa da borda.
+  static const double _gridInset = 1;
 
   static PdfPageFormat pageFormatFor(BoardSheet sheet) {
     return sheetIsLandscape(columns: sheet.columns, rows: sheet.rows)
@@ -112,13 +117,19 @@ class BoardPdfBuilder {
 
   pw.Widget _grid(BoardSheet sheet, double width, double height) {
     SheetRect rectOf(CardPlacement placement) {
-      return sheetCellRect(
+      final rect = sheetCellRect(
         placement,
-        width: width,
-        height: height,
+        width: width - 2 * _gridInset,
+        height: height - 2 * _gridInset,
         columns: sheet.columns,
         rows: sheet.rows,
         gap: _gap,
+      );
+      return (
+        left: rect.left + _gridInset,
+        top: rect.top + _gridInset,
+        width: rect.width,
+        height: rect.height,
       );
     }
 
@@ -150,7 +161,10 @@ class BoardPdfBuilder {
   pw.Widget _blank() {
     return pw.Container(
       decoration: pw.BoxDecoration(
-        border: pw.Border.all(color: _blankOutline, width: 0.5),
+        border: pw.Border.all(
+          color: _blankOutline,
+          width: _blankOutlineWidth,
+        ),
         borderRadius: const pw.BorderRadius.all(pw.Radius.circular(8)),
       ),
     );

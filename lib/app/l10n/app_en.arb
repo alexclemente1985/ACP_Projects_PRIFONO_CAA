@@ -212,5 +212,21 @@
   "pdfMissingTitle": "Missing pictograms",
   "pdfMissingMessage": "{count, plural, =1{Couldn’t download 1 pictogram. Check your connection. If you continue, that card will have no picture.} other{Couldn’t download {count} pictograms. Check your connection. If you continue, those cards will have no pictures.}}",
   "pdfMissingContinue": "Continue anyway",
-  "creditsLicenses": "Licenses"
+  "creditsLicenses": "Licenses",
+  "boardExportFile": "Export file",
+  "boardFilesSectionTitle": "Board file",
+  "boardFilesHelp": "Keep a copy of your boards on this device or in a cloud service of yours, or bring in boards from a file. Importing only adds: nothing is replaced.",
+  "boardFilesExportAll": "Export all boards",
+  "boardFilesImport": "Import boards",
+  "boardFileSaved": "{count, plural, =1{File saved with 1 board.} other{File saved with {count} boards.}}",
+  "boardFileNothingToExport": "There are no boards to export yet.",
+  "boardFileExportFailed": "Couldn’t save the file. Please try again.",
+  "boardFileImporting": "Importing boards…",
+  "boardFileImported": "{count, plural, =1{1 board imported.} other{{count} boards imported.}}",
+  "boardFileInvalid": "This file isn’t a Privox board file, or it is damaged.",
+  "boardFileNewer": "This file was created by a newer version of Privox. Please update the app.",
+  "boardFileTooLarge": "The file is too large.",
+  "boardFileImportFailed": "Couldn’t import. Nothing was changed.",
+  "boardFileMissingMessage": "{count, plural, =1{Couldn’t download 1 pictogram. Check your connection. If you import anyway, the card will have no picture; creating the board’s PDF while online downloads what is missing.} other{Couldn’t download {count} pictograms. Check your connection. If you import anyway, the cards will have no pictures; creating the board’s PDF while online downloads what is missing.}}",
+  "boardFileMissingContinue": "Import anyway"
 }

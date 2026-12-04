@@ -1,4 +1,6 @@
 import 'package:flutter/widgets.dart';
+import 'package:prifono_caa/features/board_file/data/silent_board_file_io.dart';
+import 'package:prifono_caa/features/board_file/domain/board_file_io.dart';
 import 'package:prifono_caa/features/board_pdf/data/asset_board_pdf_renderer.dart';
 import 'package:prifono_caa/features/board_pdf/data/silent_board_pdf_output.dart';
 import 'package:prifono_caa/features/board_pdf/domain/board_pdf_output.dart';
@@ -28,6 +30,7 @@ class AppScope extends InheritedWidget {
     this.speech = const SilentSpeechService(),
     this.pdfRenderer = const AssetBoardPdfRenderer(),
     this.pdfOutput = const SilentBoardPdfOutput(),
+    this.boardFiles = const SilentBoardFileIo(),
     SentenceController? sentence,
     EditModeController? editMode,
     super.key,
@@ -49,6 +52,10 @@ class AppScope extends InheritedWidget {
   /// Para onde o PDF vai. O padrão não faz nada; o `main.dart` entrega a
   /// impressão e o compartilhamento do sistema.
   final BoardPdfOutput pdfOutput;
+
+  /// Janelas de salvar e abrir arquivo de pranchas (E8-3, ADR-054). O padrão
+  /// não abre nada; o `main.dart` entrega as do sistema.
+  final BoardFileIo boardFiles;
 
   /// Frase em montagem (E5-2). Vive aqui para sobreviver à navegação entre
   /// pranchas. Se ninguém passar uma, o escopo cria a sua: o `AppScope` é
@@ -75,6 +82,7 @@ class AppScope extends InheritedWidget {
         speech != oldWidget.speech ||
         pdfRenderer != oldWidget.pdfRenderer ||
         pdfOutput != oldWidget.pdfOutput ||
+        boardFiles != oldWidget.boardFiles ||
         sentence != oldWidget.sentence ||
         editMode != oldWidget.editMode;
   }

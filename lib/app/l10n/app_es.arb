@@ -212,5 +212,21 @@
   "pdfMissingTitle": "Faltan pictogramas",
   "pdfMissingMessage": "{count, plural, =1{No se pudo descargar 1 pictograma. Revisa la conexión. Si continúas, esa tarjeta saldrá sin la imagen.} other{No se pudieron descargar {count} pictogramas. Revisa la conexión. Si continúas, esas tarjetas saldrán sin las imágenes.}}",
   "pdfMissingContinue": "Continuar de todos modos",
-  "creditsLicenses": "Licencias"
+  "creditsLicenses": "Licencias",
+  "boardExportFile": "Exportar archivo",
+  "boardFilesSectionTitle": "Archivo de tableros",
+  "boardFilesHelp": "Guarda una copia de los tableros en el dispositivo o en un servicio en la nube tuyo, o trae tableros desde un archivo. Importar solo añade: no se sustituye nada.",
+  "boardFilesExportAll": "Exportar todos los tableros",
+  "boardFilesImport": "Importar tableros",
+  "boardFileSaved": "{count, plural, =1{Archivo guardado con 1 tablero.} other{Archivo guardado con {count} tableros.}}",
+  "boardFileNothingToExport": "Todavía no hay tableros para exportar.",
+  "boardFileExportFailed": "No se pudo guardar el archivo. Vuelve a intentarlo.",
+  "boardFileImporting": "Importando los tableros…",
+  "boardFileImported": "{count, plural, =1{1 tablero importado.} other{{count} tableros importados.}}",
+  "boardFileInvalid": "Este archivo no es un archivo de tableros de Privox o está dañado.",
+  "boardFileNewer": "Este archivo se creó con una versión más reciente de Privox. Actualiza la aplicación.",
+  "boardFileTooLarge": "El archivo es demasiado grande.",
+  "boardFileImportFailed": "No se pudo importar. No se ha cambiado nada.",
+  "boardFileMissingMessage": "{count, plural, =1{No se pudo descargar 1 pictograma. Revisa la conexión. Si importas de todos modos, la tarjeta quedará sin la imagen; generar el PDF del tablero con conexión descarga lo que falte.} other{No se pudieron descargar {count} pictogramas. Revisa la conexión. Si importas de todos modos, las tarjetas quedarán sin las imágenes; generar el PDF del tablero con conexión descarga lo que falte.}}",
+  "boardFileMissingContinue": "Importar de todos modos"
 }

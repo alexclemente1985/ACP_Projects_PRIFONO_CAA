@@ -44,6 +44,8 @@ dependencies:
   flutter_tts: ^4.2.5
   pdf: ^3.13.1
   printing: ^5.15.1
+  file_picker: ^13.4.1
+  archive: ^4.0.0
 
 dev_dependencies:
   flutter_test:

@@ -4,6 +4,7 @@ import 'package:prifono_caa/features/boards/domain/board_capacity.dart';
 import 'package:prifono_caa/features/boards/domain/board_card.dart';
 import 'package:prifono_caa/features/boards/domain/board_layout.dart';
 import 'package:prifono_caa/features/boards/domain/board_repository.dart';
+import 'package:prifono_caa/features/boards/domain/new_board.dart';
 import 'package:prifono_caa/features/boards/domain/word_class.dart';
 import 'package:prifono_caa/features/symbols/domain/symbol_ref.dart';
 import 'package:sqflite/sqflite.dart';
@@ -77,6 +78,50 @@ class SqliteBoardRepository implements BoardRepository {
     );
     if (count == 0) throw NotFoundException('board', board.id);
     return (await _boardById(_db, board.id))!;
+  }
+
+  @override
+  Future<List<Board>> importBoards(List<NewBoard> boards) async {
+    checkNewBoards(boards);
+
+    // Uma transação: falha no meio não deixa metade do arquivo no banco.
+    return _db.transaction<List<Board>>((txn) async {
+      var position = Sqflite.firstIntValue(
+            await txn.rawQuery(
+              'SELECT COALESCE(MAX(position), -1) + 1 FROM boards',
+            ),
+          ) ??
+          0;
+      final stamp = _stamp();
+      final ids = <int>[];
+      for (final board in boards) {
+        ids.add(
+          await txn.insert('boards', {
+            'name': Board.checkName(board.name),
+            'grid_columns': board.gridColumns,
+            'grid_rows': board.gridRows,
+            'position': position++,
+            'created_at': stamp,
+            'updated_at': stamp,
+          }),
+        );
+      }
+      // Os cards vêm depois: um link pode apontar para uma prancha adiante.
+      for (var i = 0; i < boards.length; i++) {
+        var order = 0;
+        for (final card in boards[i].cards) {
+          await txn.insert('cards', {
+            ..._contentToRow(card.contentFor(ids)),
+            ..._placementToRow(card.placement),
+            'board_id': ids[i],
+            'position': order++,
+            'created_at': stamp,
+            'updated_at': stamp,
+          });
+        }
+      }
+      return [for (final id in ids) (await _boardById(txn, id))!];
+    });
   }
 
   @override

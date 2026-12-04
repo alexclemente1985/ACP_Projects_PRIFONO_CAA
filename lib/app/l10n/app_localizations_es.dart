@@ -699,4 +699,83 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get creditsLicenses => 'Licencias';
+
+  @override
+  String get boardExportFile => 'Exportar archivo';
+
+  @override
+  String get boardFilesSectionTitle => 'Archivo de tableros';
+
+  @override
+  String get boardFilesHelp =>
+      'Guarda una copia de los tableros en el dispositivo o en un servicio en la nube tuyo, o trae tableros desde un archivo. Importar solo añade: no se sustituye nada.';
+
+  @override
+  String get boardFilesExportAll => 'Exportar todos los tableros';
+
+  @override
+  String get boardFilesImport => 'Importar tableros';
+
+  @override
+  String boardFileSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Archivo guardado con $count tableros.',
+      one: 'Archivo guardado con 1 tablero.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardFileNothingToExport =>
+      'Todavía no hay tableros para exportar.';
+
+  @override
+  String get boardFileExportFailed =>
+      'No se pudo guardar el archivo. Vuelve a intentarlo.';
+
+  @override
+  String get boardFileImporting => 'Importando los tableros…';
+
+  @override
+  String boardFileImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tableros importados.',
+      one: '1 tablero importado.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardFileInvalid =>
+      'Este archivo no es un archivo de tableros de Privox o está dañado.';
+
+  @override
+  String get boardFileNewer =>
+      'Este archivo se creó con una versión más reciente de Privox. Actualiza la aplicación.';
+
+  @override
+  String get boardFileTooLarge => 'El archivo es demasiado grande.';
+
+  @override
+  String get boardFileImportFailed =>
+      'No se pudo importar. No se ha cambiado nada.';
+
+  @override
+  String boardFileMissingMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'No se pudieron descargar $count pictogramas. Revisa la conexión. Si importas de todos modos, las tarjetas quedarán sin las imágenes; generar el PDF del tablero con conexión descarga lo que falte.',
+      one: 'No se pudo descargar 1 pictograma. Revisa la conexión. Si importas de todos modos, la tarjeta quedará sin la imagen; generar el PDF del tablero con conexión descarga lo que falte.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardFileMissingContinue => 'Importar de todos modos';
 }

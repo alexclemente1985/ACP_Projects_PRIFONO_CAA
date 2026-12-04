@@ -1,5 +1,6 @@
 import 'package:prifono_caa/features/boards/domain/board.dart';
 import 'package:prifono_caa/features/boards/domain/board_card.dart';
+import 'package:prifono_caa/features/boards/domain/new_board.dart';
 
 /// Contrato de acesso a pranchas e cards. A UI só conhece esta interface.
 abstract interface class BoardRepository {
@@ -21,6 +22,11 @@ abstract interface class BoardRepository {
   /// NÃO confere se os cards cabem na nova grade: quem chama confere antes
   /// (o BoardsController, com `BoardLayout.cardsOutside`; ADR-025/042).
   Future<Board> updateBoard(Board board);
+
+  /// Cria várias pranchas com os cards, ao final da lista e na ordem dada, com
+  /// os links entre elas. É tudo ou nada: lote inválido lança [ArgumentError]
+  /// sem gravar coisa alguma (ADR-054).
+  Future<List<Board>> importBoards(List<NewBoard> boards);
 
   /// Apaga a prancha e seus cards. Idempotente (apagar de novo não falha).
   Future<void> deleteBoard(int id);

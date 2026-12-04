@@ -247,6 +247,22 @@ void main() {
       expect(app.output.printed, isEmpty);
     });
 
+    testWidgets('o aviso de preparo fica enquanto o PDF demora', (
+      tester,
+    ) async {
+      final app = await _pumpApp(tester);
+      final gate = app.renderer.gate = Completer<void>();
+
+      await _choose(tester, 'Imprimir');
+      await tester.pump(const Duration(seconds: 10));
+      await tester.pumpAndSettle();
+      expect(find.text('Preparando o PDF…'), findsOneWidget);
+
+      gate.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Preparando o PDF…'), findsNothing);
+    });
+
     testWidgets('um segundo pedido durante o preparo é ignorado', (
       tester,
     ) async {

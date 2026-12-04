@@ -29,10 +29,16 @@ Future<void> exportBoardPdf(
   final l10n = AppLocalizations.of(context);
   final messenger = ScaffoldMessenger.of(context);
 
-  void say(String text) {
+  void say(String text, {Duration duration = const Duration(seconds: 4)}) {
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(text)));
+      ..showSnackBar(SnackBar(content: Text(text), duration: duration));
+  }
+
+  /// Tira o "Preparando…" quando se desiste porque a edição travou. Se foi por
+  /// inatividade, o vigia já trocou o aviso pelo dele, que deve ficar.
+  void dismissPreparing() {
+    if (!scope.editMode.lastLockWasIdle) messenger.hideCurrentSnackBar();
   }
 
   try {
@@ -41,11 +47,15 @@ Future<void> exportBoardPdf(
       say(l10n.pdfEmptyBoard);
       return;
     }
-    say(l10n.pdfPreparing);
+    // Fica na tela até o fim: uma prancha grande leva vários segundos.
+    say(l10n.pdfPreparing, duration: const Duration(minutes: 1));
     final assembled = await BoardSheetAssembler(
       scope.symbolImages,
     ).assemble(board, cards);
-    if (!context.mounted || !scope.editMode.isEditing) return;
+    if (!context.mounted || !scope.editMode.isEditing) {
+      dismissPreparing();
+      return;
+    }
     if (assembled.missingImages > 0) {
       messenger.hideCurrentSnackBar();
       final proceed = await _confirmMissing(context, assembled.missingImages);
@@ -60,7 +70,10 @@ Future<void> exportBoardPdf(
         terms: l10n.creditsArasaacTerms,
       ),
     );
-    if (!scope.editMode.isEditing) return;
+    if (!scope.editMode.isEditing) {
+      dismissPreparing();
+      return;
+    }
 
     messenger.hideCurrentSnackBar();
     onPrepared();

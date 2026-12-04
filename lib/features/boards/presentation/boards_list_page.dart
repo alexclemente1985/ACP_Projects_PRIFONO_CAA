@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:prifono_caa/app/app_scope.dart';
 import 'package:prifono_caa/app/l10n/app_localizations.dart';
+import 'package:prifono_caa/features/board_file/presentation/board_file_export.dart';
+import 'package:prifono_caa/features/board_file/presentation/board_file_import.dart';
 import 'package:prifono_caa/features/board_pdf/presentation/board_pdf_export.dart';
 import 'package:prifono_caa/features/boards/domain/board.dart';
 import 'package:prifono_caa/features/boards/domain/board_capacity.dart';
@@ -11,7 +13,7 @@ import 'package:prifono_caa/features/editing/presentation/edit_lock_button.dart'
 import 'package:prifono_caa/features/editing/presentation/edit_lock_on_background.dart';
 import 'package:prifono_caa/features/settings/presentation/settings_page.dart';
 
-enum _BoardAction { edit, printPdf, sharePdf, delete }
+enum _BoardAction { edit, printPdf, sharePdf, exportFile, delete }
 
 /// Tela inicial: lista de pranchas.
 class BoardsListPage extends StatefulWidget {
@@ -27,8 +29,8 @@ class _BoardsListPageState extends State<BoardsListPage> {
   late final BoardsController _controller =
       BoardsController(AppScope.of(context).boards);
 
-  /// Há um PDF sendo preparado: outro pedido é ignorado.
-  bool _preparingPdf = false;
+  /// Há um PDF ou um arquivo sendo preparado: outro pedido é ignorado.
+  bool _busy = false;
 
   @override
   void initState() {
@@ -101,32 +103,50 @@ class _BoardsListPageState extends State<BoardsListPage> {
     await _run(() => _controller.delete(board.id));
   }
 
-  /// Um PDF por vez: dois toques seguidos não abrem duas janelas do sistema.
-  /// A trava é solta quando o preparo termina, sem depender de a janela do
-  /// sistema avisar que fechou.
-  Future<void> _exportPdf(
-    Board board,
-    BoardPdfTarget target,
-    Rect? origin,
+  /// Um pedido por vez: dois toques seguidos não abrem duas janelas do
+  /// sistema. Quem chama `release` solta a trava quando o preparo termina, sem
+  /// depender de a janela do sistema avisar que fechou.
+  Future<void> _once(
+    Future<void> Function(VoidCallback release) action,
   ) async {
-    if (_preparingPdf) return;
-    _preparingPdf = true;
-    var prepared = false;
+    if (_busy) return;
+    _busy = true;
+    var released = false;
     try {
-      await exportBoardPdf(
+      await action(() {
+        released = true;
+        _busy = false;
+      });
+    } finally {
+      // Se já foi solta, a trava pode ser de um pedido novo.
+      if (!released) _busy = false;
+    }
+  }
+
+  Future<void> _exportPdf(Board board, BoardPdfTarget target, Rect? origin) {
+    return _once(
+      (release) => exportBoardPdf(
         context,
         board,
         target: target,
         origin: origin,
-        onPrepared: () {
-          prepared = true;
-          _preparingPdf = false;
-        },
-      );
-    } finally {
-      // Se o preparo terminou, a trava pode já ser de um pedido novo.
-      if (!prepared) _preparingPdf = false;
-    }
+        onPrepared: release,
+      ),
+    );
+  }
+
+  /// Sem [board], todas as pranchas.
+  Future<void> _exportFile(Board? board) {
+    return _once(
+      (release) => exportBoardFile(context, board: board, onPrepared: release),
+    );
+  }
+
+  Future<void> _import() {
+    return _once((_) async {
+      final imported = await importBoardFile(context);
+      if (imported && mounted) await _controller.load();
+    });
   }
 
   void _open(Board board) {
@@ -135,10 +155,21 @@ class _BoardsListPageState extends State<BoardsListPage> {
     );
   }
 
-  void _openSettings() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const SettingsPage()),
+  /// Exportar tudo e importar são pedidos nos Ajustes, mas rodam aqui: esta
+  /// tela está sempre na pilha e é ela que mostra a lista que muda.
+  Future<void> _openSettings() async {
+    final request = await Navigator.of(context).push(
+      MaterialPageRoute<SettingsRequest>(builder: (_) => const SettingsPage()),
     );
+    if (!mounted) return;
+    switch (request) {
+      case SettingsRequest.exportAllBoards:
+        await _exportFile(null);
+      case SettingsRequest.importBoards:
+        await _import();
+      case null:
+        break;
+    }
   }
 
   @override
@@ -225,6 +256,7 @@ class _BoardsListPageState extends State<BoardsListPage> {
                       onEdit: () => _edit(board),
                       onPdf: (target, origin) =>
                           _exportPdf(board, target, origin),
+                      onExport: () => _exportFile(board),
                       onDelete: () => _delete(board),
                     );
                   },
@@ -244,6 +276,7 @@ class _BoardTile extends StatelessWidget {
     required this.onOpen,
     required this.onEdit,
     required this.onPdf,
+    required this.onExport,
     required this.onDelete,
   });
 
@@ -254,6 +287,7 @@ class _BoardTile extends StatelessWidget {
   final VoidCallback onOpen;
   final VoidCallback onEdit;
   final void Function(BoardPdfTarget target, Rect? origin) onPdf;
+  final VoidCallback onExport;
   final VoidCallback onDelete;
 
   /// Área do item na tela: o iPad abre o compartilhamento a partir dela.
@@ -287,6 +321,8 @@ class _BoardTile extends StatelessWidget {
                       onPdf(BoardPdfTarget.printer, _areaOf(context));
                     case _BoardAction.sharePdf:
                       onPdf(BoardPdfTarget.share, _areaOf(context));
+                    case _BoardAction.exportFile:
+                      onExport();
                     case _BoardAction.delete:
                       onDelete();
                   }
@@ -303,6 +339,10 @@ class _BoardTile extends StatelessWidget {
                   PopupMenuItem(
                     value: _BoardAction.sharePdf,
                     child: Text(l10n.boardSharePdf),
+                  ),
+                  PopupMenuItem(
+                    value: _BoardAction.exportFile,
+                    child: Text(l10n.boardExportFile),
                   ),
                   PopupMenuItem(
                     value: _BoardAction.delete,

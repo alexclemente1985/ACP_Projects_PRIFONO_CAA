@@ -694,4 +694,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creditsLicenses => 'Licenses';
+
+  @override
+  String get boardExportFile => 'Export file';
+
+  @override
+  String get boardFilesSectionTitle => 'Board file';
+
+  @override
+  String get boardFilesHelp =>
+      'Keep a copy of your boards on this device or in a cloud service of yours, or bring in boards from a file. Importing only adds: nothing is replaced.';
+
+  @override
+  String get boardFilesExportAll => 'Export all boards';
+
+  @override
+  String get boardFilesImport => 'Import boards';
+
+  @override
+  String boardFileSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'File saved with $count boards.',
+      one: 'File saved with 1 board.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardFileNothingToExport => 'There are no boards to export yet.';
+
+  @override
+  String get boardFileExportFailed =>
+      'Couldn’t save the file. Please try again.';
+
+  @override
+  String get boardFileImporting => 'Importing boards…';
+
+  @override
+  String boardFileImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count boards imported.',
+      one: '1 board imported.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardFileInvalid =>
+      'This file isn’t a Privox board file, or it is damaged.';
+
+  @override
+  String get boardFileNewer =>
+      'This file was created by a newer version of Privox. Please update the app.';
+
+  @override
+  String get boardFileTooLarge => 'The file is too large.';
+
+  @override
+  String get boardFileImportFailed => 'Couldn’t import. Nothing was changed.';
+
+  @override
+  String boardFileMissingMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Couldn’t download $count pictograms. Check your connection. If you import anyway, the cards will have no pictures; creating the board’s PDF while online downloads what is missing.',
+      one: 'Couldn’t download 1 pictogram. Check your connection. If you import anyway, the card will have no picture; creating the board’s PDF while online downloads what is missing.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boardFileMissingContinue => 'Import anyway';
 }

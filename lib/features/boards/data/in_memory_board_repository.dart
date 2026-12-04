@@ -6,6 +6,7 @@ import 'package:prifono_caa/features/boards/domain/board_capacity.dart';
 import 'package:prifono_caa/features/boards/domain/board_card.dart';
 import 'package:prifono_caa/features/boards/domain/board_layout.dart';
 import 'package:prifono_caa/features/boards/domain/board_repository.dart';
+import 'package:prifono_caa/features/boards/domain/new_board.dart';
 
 /// Implementação em memória do [BoardRepository]. Serve para testes de widget
 /// (que não esperam um banco real). Os testes de contrato garantem que ela se
@@ -89,6 +90,39 @@ class InMemoryBoardRepository implements BoardRepository {
     );
     _boards[index] = updated;
     return updated;
+  }
+
+  @override
+  Future<List<Board>> importBoards(List<NewBoard> boards) async {
+    checkNewBoards(boards); // antes de mexer: é tudo ou nada
+
+    final created = <Board>[];
+    for (final board in boards) {
+      created.add(
+        await createBoard(
+          name: board.name,
+          gridColumns: board.gridColumns,
+          gridRows: board.gridRows,
+        ),
+      );
+    }
+    final ids = [for (final board in created) board.id];
+    final stamp = _stamp();
+    for (var i = 0; i < boards.length; i++) {
+      for (final card in boards[i].cards) {
+        _cards.add(
+          BoardCard(
+            id: _nextCardId++,
+            boardId: ids[i],
+            placement: card.placement,
+            content: card.contentFor(ids),
+            createdAt: stamp,
+            updatedAt: stamp,
+          ),
+        );
+      }
+    }
+    return created;
   }
 
   @override

@@ -4,6 +4,7 @@ import 'package:prifono_caa/features/boards/domain/board.dart';
 import 'package:prifono_caa/features/boards/domain/board_capacity.dart';
 import 'package:prifono_caa/features/boards/domain/board_card.dart';
 import 'package:prifono_caa/features/boards/domain/board_repository.dart';
+import 'package:prifono_caa/features/boards/domain/new_board.dart';
 import 'package:prifono_caa/features/boards/domain/word_class.dart';
 import 'package:prifono_caa/features/symbols/domain/symbol_ref.dart';
 
@@ -511,6 +512,62 @@ void runBoardRepositoryContract(RepositoryFactory create) {
           .map((card) => card.content.label);
 
       expect(labels, ['C', 'A', 'B']);
+    });
+  });
+
+  group('importar pranchas (ADR-054)', () {
+    NewCard card(int col, {int? linkTo}) {
+      return NewCard(
+        placement: _at(col, 0),
+        linkTo: linkTo,
+        content: CardContent(label: 'C$col', wordClass: WordClass.verb),
+      );
+    }
+
+    test('acrescenta ao final, com os links entre as novas', () async {
+      await repository.createBoard(name: 'Antiga');
+
+      final created = await repository.importBoards([
+        NewBoard(
+          name: 'A',
+          gridColumns: 3,
+          gridRows: 2,
+          cards: [card(0, linkTo: 1), card(1)],
+        ),
+        NewBoard(
+          name: 'B',
+          gridColumns: 2,
+          gridRows: 2,
+          cards: [card(0, linkTo: 0)],
+        ),
+      ]);
+
+      final names = (await repository.listBoards()).map((b) => b.name);
+      expect(names, ['Antiga', 'A', 'B']);
+      final a = await repository.listCards(created.first.id);
+      final b = await repository.listCards(created.last.id);
+      expect(a.first.content.linkBoardId, created.last.id);
+      expect(a.last.content.linkBoardId, isNull);
+      expect(a.last.content.wordClass, WordClass.verb);
+      expect(a.last.placement, _at(1, 0));
+      expect(b.single.content.linkBoardId, created.first.id);
+    });
+
+    test('lote com um erro não grava nada', () async {
+      await expectLater(
+        repository.importBoards([
+          const NewBoard(name: 'Boa', gridColumns: 2, gridRows: 2),
+          NewBoard(
+            name: 'Ruim',
+            gridColumns: 2,
+            gridRows: 2,
+            cards: [card(0), card(0)],
+          ),
+        ]),
+        throwsArgumentError,
+      );
+
+      expect(await repository.listBoards(), isEmpty);
     });
   });
 }
