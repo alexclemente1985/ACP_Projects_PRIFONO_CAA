@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fundo da abertura nativa (ADR-055): o mesmo do tema claro do app.
+         Conferido em test/theme/native_splash_test.dart. -->
+    <color name="splash_background">#FEFEE9</color>
+</resources>
