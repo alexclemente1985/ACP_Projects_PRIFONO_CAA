@@ -46,6 +46,8 @@ dependencies:
   printing: ^5.15.1
   file_picker: ^13.4.1
   archive: ^4.0.0
+  # Grava em JPEG as fotos dos cards (ADR-061). Já vinha com o `pdf`.
+  image: ^4.13.1
 
 dev_dependencies:
   flutter_test:

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cópia de segurança no Android 12 ou mais novo (ADR-061). Na nuvem, tudo
+     menos os pictogramas. Sem a seção de transferência entre aparelhos, a
+     transferência leva tudo. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="symbols" />
+    </cloud-backup>
+</data-extraction-rules>

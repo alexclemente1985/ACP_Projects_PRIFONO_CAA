@@ -6,11 +6,13 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:prifono_caa/app/app.dart';
 import 'package:prifono_caa/app/app_scope.dart';
+import 'package:prifono_caa/app/library_maintenance.dart';
 import 'package:prifono_caa/core/db/app_database.dart';
 import 'package:prifono_caa/features/board_file/data/system_board_file_io.dart';
 import 'package:prifono_caa/features/board_pdf/data/font_licenses.dart';
 import 'package:prifono_caa/features/board_pdf/data/printing_board_pdf_output.dart';
 import 'package:prifono_caa/features/boards/data/sqlite_board_repository.dart';
+import 'package:prifono_caa/features/photos/data/photo_store.dart';
 import 'package:prifono_caa/features/settings/data/sqlite_settings_repository.dart';
 import 'package:prifono_caa/features/settings/domain/app_language.dart';
 import 'package:prifono_caa/features/settings/settings_controller.dart';
@@ -39,7 +41,7 @@ Future<void> main() async {
     localeSource: () => settings.effectiveLanguage.arasaacCode,
   );
   final symbolImages = SymbolImageStore(
-    root: Directory(p.join(supportDir.path, 'symbols')),
+    root: Directory(p.join(supportDir.path, SymbolImageStore.folderName)),
     provider: symbols,
   );
 
@@ -49,10 +51,23 @@ Future<void> main() async {
   // Aquece a voz na abertura: o primeiro toque num card não espera o motor.
   unawaited(speech.warmUp());
 
+  final boards = SqliteBoardRepository(database.db);
+  final photos = PhotoStore(
+    root: Directory(p.join(supportDir.path, PhotoStore.folderName)),
+  );
+  // Em segundo plano: a abertura do app não espera (ADR-061).
+  unawaited(
+    LibraryMaintenance(
+      boards: boards,
+      symbols: symbolImages,
+      photos: photos,
+    ).run(),
+  );
+
   runApp(
     AppScope(
       settings: settings,
-      boards: SqliteBoardRepository(database.db),
+      boards: boards,
       symbols: symbols,
       symbolImages: symbolImages,
       speech: speech,

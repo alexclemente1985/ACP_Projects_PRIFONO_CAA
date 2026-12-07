@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cópia de segurança no Android 11 ou anterior (ADR-061). Tudo entra, menos
+     os pictogramas: o app os baixa de novo, e assim sobra espaço para as fotos
+     dentro do limite de 25 MB. -->
+<full-backup-content>
+    <exclude domain="file" path="symbols" />
+</full-backup-content>

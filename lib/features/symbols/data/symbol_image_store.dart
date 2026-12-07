@@ -18,6 +18,10 @@ class SymbolImageStore {
     this.timeout = const Duration(seconds: 15),
   }) : _client = client ?? http.Client();
 
+  /// Pasta dentro da pasta de suporte do app. Fica FORA da cópia de
+  /// segurança do Android na nuvem (ADR-061).
+  static const String folderName = 'symbols';
+
   final Directory root;
   final Duration timeout;
   final SymbolProvider _provider;
