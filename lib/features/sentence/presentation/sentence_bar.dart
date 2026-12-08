@@ -18,10 +18,18 @@ import 'package:prifono_caa/features/symbols/domain/symbol_provider.dart';
 ///
 /// As fichas podem ser reorganizadas (segurar e arrastar) e removidas de
 /// qualquer posição (tocar na ficha abre um menu), ADR-039.
+///
+/// Com [stacked] (celular em pé, ADR-062), a frase ocupa a largura toda, com
+/// fichas maiores, e os botões vão para a linha de baixo.
 class SentenceBar extends StatefulWidget {
-  const SentenceBar({required this.controller, super.key});
+  const SentenceBar({
+    required this.controller,
+    this.stacked = false,
+    super.key,
+  });
 
   final SentenceController controller;
+  final bool stacked;
 
   @override
   State<SentenceBar> createState() => _SentenceBarState();
@@ -80,57 +88,130 @@ class _SentenceBarState extends State<SentenceBar> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final controller = widget.controller;
-    final buttonSize =
-        MediaQuery.sizeOf(context).width >= _wideBreakpoint ? 56.0 : 48.0;
-    // Altura das fichas: cabe uma linha do texto ampliado (a lista de fichas
-    // precisa de altura definida) e nunca fica menor que o alvo de toque.
-    final chipHeight = math.max(
-      buttonSize,
-      MediaQuery.textScalerOf(context).scale(24) + 12,
-    );
+    final stacked = widget.stacked;
+    final scaler = MediaQuery.textScalerOf(context);
+    final wide = MediaQuery.sizeOf(context).width >= _wideBreakpoint;
+    final buttonSize = stacked || wide ? 56.0 : 48.0;
+    // Altura das fichas (a lista precisa de altura definida): cabe o texto
+    // ampliado e nunca fica menor que o alvo de toque.
+    final chipHeight = stacked
+        ? _SentenceChip.stackedHeight(scaler)
+        : math.max(buttonSize, scaler.scale(24) + 12);
 
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
         final empty = controller.isEmpty;
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Expanded(
-              child: _SentenceStrip(
-                controller: controller,
-                scroll: _scroll,
-                minHeight: buttonSize + 8,
-                chipHeight: chipHeight,
+        final strip = _SentenceStrip(
+          controller: controller,
+          scroll: _scroll,
+          // Empilhada, vazia e cheia têm a mesma altura (margem e borda
+          // somam 11): a grade não pula quando entra a primeira palavra.
+          minHeight: stacked ? chipHeight + 11 : buttonSize + 8,
+          chipHeight: chipHeight,
+          stacked: stacked,
+        );
+        final VoidCallback? onSpeak = controller.canSpeak
+            ? () => unawaited(speakWithFeedback(context, controller.text))
+            : null;
+        final deleteLast = IconButton.outlined(
+          tooltip: l10n.sentenceDeleteLast,
+          icon: const Icon(Icons.backspace_outlined),
+          iconSize: 26,
+          style: IconButton.styleFrom(fixedSize: Size.square(buttonSize)),
+          onPressed: empty ? null : controller.removeLast,
+        );
+        final clear = IconButton.outlined(
+          tooltip: l10n.sentenceClear,
+          icon: const Icon(Icons.clear_all),
+          iconSize: 28,
+          style: IconButton.styleFrom(fixedSize: Size.square(buttonSize)),
+          onPressed: empty ? null : controller.clear,
+        );
+
+        if (!stacked) {
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(child: strip),
+              const SizedBox(width: 6),
+              IconButton.filled(
+                tooltip: l10n.sentenceSpeak,
+                icon: const Icon(Icons.volume_up),
+                iconSize: 28,
+                style: IconButton.styleFrom(
+                  fixedSize: Size.square(buttonSize),
+                ),
+                onPressed: onSpeak,
               ),
-            ),
-            const SizedBox(width: 6),
-            IconButton.filled(
-              tooltip: l10n.sentenceSpeak,
-              icon: const Icon(Icons.volume_up),
-              iconSize: 28,
-              style: IconButton.styleFrom(fixedSize: Size.square(buttonSize)),
-              onPressed: controller.canSpeak
-                  ? () => unawaited(speakWithFeedback(context, controller.text))
-                  : null,
-            ),
-            IconButton.outlined(
-              tooltip: l10n.sentenceDeleteLast,
-              icon: const Icon(Icons.backspace_outlined),
-              iconSize: 26,
-              style: IconButton.styleFrom(fixedSize: Size.square(buttonSize)),
-              onPressed: empty ? null : controller.removeLast,
-            ),
-            IconButton.outlined(
-              tooltip: l10n.sentenceClear,
-              icon: const Icon(Icons.clear_all),
-              iconSize: 28,
-              style: IconButton.styleFrom(fixedSize: Size.square(buttonSize)),
-              onPressed: empty ? null : controller.clear,
+              deleteLast,
+              clear,
+            ],
+          );
+        }
+
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            strip,
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                // Falar é a ação principal: fica com o resto da linha.
+                Expanded(
+                  child: IconButton.filled(
+                    tooltip: l10n.sentenceSpeak,
+                    icon: _SpeakContent(label: l10n.sentenceSpeakShort),
+                    iconSize: 28,
+                    style: IconButton.styleFrom(
+                      minimumSize: Size(0, buttonSize),
+                    ),
+                    onPressed: onSpeak,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                deleteLast,
+                const SizedBox(width: 8),
+                clear,
+              ],
             ),
           ],
         );
       },
+    );
+  }
+}
+
+/// Ícone e palavra do botão Falar no layout empilhado. A palavra é só visual:
+/// o leitor de tela continua lendo a dica do botão.
+class _SpeakContent extends StatelessWidget {
+  const _SpeakContent({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.volume_up),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              // Mesma cor do ícone, inclusive com o botão desativado.
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: IconTheme.of(context).color,
+                    fontWeight: FontWeight.w700,
+                  ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -143,12 +224,14 @@ class _SentenceStrip extends StatelessWidget {
     required this.scroll,
     required this.minHeight,
     required this.chipHeight,
+    required this.stacked,
   });
 
   final SentenceController controller;
   final ScrollController scroll;
   final double minHeight;
   final double chipHeight;
+  final bool stacked;
 
   /// Fichas até este alcance (dp) já nascem montadas: a lista sabe o tamanho
   /// total e "ir para o fim" cai exatamente na última palavra.
@@ -208,6 +291,7 @@ class _SentenceStrip extends StatelessWidget {
                           ),
                           child: _SentenceChip(
                             item: entry.item,
+                            stacked: stacked,
                             onTap: () => unawaited(
                               _showChipOptions(context, controller, index),
                             ),
@@ -320,6 +404,7 @@ class _ChipOption extends StatelessWidget {
 class _SentenceChip extends StatelessWidget {
   const _SentenceChip({
     required this.item,
+    required this.stacked,
     required this.onTap,
     required this.onRemove,
     required this.onMoveLeft,
@@ -327,6 +412,9 @@ class _SentenceChip extends StatelessWidget {
   });
 
   final SentenceItem item;
+
+  /// Ficha em pé: figura maior em cima e palavra embaixo (ADR-062).
+  final bool stacked;
   final VoidCallback onTap;
   final VoidCallback onRemove;
 
@@ -335,6 +423,12 @@ class _SentenceChip extends StatelessWidget {
   final VoidCallback? onMoveRight;
 
   static const double _imageSize = 36;
+  static const double _stackedImageSize = 56;
+
+  /// Figura (com a placa), respiro, uma linha de texto e margens.
+  static double stackedHeight(TextScaler scaler) {
+    return _stackedImageSize + 4 + 2 + scaler.scale(16) * 1.5 + 8 + 4;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -354,6 +448,39 @@ class _SentenceChip extends StatelessWidget {
         : AppScope.of(context)
             .symbolImages
             .fileFor(symbol, size: SymbolImageSize.medium);
+    final imageSize = stacked ? _stackedImageSize : _imageSize;
+    final Widget? picture = file == null
+        ? null
+        : DecoratedBox(
+            decoration: BoxDecoration(
+              color: BrandColors.branco,
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(2),
+              child: Image.file(
+                file,
+                width: imageSize,
+                height: imageSize,
+                cacheWidth: stacked ? 168 : 96,
+                fit: BoxFit.contain,
+                excludeFromSemantics: true,
+                errorBuilder: (context, _, _) =>
+                    SizedBox.square(dimension: imageSize),
+              ),
+            ),
+          );
+    final Widget? word = item.label.isEmpty
+        ? null
+        : Text(
+            item.label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: foreground,
+                  fontWeight: FontWeight.w600,
+                ),
+          );
 
     // Semantics (rótulo + botão) e o gesto do InkWell viram UM nó, como no
     // card da prancha. Remover e mover são ações de acessibilidade diretas.
@@ -367,10 +494,10 @@ class _SentenceChip extends StatelessWidget {
         CustomSemanticsAction(label: l10n.sentenceMoveRight): ?onMoveRight,
       },
       child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          minWidth: 48,
+        constraints: BoxConstraints(
+          minWidth: stacked ? 76 : 48,
           minHeight: 48,
-          maxWidth: 180,
+          maxWidth: stacked ? 120 : 180,
         ),
         child: Material(
           color: background,
@@ -383,47 +510,23 @@ class _SentenceChip extends StatelessWidget {
             onTap: onTap,
             child: ExcludeSemantics(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: EdgeInsets.symmetric(
+                  horizontal: stacked ? 6 : 8,
+                  vertical: 4,
+                ),
                 child: Center(
                   widthFactor: 1,
-                  child: Row(
+                  child: Flex(
+                    direction: stacked ? Axis.vertical : Axis.horizontal,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      if (file != null) ...[
-                        DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: BrandColors.branco,
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(2),
-                            child: Image.file(
-                              file,
-                              width: _imageSize,
-                              height: _imageSize,
-                              cacheWidth: 96,
-                              fit: BoxFit.contain,
-                              excludeFromSemantics: true,
-                              errorBuilder: (context, _, _) =>
-                                  const SizedBox.square(dimension: _imageSize),
-                            ),
-                          ),
+                      ?picture,
+                      if (picture != null && word != null)
+                        SizedBox(
+                          width: stacked ? 0 : 6,
+                          height: stacked ? 2 : 0,
                         ),
-                        if (item.label.isNotEmpty) const SizedBox(width: 6),
-                      ],
-                      if (item.label.isNotEmpty)
-                        Flexible(
-                          child: Text(
-                            item.label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style:
-                                Theme.of(context).textTheme.titleMedium?.copyWith(
-                                      color: foreground,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                          ),
-                        ),
+                      if (word != null) Flexible(child: word),
                     ],
                   ),
                 ),

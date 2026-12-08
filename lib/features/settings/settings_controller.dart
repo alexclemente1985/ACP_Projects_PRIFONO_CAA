@@ -33,11 +33,15 @@ class SettingsController extends ChangeNotifier {
   /// Minutos sem toque até a edição travar sozinha (0 = desligado; E6-5).
   static const String editIdleMinutesKey = 'edit_idle_minutes';
 
+  /// Barra de frase em largura total no celular: 'true' ou 'false' (ADR-062).
+  static const String sentenceBarFullWidthKey = 'sentence_bar_full_width';
+
   final SettingsRepository _repository;
   final AppLanguage defaultLanguage;
   ThemeMode _themeMode = ThemeMode.system;
   String? _pin;
   int _editIdleMinutes = EditIdleTimeout.defaultMinutes;
+  bool _sentenceBarFullWidth = true;
   AppLanguage _language;
   List<Locale> _deviceLocales;
 
@@ -61,6 +65,9 @@ class SettingsController extends ChangeNotifier {
   /// O mesmo valor como tempo de espera; `null` = o bloqueio está desligado.
   Duration? get editIdleTimeout => EditIdleTimeout.toDuration(_editIdleMinutes);
 
+  /// No celular em pé, a frase ocupa a largura toda? Ligado por padrão.
+  bool get sentenceBarFullWidth => _sentenceBarFullWidth;
+
   /// Carrega as preferências salvas. Chamar uma vez, antes do primeiro frame.
   Future<void> load() async {
     final stored = await _repository.read(themeModeKey);
@@ -77,17 +84,34 @@ class SettingsController extends ChangeNotifier {
     final loadedIdle = EditIdleTimeout.fromStorage(
       await _repository.read(editIdleMinutesKey),
     );
+    // Só o 'false' gravado desliga: qualquer outra coisa vale o padrão.
+    final loadedFullWidth =
+        await _repository.read(sentenceBarFullWidthKey) != 'false';
     if (loaded == _themeMode &&
         loadedPin == _pin &&
         loadedLanguage == _language &&
-        loadedIdle == _editIdleMinutes) {
+        loadedIdle == _editIdleMinutes &&
+        loadedFullWidth == _sentenceBarFullWidth) {
       return;
     }
     _themeMode = loaded;
     _pin = loadedPin;
     _language = loadedLanguage;
     _editIdleMinutes = loadedIdle;
+    _sentenceBarFullWidth = loadedFullWidth;
     notifyListeners();
+  }
+
+  /// Atualiza a tela primeiro e grava depois, como o tema.
+  Future<void> setSentenceBarFullWidth(bool enabled) async {
+    if (enabled == _sentenceBarFullWidth) return;
+    _sentenceBarFullWidth = enabled;
+    notifyListeners();
+    try {
+      await _repository.write(sentenceBarFullWidthKey, enabled.toString());
+    } on Exception catch (error) {
+      debugPrint('Falha ao salvar o layout da barra de frase: $error');
+    }
   }
 
   Future<void> setLanguage(AppLanguage language) async {

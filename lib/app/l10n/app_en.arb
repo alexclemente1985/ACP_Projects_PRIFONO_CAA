@@ -228,5 +228,9 @@
   "boardFileTooLarge": "The file is too large.",
   "boardFileImportFailed": "Couldn’t import. Nothing was changed.",
   "boardFileMissingMessage": "{count, plural, =1{Couldn’t download 1 pictogram. Check your connection. If you import anyway, the card will have no picture; creating the board’s PDF while online downloads what is missing.} other{Couldn’t download {count} pictograms. Check your connection. If you import anyway, the cards will have no pictures; creating the board’s PDF while online downloads what is missing.}}",
-  "boardFileMissingContinue": "Import anyway"
+  "boardFileMissingContinue": "Import anyway",
+  "sentenceSpeakShort": "Speak",
+  "settingsSentenceBarSection": "Sentence bar",
+  "settingsSentenceBarFullWidth": "Use the full screen width",
+  "settingsSentenceBarFullWidthHelp": "With the phone upright, the sentence takes a whole line, with larger pictures, and the buttons go below."
 }

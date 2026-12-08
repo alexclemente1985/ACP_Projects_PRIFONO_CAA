@@ -228,5 +228,9 @@
   "boardFileTooLarge": "El archivo es demasiado grande.",
   "boardFileImportFailed": "No se pudo importar. No se ha cambiado nada.",
   "boardFileMissingMessage": "{count, plural, =1{No se pudo descargar 1 pictograma. Revisa la conexión. Si importas de todos modos, la tarjeta quedará sin la imagen; generar el PDF del tablero con conexión descarga lo que falte.} other{No se pudieron descargar {count} pictogramas. Revisa la conexión. Si importas de todos modos, las tarjetas quedarán sin las imágenes; generar el PDF del tablero con conexión descarga lo que falte.}}",
-  "boardFileMissingContinue": "Importar de todos modos"
+  "boardFileMissingContinue": "Importar de todos modos",
+  "sentenceSpeakShort": "Hablar",
+  "settingsSentenceBarSection": "Barra de frase",
+  "settingsSentenceBarFullWidth": "Usar todo el ancho de la pantalla",
+  "settingsSentenceBarFullWidthHelp": "Con el teléfono en vertical, la frase ocupa una línea entera, con imágenes más grandes, y los botones quedan debajo."
 }

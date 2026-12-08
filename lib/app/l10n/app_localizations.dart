@@ -1347,6 +1347,30 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Importar assim mesmo'**
   String get boardFileMissingContinue;
+
+  /// No description provided for @sentenceSpeakShort.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falar'**
+  String get sentenceSpeakShort;
+
+  /// No description provided for @settingsSentenceBarSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Barra de frase'**
+  String get settingsSentenceBarSection;
+
+  /// No description provided for @settingsSentenceBarFullWidth.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usar a largura toda da tela'**
+  String get settingsSentenceBarFullWidth;
+
+  /// No description provided for @settingsSentenceBarFullWidthHelp.
+  ///
+  /// In pt, this message translates to:
+  /// **'No celular em pé, a frase ocupa uma linha inteira, com figuras maiores, e os botões ficam embaixo.'**
+  String get settingsSentenceBarFullWidthHelp;
 }
 
 class _AppLocalizationsDelegate

@@ -5,6 +5,7 @@ import 'package:prifono_caa/app/app_scope.dart';
 import 'package:prifono_caa/app/l10n/app_localizations.dart';
 import 'package:prifono_caa/features/about/credits_page.dart';
 import 'package:prifono_caa/features/pin/presentation/pin_flows.dart';
+import 'package:prifono_caa/features/sentence/domain/sentence_bar_layout.dart';
 import 'package:prifono_caa/features/settings/domain/app_language.dart';
 import 'package:prifono_caa/features/settings/domain/edit_idle_timeout.dart';
 
@@ -166,6 +167,31 @@ class SettingsPage extends StatelessWidget {
                   );
                 },
               ),
+              // Só em celular: no tablet a opção não teria efeito (ADR-062).
+              if (SentenceBarLayout.isPhone(MediaQuery.sizeOf(context))) ...[
+                const SizedBox(height: 24),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.settingsSentenceBarSection,
+                    style: textTheme.titleLarge,
+                  ),
+                ),
+                ListenableBuilder(
+                  listenable: settings,
+                  builder: (context, _) {
+                    return SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(l10n.settingsSentenceBarFullWidth),
+                      subtitle: Text(l10n.settingsSentenceBarFullWidthHelp),
+                      value: settings.sentenceBarFullWidth,
+                      onChanged: (on) => unawaited(
+                        settings.setSentenceBarFullWidth(on),
+                      ),
+                    );
+                  },
+                ),
+              ],
               const SizedBox(height: 24),
               OutlinedButton(
                 onPressed: () => Navigator.of(context).push(

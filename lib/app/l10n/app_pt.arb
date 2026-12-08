@@ -405,5 +405,9 @@
       }
     }
   },
-  "boardFileMissingContinue": "Importar assim mesmo"
+  "boardFileMissingContinue": "Importar assim mesmo",
+  "sentenceSpeakShort": "Falar",
+  "settingsSentenceBarSection": "Barra de frase",
+  "settingsSentenceBarFullWidth": "Usar a largura toda da tela",
+  "settingsSentenceBarFullWidthHelp": "No celular em pé, a frase ocupa uma linha inteira, com figuras maiores, e os botões ficam embaixo."
 }

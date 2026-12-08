@@ -775,4 +775,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get boardFileMissingContinue => 'Importar assim mesmo';
+
+  @override
+  String get sentenceSpeakShort => 'Falar';
+
+  @override
+  String get settingsSentenceBarSection => 'Barra de frase';
+
+  @override
+  String get settingsSentenceBarFullWidth => 'Usar a largura toda da tela';
+
+  @override
+  String get settingsSentenceBarFullWidthHelp =>
+      'No celular em pé, a frase ocupa uma linha inteira, com figuras maiores, e os botões ficam embaixo.';
 }

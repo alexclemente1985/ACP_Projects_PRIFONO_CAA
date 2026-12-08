@@ -11,6 +11,7 @@ import 'package:prifono_caa/features/boards/domain/board.dart';
 import 'package:prifono_caa/features/boards/domain/board_card.dart';
 import 'package:prifono_caa/features/boards/domain/board_cell_size.dart';
 import 'package:prifono_caa/features/boards/domain/board_move.dart';
+import 'package:prifono_caa/features/boards/domain/card_face_layout.dart';
 import 'package:prifono_caa/features/boards/domain/card_size_rules.dart';
 import 'package:prifono_caa/features/boards/presentation/board_cards_controller.dart';
 import 'package:prifono_caa/features/boards/presentation/board_grid_geometry.dart';
@@ -20,6 +21,7 @@ import 'package:prifono_caa/features/boards/presentation/card_label_fit.dart';
 import 'package:prifono_caa/features/boards/presentation/card_move_dialog.dart';
 import 'package:prifono_caa/features/boards/presentation/word_class_text.dart';
 import 'package:prifono_caa/features/editing/presentation/edit_lock_button.dart';
+import 'package:prifono_caa/features/sentence/domain/sentence_bar_layout.dart';
 import 'package:prifono_caa/features/sentence/domain/sentence_item.dart';
 import 'package:prifono_caa/features/sentence/presentation/sentence_bar.dart';
 import 'package:prifono_caa/features/speech/presentation/speak_with_feedback.dart';
@@ -296,7 +298,8 @@ class _BoardPageState extends State<BoardPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final editMode = AppScope.of(context).editMode;
+    final scope = AppScope.of(context);
+    final editMode = scope.editMode;
 
     return Scaffold(
       appBar: AppBar(
@@ -305,7 +308,9 @@ class _BoardPageState extends State<BoardPage> {
       ),
       body: SafeArea(
         child: ListenableBuilder(
-          listenable: Listenable.merge([_controller, editMode]),
+          listenable: Listenable.merge(
+            [_controller, editMode, scope.settings],
+          ),
           builder: (context, _) {
             switch (_controller.status) {
               case CardsStatus.loading:
@@ -341,7 +346,11 @@ class _BoardPageState extends State<BoardPage> {
         builder: (context, constraints) {
           return Column(
             children: [
-              SentenceBar(controller: AppScope.of(context).sentence),
+              SentenceBar(
+                controller: AppScope.of(context).sentence,
+                stacked: AppScope.of(context).settings.sentenceBarFullWidth &&
+                    SentenceBarLayout.fitsStacked(MediaQuery.sizeOf(context)),
+              ),
               const SizedBox(height: 12),
               // Texto ACIMA da grade (convenção do projeto para testes e
               // leitura).
@@ -737,7 +746,8 @@ TextStyle _cardLabelStyle(BuildContext context, Color color) {
 
 /// Miolo do card: imagem (se houver) e rótulo. O tamanho-base do rótulo vem
 /// da célula (cresce no tablet) e o rótulo nunca fica sem espaço para duas
-/// linhas no piso (ADR-041, decisão 2).
+/// linhas no piso (ADR-041, decisão 2). Em célula achatada, a imagem vai para
+/// o lado do rótulo (ADR-063).
 class _CardContent extends StatelessWidget {
   const _CardContent({
     required this.label,
@@ -752,6 +762,9 @@ class _CardContent extends StatelessWidget {
   final bool linked;
 
   static const double _padding = 6;
+
+  /// Na célula achatada cada dp de altura conta: margens menores.
+  static const double _flatPadding = 3;
 
   /// Com imagem, o rótulo ganha pelo menos esta fração da altura útil e no
   /// máximo [_labelMaxShare].
@@ -770,10 +783,53 @@ class _CardContent extends StatelessWidget {
         final baseSize = CardLabelFit.baseSizeFor(
           math.min(box.maxWidth, box.maxHeight),
         );
-        final innerHeight = math.max(0.0, box.maxHeight - 2 * _padding);
+        final flat = CardFaceLayout.imageBeside(
+          width: box.maxWidth,
+          height: box.maxHeight,
+        );
+        final beside = image != null && flat;
+        final padding = beside ? _flatPadding : _padding;
+        final innerHeight = math.max(0.0, box.maxHeight - 2 * padding);
 
         final Widget body;
-        if (image == null) {
+        if (image != null && flat) {
+          // Sem altura para duas linhas (fonte ampliada), usa uma só em vez
+          // de cortar a segunda pela metade.
+          final twoLines = CardLabelFit.twoLinesHeight(
+            style: style,
+            baseSize: baseSize,
+            textScaler: scaler,
+            textDirection: direction,
+          );
+          body = label.isEmpty
+              ? _CardImage(file: image, padding: 2)
+              : Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(
+                      width: math.min(innerHeight, box.maxWidth / 2),
+                      child: _CardImage(file: image, padding: 2),
+                    ),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: Padding(
+                        // Espaço para o ícone de pasta não cobrir o texto.
+                        padding: EdgeInsetsDirectional.only(
+                          end: linked ? 14 : 0,
+                        ),
+                        child: _CardLabel(
+                          label: label,
+                          style: style,
+                          baseSize: baseSize,
+                          maxLines: twoLines <= innerHeight
+                              ? CardLabelFit.maxLines
+                              : 1,
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+        } else if (image == null) {
           body = _CardLabel(label: label, style: style, baseSize: baseSize);
         } else {
           final twoLines = CardLabelFit.twoLinesHeight(
@@ -804,14 +860,14 @@ class _CardContent extends StatelessWidget {
         return Stack(
           fit: StackFit.expand,
           children: [
-            Padding(padding: const EdgeInsets.all(_padding), child: body),
+            Padding(padding: EdgeInsets.all(padding), child: body),
             if (linked)
               Positioned(
-                top: 4,
-                right: 4,
+                top: beside ? 2 : 4,
+                right: beside ? 2 : 4,
                 child: Icon(
                   Icons.folder_outlined,
-                  size: 22,
+                  size: beside ? 16 : 22,
                   color: foreground,
                 ),
               ),
@@ -824,9 +880,12 @@ class _CardContent extends StatelessWidget {
 
 /// Pictograma sobre placa branca (ADR-029): contraste independe do tema.
 class _CardImage extends StatelessWidget {
-  const _CardImage({required this.file});
+  const _CardImage({required this.file, this.padding = 4});
 
   final File file;
+
+  /// Respiro entre a placa branca e o pictograma.
+  final double padding;
 
   @override
   Widget build(BuildContext context) {
@@ -836,7 +895,7 @@ class _CardImage extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(4),
+        padding: EdgeInsets.all(padding),
         child: Image.file(
           file,
           fit: BoxFit.contain,
@@ -861,11 +920,13 @@ class _CardLabel extends StatelessWidget {
     required this.label,
     required this.style,
     required this.baseSize,
+    this.maxLines = CardLabelFit.maxLines,
   });
 
   final String label;
   final TextStyle style;
   final double baseSize;
+  final int maxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -886,7 +947,7 @@ class _CardLabel extends StatelessWidget {
           child: Text(
             label,
             textAlign: TextAlign.center,
-            maxLines: CardLabelFit.maxLines,
+            maxLines: maxLines,
             overflow: TextOverflow.ellipsis,
             style: style.copyWith(fontSize: size),
           ),
