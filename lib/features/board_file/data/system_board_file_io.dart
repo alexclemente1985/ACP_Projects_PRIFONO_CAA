@@ -24,7 +24,7 @@ class SystemBoardFileIo implements BoardFileIo {
     final file = await FilePicker.pickFile();
     if (file == null) return null;
     final length = file.lengthSync() ?? await file.length();
-    if (length != null && length > BoardFileCodec.maxFileBytes) {
+    if (length != null && length > BoardFileCodec.maxFileBytesWithPhotos) {
       throw const BoardFileException(BoardFileError.tooLarge);
     }
     return file.readAsBytes();

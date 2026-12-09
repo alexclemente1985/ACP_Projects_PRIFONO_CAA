@@ -434,5 +434,18 @@
         "type": "int"
       }
     }
-  }
+  },
+  "boardFilePhotosTitle": "Incluir as fotos?",
+  "boardFilePhotosBody": "{count, plural, =1{As pranchas têm 1 foto própria.} other{As pranchas têm {count} fotos próprias.}} O arquivo não tem senha: quem o receber poderá ver as fotos. Sem as fotos, os cards ficam só com o texto e o pictograma.",
+  "@boardFilePhotosBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "boardFilePhotosInclude": "Incluir fotos",
+  "boardFilePhotosExclude": "Sem fotos",
+  "boardFilePhotosTooLargeBody": "Com as fotos, o arquivo passa do limite de 40 MB. Você pode exportar sem as fotos.",
+  "boardFilePhotosLicense": "As fotos deste arquivo foram feitas ou escolhidas por quem criou as pranchas. Não são pictogramas do ARASAAC e não estão sob a licença do ARASAAC."
 }

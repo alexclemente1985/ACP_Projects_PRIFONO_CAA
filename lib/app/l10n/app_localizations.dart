@@ -1479,6 +1479,42 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'As fotos já ocupam {megabytes} MB. Perto de 25 MB, a cópia de segurança automática do Android deixa de ser feita. Exporte as pranchas e guarde o arquivo fora do aparelho.'**
   String photoSizeNoticeBody(int megabytes);
+
+  /// No description provided for @boardFilePhotosTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Incluir as fotos?'**
+  String get boardFilePhotosTitle;
+
+  /// No description provided for @boardFilePhotosBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{As pranchas têm 1 foto própria.} other{As pranchas têm {count} fotos próprias.}} O arquivo não tem senha: quem o receber poderá ver as fotos. Sem as fotos, os cards ficam só com o texto e o pictograma.'**
+  String boardFilePhotosBody(int count);
+
+  /// No description provided for @boardFilePhotosInclude.
+  ///
+  /// In pt, this message translates to:
+  /// **'Incluir fotos'**
+  String get boardFilePhotosInclude;
+
+  /// No description provided for @boardFilePhotosExclude.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem fotos'**
+  String get boardFilePhotosExclude;
+
+  /// No description provided for @boardFilePhotosTooLargeBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com as fotos, o arquivo passa do limite de 40 MB. Você pode exportar sem as fotos.'**
+  String get boardFilePhotosTooLargeBody;
+
+  /// No description provided for @boardFilePhotosLicense.
+  ///
+  /// In pt, this message translates to:
+  /// **'As fotos deste arquivo foram feitas ou escolhidas por quem criou as pranchas. Não são pictogramas do ARASAAC e não estão sob a licença do ARASAAC.'**
+  String get boardFilePhotosLicense;
 }
 
 class _AppLocalizationsDelegate

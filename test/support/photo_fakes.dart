@@ -22,6 +22,13 @@ class FakePhotoStore extends PhotoStore {
   /// O que [totalBytes] responde.
   int total = 1000;
 
+  /// Fotos "no disco", por nome: [save] grava aqui e [read] lê daqui. Os
+  /// testes podem pôr fotos direto (`files[nome] = bytes`).
+  final Map<String, Uint8List> files = {};
+
+  /// Se preenchido, [save] falha quando já há tantas fotos gravadas.
+  int? failSaveAfter;
+
   int _next = 0;
 
   /// Nome válido (32 dígitos hexadecimais) da foto de número [index].
@@ -30,15 +37,24 @@ class FakePhotoStore extends PhotoStore {
 
   @override
   Future<String> save(Uint8List jpeg) async {
+    final limit = failSaveAfter;
+    if (limit != null && saved.length >= limit) {
+      throw const FileSystemException('disco cheio');
+    }
     final name = nameOf(_next++);
     saved.add(name);
+    files[name] = jpeg;
     return name;
   }
 
   @override
   Future<void> delete(String name) async {
     deleted.add(name);
+    files.remove(name);
   }
+
+  @override
+  Future<Uint8List?> read(String name) async => files[name];
 
   @override
   Future<int> totalBytes() async => total;

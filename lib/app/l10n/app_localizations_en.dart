@@ -845,4 +845,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String photoSizeNoticeBody(int megabytes) {
     return 'Photos already take up $megabytes MB. Near 25 MB, Android\'s automatic backup stops working. Export the boards and store the file outside the device.';
   }
+
+  @override
+  String get boardFilePhotosTitle => 'Include the photos?';
+
+  @override
+  String boardFilePhotosBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The boards have $count own photos.',
+      one: 'The boards have 1 own photo.',
+    );
+    return '$_temp0 The file has no password: anyone who receives it can see the photos. Without the photos, cards keep only the text and the pictogram.';
+  }
+
+  @override
+  String get boardFilePhotosInclude => 'Include photos';
+
+  @override
+  String get boardFilePhotosExclude => 'No photos';
+
+  @override
+  String get boardFilePhotosTooLargeBody =>
+      'With the photos, the file goes over the 40 MB limit. You can export it without the photos.';
+
+  @override
+  String get boardFilePhotosLicense =>
+      'The photos in this file were taken or chosen by whoever created the boards. They are not ARASAAC pictograms and are not under the ARASAAC license.';
 }

@@ -250,5 +250,11 @@
   "photoNoticeBody": "Las fotos de las tarjetas se guardan solo aquí, y ACP Projects no las recibe. Si el dispositivo se pierde o se estropea, se pierden con él. Para no perderlas, exporta los tableros y guarda el archivo fuera del dispositivo.",
   "photoNoticeOk": "Entendido",
   "photoSizeNoticeTitle": "Muchas fotos guardadas",
-  "photoSizeNoticeBody": "Las fotos ya ocupan {megabytes} MB. Cerca de 25 MB, la copia de seguridad automática de Android deja de hacerse. Exporta los tableros y guarda el archivo fuera del dispositivo."
+  "photoSizeNoticeBody": "Las fotos ya ocupan {megabytes} MB. Cerca de 25 MB, la copia de seguridad automática de Android deja de hacerse. Exporta los tableros y guarda el archivo fuera del dispositivo.",
+  "boardFilePhotosTitle": "¿Incluir las fotos?",
+  "boardFilePhotosBody": "{count, plural, =1{Los tableros tienen 1 foto propia.} other{Los tableros tienen {count} fotos propias.}} El archivo no tiene contraseña: quien lo reciba podrá ver las fotos. Sin las fotos, las tarjetas quedan solo con el texto y el pictograma.",
+  "boardFilePhotosInclude": "Incluir fotos",
+  "boardFilePhotosExclude": "Sin fotos",
+  "boardFilePhotosTooLargeBody": "Con las fotos, el archivo supera el límite de 40 MB. Puedes exportarlo sin las fotos.",
+  "boardFilePhotosLicense": "Las fotos de este archivo fueron hechas o elegidas por quien creó los tableros. No son pictogramas de ARASAAC y no están bajo la licencia de ARASAAC."
 }

@@ -3,6 +3,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:path/path.dart' as p;
+import 'package:prifono_caa/features/photos/domain/photo_name.dart';
 
 /// Guarda no aparelho as fotos próprias dos cards (ADR-061).
 ///
@@ -21,14 +22,12 @@ class PhotoStore {
   /// ADR-064).
   static const int backupWarningBytes = 20 * 1024 * 1024;
 
-  static final RegExp _name = RegExp(r'^[0-9a-f]{32}\.jpg$');
-
   final Directory root;
   final Random _random;
 
   /// Nome gerado pelo app. Qualquer outra coisa (como um caminho vindo de um
   /// arquivo importado) é recusada.
-  static bool isValidName(String name) => _name.hasMatch(name);
+  static bool isValidName(String name) => PhotoName.isValid(name);
 
   /// Onde o arquivo fica (existindo ou não).
   File fileFor(String name) {
@@ -60,6 +59,19 @@ class PhotoStore {
       if (await file.exists()) await file.delete();
     } on FileSystemException {
       // Fica para a arrumação.
+    }
+  }
+
+  /// Os bytes da foto [name], ou `null` se o arquivo não existe ou não dá
+  /// para ler (o card continua sem a imagem). Nome inválido é erro de
+  /// programação. Usado ao exportar o arquivo `.privox` com fotos (ADR-065).
+  Future<Uint8List?> read(String name) async {
+    final file = fileFor(name);
+    try {
+      if (!await file.exists()) return null;
+      return await file.readAsBytes();
+    } on FileSystemException {
+      return null;
     }
   }
 

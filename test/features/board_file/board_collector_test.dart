@@ -34,7 +34,7 @@ void main() {
     final first = boards.first.cards.single.content;
     expect(first.label, 'Comer');
     expect(first.linkBoardId, isNull);
-    expect(first.imagePath, isNull);
+    expect(first.imagePath, '/foto.png');
   });
 
   test('sem raiz, vão todas, na ordem da lista', () async {
@@ -44,6 +44,25 @@ void main() {
 
     expect(boards.map((b) => b.name), ['Parque', 'Casa', 'Comidas', 'Frutas']);
     expect(boards[1].cards.single.linkTo, 2);
+  });
+
+  test('os nomes de foto saem sem repetir, e podem ser trocados', () async {
+    final repository = InMemoryBoardRepository();
+    final board = await repository.createBoard(name: 'Casa');
+    await repository.addCard(board.id, const CardContent(imagePath: 'a.jpg'));
+    await repository.addCard(board.id, const CardContent(imagePath: 'a.jpg'));
+    await repository.addCard(board.id, const CardContent(imagePath: 'b.jpg'));
+    await repository.addCard(board.id, const CardContent(label: 'Sem foto'));
+
+    final boards = await collectBoards(repository);
+
+    expect(photoNamesOf(boards), {'a.jpg', 'b.jpg'});
+    final renamed = withPhotoNames(boards, {'a.jpg': 'novo.jpg'});
+    expect(
+      renamed.single.cards.map((NewCard c) => c.content.imagePath),
+      ['novo.jpg', 'novo.jpg', null, null],
+    );
+    expect(renamed.single.cards.map((NewCard c) => c.content.label).last, 'Sem foto');
   });
 
   test('prancha que não existe mais: nada', () async {

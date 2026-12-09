@@ -28,7 +28,8 @@ Future<bool> importBoardFile(BuildContext context) async {
   try {
     final bytes = await scope.boardFiles.pick();
     if (bytes == null) return false;
-    final incoming = BoardFileCodec.decode(bytes);
+    final file = BoardFileCodec.decodeFile(bytes);
+    final incoming = file.boards;
 
     say(l10n.boardFileImporting, duration: const Duration(minutes: 5));
     // Antes de gravar: se faltar figura, ainda dá para desistir.
@@ -42,12 +43,29 @@ Future<bool> importBoardFile(BuildContext context) async {
       if (!await _confirmMissing(context, missing)) return false;
     }
 
-    final existing = await scope.boards.listBoards();
-    final created = await scope.boards.importBoards(
-      withUniqueNames(incoming, [for (final board in existing) board.name]),
-    );
-    say(l10n.boardFileImported(created.length));
-    return true;
+    // As fotos entram com nomes novos, gerados aqui: o nome que vem do
+    // arquivo nunca vira nome de arquivo no aparelho (ADR-065).
+    final saved = <String, String>{};
+    try {
+      for (final MapEntry(key: name, value: jpeg) in file.photos.entries) {
+        saved[name] = await scope.photos.save(jpeg);
+      }
+      final existing = await scope.boards.listBoards();
+      final created = await scope.boards.importBoards(
+        withUniqueNames(
+          withPhotoNames(incoming, saved),
+          [for (final board in existing) board.name],
+        ),
+      );
+      say(l10n.boardFileImported(created.length));
+      return true;
+    } on Object {
+      // Tudo ou nada: se algo falhou, as fotos já gravadas saem também.
+      for (final name in saved.values) {
+        await scope.photos.delete(name);
+      }
+      rethrow;
+    }
   } on BoardFileException catch (error) {
     say(switch (error.kind) {
       BoardFileError.invalid => l10n.boardFileInvalid,

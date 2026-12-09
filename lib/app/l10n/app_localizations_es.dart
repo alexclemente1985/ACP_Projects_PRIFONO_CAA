@@ -852,4 +852,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String photoSizeNoticeBody(int megabytes) {
     return 'Las fotos ya ocupan $megabytes MB. Cerca de 25 MB, la copia de seguridad automática de Android deja de hacerse. Exporta los tableros y guarda el archivo fuera del dispositivo.';
   }
+
+  @override
+  String get boardFilePhotosTitle => '¿Incluir las fotos?';
+
+  @override
+  String boardFilePhotosBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Los tableros tienen $count fotos propias.',
+      one: 'Los tableros tienen 1 foto propia.',
+    );
+    return '$_temp0 El archivo no tiene contraseña: quien lo reciba podrá ver las fotos. Sin las fotos, las tarjetas quedan solo con el texto y el pictograma.';
+  }
+
+  @override
+  String get boardFilePhotosInclude => 'Incluir fotos';
+
+  @override
+  String get boardFilePhotosExclude => 'Sin fotos';
+
+  @override
+  String get boardFilePhotosTooLargeBody =>
+      'Con las fotos, el archivo supera el límite de 40 MB. Puedes exportarlo sin las fotos.';
+
+  @override
+  String get boardFilePhotosLicense =>
+      'Las fotos de este archivo fueron hechas o elegidas por quien creó los tableros. No son pictogramas de ARASAAC y no están bajo la licencia de ARASAAC.';
 }

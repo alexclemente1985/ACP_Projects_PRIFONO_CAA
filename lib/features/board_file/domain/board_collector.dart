@@ -7,7 +7,8 @@ import 'package:prifono_caa/features/boards/domain/new_board.dart';
 /// As pranchas que vão para o arquivo (ADR-054). Sem [rootId], todas. Com ele,
 /// a prancha e tudo o que ela alcança por link, com a raiz em primeiro.
 ///
-/// A imagem própria (`imagePath`) não vai: o arquivo não leva imagens.
+/// O `imagePath` (nome da foto do card) acompanha o card; quem gera o arquivo
+/// decide se as fotos vão (ADR-065).
 Future<List<NewBoard>> collectBoards(
   BoardRepository repository, {
   int? rootId,
@@ -50,6 +51,46 @@ Future<List<NewBoard>> collectBoards(
                 label: card.content.label,
                 speechText: card.content.speechText,
                 symbol: card.content.symbol,
+                imagePath: card.content.imagePath,
+                backgroundColor: card.content.backgroundColor,
+                wordClass: card.content.wordClass,
+              ),
+            ),
+        ],
+      ),
+  ];
+}
+
+/// Os nomes de foto usados pelas [boards], sem repetir.
+Set<String> photoNamesOf(List<NewBoard> boards) {
+  return {
+    for (final board in boards)
+      for (final card in board.cards) ?card.content.imagePath,
+  };
+}
+
+/// As [boards] com cada `imagePath` trocado pelo nome em [renamed]; nome que
+/// não está no mapa deixa o card sem foto.
+List<NewBoard> withPhotoNames(
+  List<NewBoard> boards,
+  Map<String, String> renamed,
+) {
+  return [
+    for (final board in boards)
+      NewBoard(
+        name: board.name,
+        gridColumns: board.gridColumns,
+        gridRows: board.gridRows,
+        cards: [
+          for (final card in board.cards)
+            NewCard(
+              placement: card.placement,
+              linkTo: card.linkTo,
+              content: CardContent(
+                label: card.content.label,
+                speechText: card.content.speechText,
+                symbol: card.content.symbol,
+                imagePath: renamed[card.content.imagePath],
                 backgroundColor: card.content.backgroundColor,
                 wordClass: card.content.wordClass,
               ),

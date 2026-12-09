@@ -849,4 +849,32 @@ class AppLocalizationsPt extends AppLocalizations {
   String photoSizeNoticeBody(int megabytes) {
     return 'As fotos já ocupam $megabytes MB. Perto de 25 MB, a cópia de segurança automática do Android deixa de ser feita. Exporte as pranchas e guarde o arquivo fora do aparelho.';
   }
+
+  @override
+  String get boardFilePhotosTitle => 'Incluir as fotos?';
+
+  @override
+  String boardFilePhotosBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'As pranchas têm $count fotos próprias.',
+      one: 'As pranchas têm 1 foto própria.',
+    );
+    return '$_temp0 O arquivo não tem senha: quem o receber poderá ver as fotos. Sem as fotos, os cards ficam só com o texto e o pictograma.';
+  }
+
+  @override
+  String get boardFilePhotosInclude => 'Incluir fotos';
+
+  @override
+  String get boardFilePhotosExclude => 'Sem fotos';
+
+  @override
+  String get boardFilePhotosTooLargeBody =>
+      'Com as fotos, o arquivo passa do limite de 40 MB. Você pode exportar sem as fotos.';
+
+  @override
+  String get boardFilePhotosLicense =>
+      'As fotos deste arquivo foram feitas ou escolhidas por quem criou as pranchas. Não são pictogramas do ARASAAC e não estão sob a licença do ARASAAC.';
 }
