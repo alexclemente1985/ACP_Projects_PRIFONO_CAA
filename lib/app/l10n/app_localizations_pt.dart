@@ -788,4 +788,65 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingsSentenceBarFullWidthHelp =>
       'No celular em pé, a frase ocupa uma linha inteira, com figuras maiores, e os botões ficam embaixo.';
+
+  @override
+  String get cardImageSectionTitle => 'Imagem';
+
+  @override
+  String get cardPhotoChoose => 'Foto';
+
+  @override
+  String get cardPhotoChange => 'Trocar foto';
+
+  @override
+  String get cardPhotoRemove => 'Remover foto';
+
+  @override
+  String get cardPhotoSourceTitle => 'Foto do card';
+
+  @override
+  String get cardPhotoTake => 'Tirar foto';
+
+  @override
+  String get cardPhotoGallery => 'Escolher da galeria';
+
+  @override
+  String get cardPhotoProcessing => 'Preparando a foto…';
+
+  @override
+  String get cardPhotoReady => 'Foto adicionada ao card.';
+
+  @override
+  String get photoErrorTooLarge =>
+      'Esta imagem é grande demais. Escolha outra.';
+
+  @override
+  String get photoErrorUnreadable =>
+      'Não foi possível ler esta imagem. Escolha outra.';
+
+  @override
+  String get photoErrorPickerFailed =>
+      'Não foi possível abrir a câmera ou a galeria. Tente de novo.';
+
+  @override
+  String get photoErrorSaveFailed =>
+      'Não foi possível guardar a foto no aparelho. Confira se há espaço livre.';
+
+  @override
+  String get photoNoticeTitle => 'As fotos ficam neste aparelho';
+
+  @override
+  String get photoNoticeBody =>
+      'As fotos dos cards são guardadas só aqui, e a ACP Projects não as recebe. Se o aparelho for perdido ou quebrar, elas se perdem junto. Para não perdê-las, exporte as pranchas e guarde o arquivo fora do aparelho.';
+
+  @override
+  String get photoNoticeOk => 'Entendi';
+
+  @override
+  String get photoSizeNoticeTitle => 'Muitas fotos guardadas';
+
+  @override
+  String photoSizeNoticeBody(int megabytes) {
+    return 'As fotos já ocupam $megabytes MB. Perto de 25 MB, a cópia de segurança automática do Android deixa de ser feita. Exporte as pranchas e guarde o arquivo fora do aparelho.';
+  }
 }

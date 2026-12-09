@@ -48,6 +48,12 @@ dependencies:
   archive: ^4.0.0
   # Grava em JPEG as fotos dos cards (ADR-061). Já vinha com o `pdf`.
   image: ^4.13.1
+  # Câmera e galeria para a foto do card (ADR-064). Os dois pacotes abaixo são
+  # o `image_picker_android` e a interface dele: só servem para ligar o seletor
+  # de fotos novo do Android 12 ou anterior (README do image_picker_android).
+  image_picker: ^1.2.4
+  image_picker_android: ^0.8.13
+  image_picker_platform_interface: ^2.11.0
 
 dev_dependencies:
   flutter_test:

@@ -1371,6 +1371,114 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'No celular em pé, a frase ocupa uma linha inteira, com figuras maiores, e os botões ficam embaixo.'**
   String get settingsSentenceBarFullWidthHelp;
+
+  /// No description provided for @cardImageSectionTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imagem'**
+  String get cardImageSectionTitle;
+
+  /// No description provided for @cardPhotoChoose.
+  ///
+  /// In pt, this message translates to:
+  /// **'Foto'**
+  String get cardPhotoChoose;
+
+  /// No description provided for @cardPhotoChange.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trocar foto'**
+  String get cardPhotoChange;
+
+  /// No description provided for @cardPhotoRemove.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover foto'**
+  String get cardPhotoRemove;
+
+  /// No description provided for @cardPhotoSourceTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Foto do card'**
+  String get cardPhotoSourceTitle;
+
+  /// No description provided for @cardPhotoTake.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tirar foto'**
+  String get cardPhotoTake;
+
+  /// No description provided for @cardPhotoGallery.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolher da galeria'**
+  String get cardPhotoGallery;
+
+  /// No description provided for @cardPhotoProcessing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preparando a foto…'**
+  String get cardPhotoProcessing;
+
+  /// No description provided for @cardPhotoReady.
+  ///
+  /// In pt, this message translates to:
+  /// **'Foto adicionada ao card.'**
+  String get cardPhotoReady;
+
+  /// No description provided for @photoErrorTooLarge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta imagem é grande demais. Escolha outra.'**
+  String get photoErrorTooLarge;
+
+  /// No description provided for @photoErrorUnreadable.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível ler esta imagem. Escolha outra.'**
+  String get photoErrorUnreadable;
+
+  /// No description provided for @photoErrorPickerFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível abrir a câmera ou a galeria. Tente de novo.'**
+  String get photoErrorPickerFailed;
+
+  /// No description provided for @photoErrorSaveFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível guardar a foto no aparelho. Confira se há espaço livre.'**
+  String get photoErrorSaveFailed;
+
+  /// No description provided for @photoNoticeTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'As fotos ficam neste aparelho'**
+  String get photoNoticeTitle;
+
+  /// No description provided for @photoNoticeBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'As fotos dos cards são guardadas só aqui, e a ACP Projects não as recebe. Se o aparelho for perdido ou quebrar, elas se perdem junto. Para não perdê-las, exporte as pranchas e guarde o arquivo fora do aparelho.'**
+  String get photoNoticeBody;
+
+  /// No description provided for @photoNoticeOk.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entendi'**
+  String get photoNoticeOk;
+
+  /// No description provided for @photoSizeNoticeTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Muitas fotos guardadas'**
+  String get photoSizeNoticeTitle;
+
+  /// No description provided for @photoSizeNoticeBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'As fotos já ocupam {megabytes} MB. Perto de 25 MB, a cópia de segurança automática do Android deixa de ser feita. Exporte as pranchas e guarde o arquivo fora do aparelho.'**
+  String photoSizeNoticeBody(int megabytes);
 }
 
 class _AppLocalizationsDelegate

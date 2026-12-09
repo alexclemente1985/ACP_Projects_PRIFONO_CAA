@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 import 'package:prifono_caa/features/symbols/domain/symbol_provider.dart';
@@ -29,6 +30,13 @@ class SymbolImageStore {
 
   /// Downloads em andamento, por caminho de arquivo (evita baixar 2x).
   final Map<String, Future<File>> _inFlight = {};
+
+  final _ImageChanges _changes = _ImageChanges();
+
+  /// Avisa cada vez que uma imagem nova termina de chegar ao disco. A prancha
+  /// aberta usa isto para trocar o "imagem indisponível" pela figura que
+  /// acabou de ser baixada (ADR-064; ver `LibraryMaintenance`).
+  Listenable get changes => _changes;
 
   static const List<int> _pngSignature = [
     0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, //
@@ -108,6 +116,7 @@ class SymbolImageStore {
     final temp = File('${file.path}.tmp');
     await temp.writeAsBytes(response.bodyBytes, flush: true);
     await temp.rename(file.path);
+    _changes.notifyArrival();
     return file;
   }
 
@@ -120,4 +129,9 @@ class SymbolImageStore {
   }
 
   void close() => _client.close();
+}
+
+/// Canal só de "chegou uma imagem" (sem estado), para [SymbolImageStore.changes].
+class _ImageChanges extends ChangeNotifier {
+  void notifyArrival() => notifyListeners();
 }

@@ -16,6 +16,11 @@ class PhotoStore {
   /// Android (`android/app/src/main/res/xml`).
   static const String folderName = 'photos';
 
+  /// Acima deste total (20 MB), o app avisa que a cópia de segurança do
+  /// Android, limitada a 25 MB por app, pode deixar de ser feita (ADR-061,
+  /// ADR-064).
+  static const int backupWarningBytes = 20 * 1024 * 1024;
+
   static final RegExp _name = RegExp(r'^[0-9a-f]{32}\.jpg$');
 
   final Directory root;
@@ -43,6 +48,19 @@ class PhotoStore {
     await temp.writeAsBytes(jpeg, flush: true);
     await temp.rename(file.path);
     return name;
+  }
+
+  /// Apaga uma foto que o editor criou e não vai usar (trocada, removida ou
+  /// de um card que não foi salvo). Nome inválido é erro de programação; foto
+  /// que já não existe ou que não dá para apagar agora fica por conta da
+  /// arrumação na abertura seguinte do app (ADR-061).
+  Future<void> delete(String name) async {
+    final file = fileFor(name);
+    try {
+      if (await file.exists()) await file.delete();
+    } on FileSystemException {
+      // Fica para a arrumação.
+    }
   }
 
   /// Espaço ocupado pelas fotos, em bytes.

@@ -17,6 +17,7 @@ import 'package:prifono_caa/features/boards/presentation/board_cards_controller.
 import 'package:prifono_caa/features/boards/presentation/board_grid_geometry.dart';
 import 'package:prifono_caa/features/boards/presentation/card_colors.dart';
 import 'package:prifono_caa/features/boards/presentation/card_editor_page.dart';
+import 'package:prifono_caa/features/boards/presentation/card_image_file.dart';
 import 'package:prifono_caa/features/boards/presentation/card_label_fit.dart';
 import 'package:prifono_caa/features/boards/presentation/card_move_dialog.dart';
 import 'package:prifono_caa/features/boards/presentation/word_class_text.dart';
@@ -25,7 +26,6 @@ import 'package:prifono_caa/features/sentence/domain/sentence_bar_layout.dart';
 import 'package:prifono_caa/features/sentence/domain/sentence_item.dart';
 import 'package:prifono_caa/features/sentence/presentation/sentence_bar.dart';
 import 'package:prifono_caa/features/speech/presentation/speak_with_feedback.dart';
-import 'package:prifono_caa/features/symbols/domain/symbol_provider.dart';
 
 /// Tela da prancha: cards em posições da grade (ADR-042), sem rolagem
 /// (ADR-025). A grade ocupa toda a área livre da tela e toda posição sem card
@@ -463,7 +463,17 @@ class _BoardGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final store = AppScope.of(context).symbolImages;
+    // Um pictograma que acaba de ser baixado (por exemplo, depois de restaurar
+    // a cópia de segurança, ADR-061) troca o "imagem indisponível" pela
+    // figura, sem sair da prancha (ADR-064).
+    return ListenableBuilder(
+      listenable: AppScope.of(context).symbolImages.changes,
+      builder: (context, _) => _buildGrid(context),
+    );
+  }
+
+  Widget _buildGrid(BuildContext context) {
+    final scope = AppScope.of(context);
     final columns = board.gridColumns;
     final rows = board.gridRows;
     final blanks = BoardGridGeometry.blankCells(
@@ -473,9 +483,11 @@ class _BoardGrid extends StatelessWidget {
     );
 
     File? imageOf(BoardCard card) {
-      final symbol = card.content.symbol;
-      if (symbol == null) return null;
-      return store.fileFor(symbol, size: SymbolImageSize.medium);
+      return cardImageFile(
+        scope,
+        imagePath: card.content.imagePath,
+        symbol: card.content.symbol,
+      );
     }
 
     BoardCard? cardById(int id) {
@@ -898,6 +910,9 @@ class _CardImage extends StatelessWidget {
         padding: EdgeInsets.all(padding),
         child: Image.file(
           file,
+          // A chave muda quando o arquivo passa a existir: o `Image` não
+          // tenta de novo sozinho depois de um erro de leitura (ADR-064).
+          key: ValueKey<bool>(file.existsSync()),
           fit: BoxFit.contain,
           excludeFromSemantics: true,
           errorBuilder: (context, _, _) => const Center(

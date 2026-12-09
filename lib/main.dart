@@ -12,6 +12,7 @@ import 'package:prifono_caa/features/board_file/data/system_board_file_io.dart';
 import 'package:prifono_caa/features/board_pdf/data/font_licenses.dart';
 import 'package:prifono_caa/features/board_pdf/data/printing_board_pdf_output.dart';
 import 'package:prifono_caa/features/boards/data/sqlite_board_repository.dart';
+import 'package:prifono_caa/features/photos/data/image_picker_photo_picker.dart';
 import 'package:prifono_caa/features/photos/data/photo_store.dart';
 import 'package:prifono_caa/features/settings/data/sqlite_settings_repository.dart';
 import 'package:prifono_caa/features/settings/domain/app_language.dart';
@@ -51,6 +52,9 @@ Future<void> main() async {
   // Aquece a voz na abertura: o primeiro toque num card não espera o motor.
   unawaited(speech.warmUp());
 
+  // Android 15 ou anterior: seletor de fotos novo do sistema, quando houver.
+  ImagePickerPhotoPicker.useAndroidPhotoPicker();
+
   final boards = SqliteBoardRepository(database.db);
   final photos = PhotoStore(
     root: Directory(p.join(supportDir.path, PhotoStore.folderName)),
@@ -73,6 +77,8 @@ Future<void> main() async {
       speech: speech,
       pdfOutput: const PrintingBoardPdfOutput(),
       boardFiles: const SystemBoardFileIo(),
+      photos: photos,
+      photoPicker: ImagePickerPhotoPicker(),
       child: const PrifonoApp(),
     ),
   );

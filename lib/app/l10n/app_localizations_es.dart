@@ -792,4 +792,64 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingsSentenceBarFullWidthHelp =>
       'Con el teléfono en vertical, la frase ocupa una línea entera, con imágenes más grandes, y los botones quedan debajo.';
+
+  @override
+  String get cardImageSectionTitle => 'Imagen';
+
+  @override
+  String get cardPhotoChoose => 'Foto';
+
+  @override
+  String get cardPhotoChange => 'Cambiar foto';
+
+  @override
+  String get cardPhotoRemove => 'Quitar foto';
+
+  @override
+  String get cardPhotoSourceTitle => 'Foto de la tarjeta';
+
+  @override
+  String get cardPhotoTake => 'Hacer foto';
+
+  @override
+  String get cardPhotoGallery => 'Elegir de la galería';
+
+  @override
+  String get cardPhotoProcessing => 'Preparando la foto…';
+
+  @override
+  String get cardPhotoReady => 'Foto añadida a la tarjeta.';
+
+  @override
+  String get photoErrorTooLarge =>
+      'Esta imagen es demasiado grande. Elige otra.';
+
+  @override
+  String get photoErrorUnreadable => 'No se pudo leer esta imagen. Elige otra.';
+
+  @override
+  String get photoErrorPickerFailed =>
+      'No se pudo abrir la cámara o la galería. Vuelve a intentarlo.';
+
+  @override
+  String get photoErrorSaveFailed =>
+      'No se pudo guardar la foto en el dispositivo. Comprueba que haya espacio libre.';
+
+  @override
+  String get photoNoticeTitle => 'Las fotos se quedan en este dispositivo';
+
+  @override
+  String get photoNoticeBody =>
+      'Las fotos de las tarjetas se guardan solo aquí, y ACP Projects no las recibe. Si el dispositivo se pierde o se estropea, se pierden con él. Para no perderlas, exporta los tableros y guarda el archivo fuera del dispositivo.';
+
+  @override
+  String get photoNoticeOk => 'Entendido';
+
+  @override
+  String get photoSizeNoticeTitle => 'Muchas fotos guardadas';
+
+  @override
+  String photoSizeNoticeBody(int megabytes) {
+    return 'Las fotos ya ocupan $megabytes MB. Cerca de 25 MB, la copia de seguridad automática de Android deja de hacerse. Exporta los tableros y guarda el archivo fuera del dispositivo.';
+  }
 }

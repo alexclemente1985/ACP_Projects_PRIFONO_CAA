@@ -23,9 +23,11 @@ class _EditLockOnBackgroundState extends State<EditLockOnBackground> {
     final editMode = AppScope.of(context).editMode;
     // Ao sair do app o sistema passa por "oculto" e depois "pausado"; travar
     // nos dois é inofensivo (lock é idempotente) e não depende da ordem.
+    // Com a câmera ou o seletor de fotos abertos o app também sai de cena,
+    // mas a edição continua (ADR-064): `lockForBackground` sabe disso.
     _lifecycle = AppLifecycleListener(
-      onHide: editMode.lock,
-      onPause: editMode.lock,
+      onHide: editMode.lockForBackground,
+      onPause: editMode.lockForBackground,
     );
   }
 

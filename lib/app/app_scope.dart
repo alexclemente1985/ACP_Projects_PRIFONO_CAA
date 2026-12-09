@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
+import 'package:path/path.dart' as p;
 import 'package:prifono_caa/features/board_file/data/silent_board_file_io.dart';
 import 'package:prifono_caa/features/board_file/domain/board_file_io.dart';
 import 'package:prifono_caa/features/board_pdf/data/asset_board_pdf_renderer.dart';
@@ -7,6 +10,10 @@ import 'package:prifono_caa/features/board_pdf/domain/board_pdf_output.dart';
 import 'package:prifono_caa/features/board_pdf/domain/board_pdf_renderer.dart';
 import 'package:prifono_caa/features/boards/domain/board_repository.dart';
 import 'package:prifono_caa/features/editing/presentation/edit_mode_controller.dart';
+import 'package:prifono_caa/features/photos/data/photo_processor.dart';
+import 'package:prifono_caa/features/photos/data/photo_store.dart';
+import 'package:prifono_caa/features/photos/data/silent_photo_picker.dart';
+import 'package:prifono_caa/features/photos/domain/photo_picker.dart';
 import 'package:prifono_caa/features/sentence/presentation/sentence_controller.dart';
 import 'package:prifono_caa/features/settings/settings_controller.dart';
 import 'package:prifono_caa/features/speech/data/silent_speech_service.dart';
@@ -31,11 +38,24 @@ class AppScope extends InheritedWidget {
     this.pdfRenderer = const AssetBoardPdfRenderer(),
     this.pdfOutput = const SilentBoardPdfOutput(),
     this.boardFiles = const SilentBoardFileIo(),
+    this.photoPicker = const SilentPhotoPicker(),
+    this.photoProcessor = const PhotoProcessor(),
+    PhotoStore? photos,
     SentenceController? sentence,
     EditModeController? editMode,
     super.key,
-  })  : sentence = sentence ?? SentenceController(),
+  })  : photos = photos ?? _unusedPhotoStore(),
+        sentence = sentence ?? SentenceController(),
         editMode = editMode ?? EditModeController();
+
+  /// Pasta das fotos quando ninguém passa uma: aponta para uma pasta
+  /// temporária que não é criada enquanto nada for gravado. Serve aos testes
+  /// que não mexem em fotos; o `main.dart` entrega a real.
+  static PhotoStore _unusedPhotoStore() {
+    return PhotoStore(
+      root: Directory(p.join(Directory.systemTemp.path, 'privox_sem_fotos')),
+    );
+  }
 
   final SettingsController settings;
   final BoardRepository boards;
@@ -56,6 +76,16 @@ class AppScope extends InheritedWidget {
   /// Janelas de salvar e abrir arquivo de pranchas (E8-3, ADR-054). O padrão
   /// não abre nada; o `main.dart` entrega as do sistema.
   final BoardFileIo boardFiles;
+
+  /// Fotos próprias dos cards (ADR-061): onde ficam no aparelho.
+  final PhotoStore photos;
+
+  /// Câmera e galeria (ADR-064). O padrão não abre nada; o `main.dart`
+  /// entrega o do sistema.
+  final PhotoPicker photoPicker;
+
+  /// Reduz e regrava a imagem escolhida. Os testes trocam por um falso.
+  final PhotoProcessor photoProcessor;
 
   /// Frase em montagem (E5-2). Vive aqui para sobreviver à navegação entre
   /// pranchas. Se ninguém passar uma, o escopo cria a sua: o `AppScope` é
@@ -83,6 +113,9 @@ class AppScope extends InheritedWidget {
         pdfRenderer != oldWidget.pdfRenderer ||
         pdfOutput != oldWidget.pdfOutput ||
         boardFiles != oldWidget.boardFiles ||
+        photos != oldWidget.photos ||
+        photoPicker != oldWidget.photoPicker ||
+        photoProcessor != oldWidget.photoProcessor ||
         sentence != oldWidget.sentence ||
         editMode != oldWidget.editMode;
   }

@@ -52,5 +52,12 @@
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE"/>
         </intent>
+        <!-- Foto do card (ADR-064, Android 11+): permite achar o app de câmera do
+             sistema. É só visibilidade do app de câmera; o Privox NÃO declara a
+             permissão CAMERA (com a câmera do sistema ela é desnecessária, e
+             declarada sem ser concedida faz a captura falhar, ADR-061). -->
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE"/>
+        </intent>
     </queries>
 </manifest>

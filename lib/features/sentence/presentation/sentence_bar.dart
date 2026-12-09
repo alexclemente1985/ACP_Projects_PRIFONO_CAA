@@ -8,10 +8,10 @@ import 'package:prifono_caa/app/app_scope.dart';
 import 'package:prifono_caa/app/l10n/app_localizations.dart';
 import 'package:prifono_caa/app/theme/brand_tokens.dart';
 import 'package:prifono_caa/features/boards/presentation/card_colors.dart';
+import 'package:prifono_caa/features/boards/presentation/card_image_file.dart';
 import 'package:prifono_caa/features/sentence/domain/sentence_item.dart';
 import 'package:prifono_caa/features/sentence/presentation/sentence_controller.dart';
 import 'package:prifono_caa/features/speech/presentation/speak_with_feedback.dart';
-import 'package:prifono_caa/features/symbols/domain/symbol_provider.dart';
 
 /// Barra de frase: mostra as palavras tocadas e tem os botões Falar, Apagar
 /// (última palavra) e Limpar (tudo).
@@ -442,12 +442,14 @@ class _SentenceChip extends StatelessWidget {
     );
     final background = palette.background;
     final foreground = palette.foreground;
-    final symbol = item.symbol;
-    final File? file = symbol == null
+    // Ficha sem imagem não precisa do AppScope (como era antes da E9-2).
+    final File? file = item.imagePath == null && item.symbol == null
         ? null
-        : AppScope.of(context)
-            .symbolImages
-            .fileFor(symbol, size: SymbolImageSize.medium);
+        : cardImageFile(
+            AppScope.of(context),
+            imagePath: item.imagePath,
+            symbol: item.symbol,
+          );
     final imageSize = stacked ? _stackedImageSize : _imageSize;
     final Widget? picture = file == null
         ? null

@@ -784,4 +784,65 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsSentenceBarFullWidthHelp =>
       'With the phone upright, the sentence takes a whole line, with larger pictures, and the buttons go below.';
+
+  @override
+  String get cardImageSectionTitle => 'Image';
+
+  @override
+  String get cardPhotoChoose => 'Photo';
+
+  @override
+  String get cardPhotoChange => 'Change photo';
+
+  @override
+  String get cardPhotoRemove => 'Remove photo';
+
+  @override
+  String get cardPhotoSourceTitle => 'Card photo';
+
+  @override
+  String get cardPhotoTake => 'Take a photo';
+
+  @override
+  String get cardPhotoGallery => 'Choose from gallery';
+
+  @override
+  String get cardPhotoProcessing => 'Preparing the photo…';
+
+  @override
+  String get cardPhotoReady => 'Photo added to the card.';
+
+  @override
+  String get photoErrorTooLarge =>
+      'This image is too large. Choose another one.';
+
+  @override
+  String get photoErrorUnreadable =>
+      'This image could not be read. Choose another one.';
+
+  @override
+  String get photoErrorPickerFailed =>
+      'The camera or the gallery could not be opened. Try again.';
+
+  @override
+  String get photoErrorSaveFailed =>
+      'The photo could not be saved on the device. Check that there is free space.';
+
+  @override
+  String get photoNoticeTitle => 'Photos stay on this device';
+
+  @override
+  String get photoNoticeBody =>
+      'Card photos are kept only here, and ACP Projects does not receive them. If the device is lost or breaks, they are lost with it. To keep them safe, export the boards and store the file outside the device.';
+
+  @override
+  String get photoNoticeOk => 'Got it';
+
+  @override
+  String get photoSizeNoticeTitle => 'Many photos stored';
+
+  @override
+  String photoSizeNoticeBody(int megabytes) {
+    return 'Photos already take up $megabytes MB. Near 25 MB, Android\'s automatic backup stops working. Export the boards and store the file outside the device.';
+  }
 }

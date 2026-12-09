@@ -13,6 +13,7 @@ class SentenceItem {
     required this.label,
     required this.speech,
     this.symbol,
+    this.imagePath,
     this.backgroundColor,
     this.wordClass,
   });
@@ -23,6 +24,7 @@ class SentenceItem {
       label: content.label,
       speech: content.textToSpeak,
       symbol: content.symbol,
+      imagePath: content.imagePath,
       backgroundColor: content.backgroundColor,
       wordClass: content.wordClass,
     );
@@ -36,6 +38,12 @@ class SentenceItem {
 
   final SymbolRef? symbol;
 
+  /// Nome do arquivo da foto própria do card, se houver (ADR-061). Vale a foto
+  /// no momento do toque: se o card trocar de foto depois, a ficha que já está
+  /// na barra continua com a antiga (o arquivo só sai na abertura seguinte do
+  /// app).
+  final String? imagePath;
+
   /// Cor livre LEGADA em ARGB, igual à do card (ADR-038).
   final int? backgroundColor;
 
@@ -48,11 +56,12 @@ class SentenceItem {
         other.label == label &&
         other.speech == speech &&
         other.symbol == symbol &&
+        other.imagePath == imagePath &&
         other.backgroundColor == backgroundColor &&
         other.wordClass == wordClass;
   }
 
   @override
   int get hashCode =>
-      Object.hash(label, speech, symbol, backgroundColor, wordClass);
+      Object.hash(label, speech, symbol, imagePath, backgroundColor, wordClass);
 }

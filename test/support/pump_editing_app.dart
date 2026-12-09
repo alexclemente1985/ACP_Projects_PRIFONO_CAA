@@ -8,6 +8,10 @@ import 'package:prifono_caa/app/app_scope.dart';
 import 'package:prifono_caa/features/boards/data/in_memory_board_repository.dart';
 import 'package:prifono_caa/features/boards/domain/board_card.dart';
 import 'package:prifono_caa/features/editing/presentation/edit_mode_controller.dart';
+import 'package:prifono_caa/features/photos/data/photo_processor.dart';
+import 'package:prifono_caa/features/photos/data/photo_store.dart';
+import 'package:prifono_caa/features/photos/data/silent_photo_picker.dart';
+import 'package:prifono_caa/features/photos/domain/photo_picker.dart';
 import 'package:prifono_caa/features/sentence/presentation/sentence_controller.dart';
 import 'package:prifono_caa/features/settings/settings_controller.dart';
 import 'package:prifono_caa/features/symbols/data/arasaac_provider.dart';
@@ -33,6 +37,8 @@ class EditingApp {
 /// Sobe o [PrifonoApp] na lista de pranchas, com as pranchas [boards] (nome →
 /// cards). [pin] liga o PIN do modo de edição e [idleMinutes] escolhe o
 /// bloqueio por inatividade (0 = desligado; sem informar vale o padrão, 5).
+/// [editMode], [photos], [photoPicker] e [photoProcessor] entram no
+/// `AppScope` no lugar dos padrões (E9-2).
 ///
 /// (O nome do arquivo não termina em `_test` de propósito: é só um apoio.)
 Future<EditingApp> pumpEditingApp(
@@ -40,6 +46,10 @@ Future<EditingApp> pumpEditingApp(
   Map<String, List<CardContent>> boards = const {},
   String? pin,
   int? idleMinutes,
+  EditModeController? editMode,
+  PhotoStore? photos,
+  PhotoPicker photoPicker = const SilentPhotoPicker(),
+  PhotoProcessor photoProcessor = const PhotoProcessor(),
 }) async {
   final settings = SettingsController();
   if (pin != null) await settings.setPin(pin);
@@ -47,7 +57,7 @@ Future<EditingApp> pumpEditingApp(
 
   final speech = FakeSpeechService();
   final sentence = SentenceController();
-  final editMode = EditModeController();
+  final mode = editMode ?? EditModeController();
   final repository = InMemoryBoardRepository();
   for (final entry in boards.entries) {
     final board = await repository.createBoard(name: entry.key);
@@ -69,14 +79,17 @@ Future<EditingApp> pumpEditingApp(
       symbolImages: SymbolImageStore(root: root, provider: provider),
       speech: speech,
       sentence: sentence,
-      editMode: editMode,
+      editMode: mode,
+      photos: photos,
+      photoPicker: photoPicker,
+      photoProcessor: photoProcessor,
       child: const PrifonoApp(),
     ),
   );
   await tester.pumpAndSettle();
   return EditingApp(
     settings: settings,
-    editMode: editMode,
+    editMode: mode,
     speech: speech,
     sentence: sentence,
   );

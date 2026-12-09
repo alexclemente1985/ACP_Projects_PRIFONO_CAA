@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:prifono_caa/app/app_scope.dart';
@@ -15,6 +16,10 @@ import 'package:prifono_caa/features/boards/presentation/card_draft_controller.d
 import 'package:prifono_caa/features/boards/presentation/card_label_rule.dart';
 import 'package:prifono_caa/features/boards/presentation/word_class_text.dart';
 import 'package:prifono_caa/features/editing/presentation/edit_mode_controller.dart';
+import 'package:prifono_caa/features/photos/domain/photo_exception.dart';
+import 'package:prifono_caa/features/photos/presentation/photo_error_text.dart';
+import 'package:prifono_caa/features/photos/presentation/photo_notices.dart';
+import 'package:prifono_caa/features/photos/presentation/photo_source_dialog.dart';
 import 'package:prifono_caa/features/symbols/domain/symbol_pick.dart';
 import 'package:prifono_caa/features/symbols/domain/symbol_ref.dart';
 import 'package:prifono_caa/features/symbols/presentation/symbol_error_text.dart';
@@ -72,6 +77,8 @@ class _CardEditorPageState extends State<CardEditorPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   late final CardDraftController _draft = CardDraftController(
     images: AppScope.of(context).symbolImages,
+    photos: AppScope.of(context).photos,
+    processor: AppScope.of(context).photoProcessor,
     initial: widget.initial,
   );
   late final TextEditingController _label =
@@ -148,6 +155,68 @@ class _CardEditorPageState extends State<CardEditorPage> {
     );
   }
 
+  /// "Foto": pergunta se é câmera ou galeria, abre o app do sistema e põe a
+  /// imagem no card (ADR-064).
+  ///
+  /// Com a câmera ou o seletor na frente o app sai de cena: o modo de edição
+  /// fica suspenso nesse intervalo (`runExternal`). Se a pessoa demorar mais
+  /// de 2 minutos, a edição trava na volta e este editor fecha sem salvar;
+  /// nesse caso a foto é descartada aqui, sem sequer ser preparada.
+  Future<void> _addPhoto() async {
+    if (_saving || _draft.isProcessingPhoto) return;
+    // Capturados ANTES dos awaits.
+    final scope = AppScope.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context);
+
+    final source = await showPhotoSourceDialog(context);
+    if (source == null || !mounted) return;
+
+    final PhotoError? error;
+    try {
+      final bytes =
+          await _editMode.runExternal(() => scope.photoPicker.pick(source));
+      // Desistiu, ou a edição travou enquanto o app estava fora.
+      if (bytes == null || !mounted || !_editMode.isEditing) return;
+      error = await _draft.addPhoto(bytes);
+    } on PhotoException catch (failure) {
+      _showPhotoError(messenger, photoErrorText(l10n, failure.kind));
+      return;
+    }
+    if (!mounted) return;
+    if (error != null) {
+      _showPhotoError(messenger, photoErrorText(l10n, error));
+      return;
+    }
+    await _noticeAfterPhoto(scope);
+  }
+
+  void _showPhotoError(ScaffoldMessengerState messenger, String message) {
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  /// Depois de uma foto nova: o aviso de "muitas fotos" (Android, passou de
+  /// 20 MB) ou, na primeira vez, o de "guarde o arquivo fora do aparelho".
+  /// Nunca os dois juntos.
+  Future<void> _noticeAfterPhoto(AppScope scope) async {
+    int total;
+    try {
+      total = await scope.photos.totalBytes();
+    } on FileSystemException {
+      total = 0;
+    }
+    if (!mounted) return;
+    if (await showPhotoSizeNotice(context, total)) return;
+    if (!mounted || scope.settings.photoNoticeSeen) return;
+    // Anotado ANTES de mostrar: se o aviso fechar junto com o bloqueio da
+    // edição, não volta a aparecer.
+    await scope.settings.markPhotoNoticeSeen();
+    if (!mounted) return;
+    await showFirstPhotoNotice(context);
+  }
+
   /// Aumenta [axis] em uma posição, se houver espaço em branco (E6b-4).
   void _grow(CardAxis axis) {
     final canGrow = CardSizeRules.canGrow(
@@ -215,6 +284,8 @@ class _CardEditorPageState extends State<CardEditorPage> {
     setState(() => _saving = true);
     try {
       await widget.onSave(content, size);
+      // A foto agora é do card: o rascunho não a apaga ao fechar.
+      _draft.markSaved();
       if (!mounted) return;
       navigator.pop();
     } on BoardFullException catch (error) {
@@ -336,7 +407,11 @@ class _CardEditorPageState extends State<CardEditorPage> {
                 ),
               ),
             );
-            final symbol = _SymbolSection(draft: _draft, onChoose: _pickSymbol);
+            final symbol = _ImageSection(
+              draft: _draft,
+              onChooseSymbol: _pickSymbol,
+              onChoosePhoto: () => unawaited(_addPhoto()),
+            );
             // "Mover…" fica no corpo (não na AppBar): com três ações o título
             // era espremido no telefone (achado do E6b-3, auditoria).
             final moveButton = !hasMove
@@ -767,7 +842,7 @@ class _CardPreview extends StatelessWidget {
           );
           final background = palette.background;
           final foreground = palette.foreground;
-          final hasSymbol = draft.symbol != null;
+          final hasImage = draft.hasImage || draft.isProcessingPhoto;
           final style = Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: foreground,
                 fontWeight: FontWeight.w600,
@@ -783,10 +858,10 @@ class _CardPreview extends StatelessWidget {
               padding: const EdgeInsets.all(6),
               child: Column(
                 children: [
-                  if (hasSymbol)
+                  if (hasImage)
                     Expanded(flex: 3, child: _PreviewImage(draft: draft)),
                   Expanded(
-                    flex: hasSymbol ? 2 : 1,
+                    flex: hasImage ? 2 : 1,
                     child: Center(
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
@@ -816,6 +891,16 @@ class _PreviewImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final file = draft.imageFile;
+    if (draft.isProcessingPhoto) {
+      return _previewPlate(
+        const Center(
+          child: SizedBox.square(
+            dimension: 28,
+            child: CircularProgressIndicator(strokeWidth: 3),
+          ),
+        ),
+      );
+    }
     final Widget child;
     switch (draft.symbolStatus) {
       case SymbolDownloadStatus.downloading:
@@ -845,7 +930,11 @@ class _PreviewImage extends StatelessWidget {
               );
     }
 
-    // Placa branca (ADR-029).
+    return _previewPlate(child);
+  }
+
+  /// Placa branca (ADR-029): a foto vai inteira, sem recorte (ADR-061).
+  Widget _previewPlate(Widget child) {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: BrandColors.branco,
@@ -856,11 +945,18 @@ class _PreviewImage extends StatelessWidget {
   }
 }
 
-class _SymbolSection extends StatelessWidget {
-  const _SymbolSection({required this.draft, required this.onChoose});
+/// Imagem do card: pictograma do ARASAAC OU foto do aparelho, uma só
+/// (ADR-061, decisão 4). Escolher uma tira a outra.
+class _ImageSection extends StatelessWidget {
+  const _ImageSection({
+    required this.draft,
+    required this.onChooseSymbol,
+    required this.onChoosePhoto,
+  });
 
   final CardDraftController draft;
-  final VoidCallback onChoose;
+  final VoidCallback onChooseSymbol;
+  final VoidCallback onChoosePhoto;
 
   @override
   Widget build(BuildContext context) {
@@ -871,6 +967,8 @@ class _SymbolSection extends StatelessWidget {
       listenable: draft,
       builder: (context, _) {
         final hasSymbol = draft.symbol != null;
+        final hasPhoto = draft.hasPhoto;
+        final processing = draft.isProcessingPhoto;
         final status = draft.symbolStatus;
 
         return Column(
@@ -879,7 +977,7 @@ class _SymbolSection extends StatelessWidget {
             Semantics(
               header: true,
               child: Text(
-                l10n.cardSymbolSectionTitle,
+                l10n.cardImageSectionTitle,
                 style: textTheme.titleMedium,
               ),
             ),
@@ -889,10 +987,17 @@ class _SymbolSection extends StatelessWidget {
               runSpacing: 8,
               children: [
                 OutlinedButton.icon(
-                  onPressed: onChoose,
+                  onPressed: processing ? null : onChooseSymbol,
                   icon: const Icon(Icons.search),
                   label: Text(
                     hasSymbol ? l10n.cardSymbolChange : l10n.cardSymbolChoose,
+                  ),
+                ),
+                OutlinedButton.icon(
+                  onPressed: processing ? null : onChoosePhoto,
+                  icon: const Icon(Icons.photo_camera_outlined),
+                  label: Text(
+                    hasPhoto ? l10n.cardPhotoChange : l10n.cardPhotoChoose,
                   ),
                 ),
                 if (hasSymbol)
@@ -901,8 +1006,46 @@ class _SymbolSection extends StatelessWidget {
                     icon: const Icon(Icons.close),
                     label: Text(l10n.cardSymbolRemove),
                   ),
+                if (hasPhoto)
+                  TextButton.icon(
+                    onPressed: processing ? null : draft.removePhoto,
+                    icon: const Icon(Icons.close),
+                    label: Text(l10n.cardPhotoRemove),
+                  ),
               ],
             ),
+            if (processing || hasPhoto) ...[
+              const SizedBox(height: 12),
+              // liveRegion: o leitor de tela avisa quando o texto aparece.
+              Semantics(
+                liveRegion: true,
+                child: Row(
+                  children: [
+                    if (processing)
+                      // Decorativo: o texto ao lado já diz "preparando".
+                      const ExcludeSemantics(
+                        child: SizedBox.square(
+                          dimension: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                      )
+                    else
+                      const ExcludeSemantics(
+                        child: Icon(Icons.check_circle_outline, size: 20),
+                      ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        processing
+                            ? l10n.cardPhotoProcessing
+                            : l10n.cardPhotoReady,
+                        style: textTheme.bodyMedium,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
             if (status == SymbolDownloadStatus.downloading) ...[
               const SizedBox(height: 12),
               // liveRegion: o leitor de tela avisa quando o texto aparece.

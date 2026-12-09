@@ -79,7 +79,11 @@ class _EditIdleGuardState extends State<EditIdleGuard> {
   void _restart() {
     _timer?.cancel();
     _timer = null;
-    if (!_editMode.isEditing || _screenReaderOn) return;
+    // Com a câmera ou o seletor de fotos abertos a contagem fica parada
+    // (ADR-064); na volta, `runExternal` avisa e ela recomeça.
+    if (!_editMode.isEditing || _editMode.isSuspended || _screenReaderOn) {
+      return;
+    }
     final timeout = _settings.editIdleTimeout;
     if (timeout == null) return;
     _timer = Timer(timeout, _editMode.lockForInactivity);

@@ -142,4 +142,50 @@ void main() {
 
     expect(file.existsSync(), isTrue);
   });
+  group('changes (E9-2): avisa quando chega um pictograma', () {
+    test('avisa uma vez por imagem que acabou de chegar', () async {
+      final store = buildStore();
+      var arrivals = 0;
+      store.changes.addListener(() => arrivals++);
+
+      await store.ensure(_ref);
+
+      expect(arrivals, 1);
+    });
+
+    test('imagem que já estava no disco não avisa', () async {
+      final store = buildStore();
+      await store.ensure(_ref);
+      var arrivals = 0;
+      store.changes.addListener(() => arrivals++);
+
+      await store.ensure(_ref);
+
+      expect(arrivals, 0);
+    });
+
+    test('download que falha não avisa', () async {
+      reply = (_) => http.Response('x', 500);
+      final store = buildStore();
+      var arrivals = 0;
+      store.changes.addListener(() => arrivals++);
+
+      await expectLater(
+        store.ensure(_ref),
+        throwsA(isA<SymbolProviderException>()),
+      );
+
+      expect(arrivals, 0);
+    });
+
+    test('downloads simultâneos do mesmo símbolo avisam uma vez só', () async {
+      final store = buildStore();
+      var arrivals = 0;
+      store.changes.addListener(() => arrivals++);
+
+      await Future.wait<File>([store.ensure(_ref), store.ensure(_ref)]);
+
+      expect(arrivals, 1);
+    });
+  });
 }

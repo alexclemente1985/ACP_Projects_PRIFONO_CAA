@@ -69,4 +69,51 @@ void main() {
 
     expect(controller.themeMode, ThemeMode.light);
   });
+  group('aviso da primeira foto (E9-2)', () {
+    test('começa como "ainda não viu"', () {
+      expect(SettingsController().photoNoticeSeen, isFalse);
+    });
+
+    test('marcar vale na hora, grava e não repete a gravação', () async {
+      final repository = InMemorySettingsRepository();
+      final controller = SettingsController(repository: repository);
+
+      final saving = controller.markPhotoNoticeSeen();
+      expect(controller.photoNoticeSeen, isTrue);
+      await saving;
+
+      expect(
+        await repository.read(SettingsController.photoNoticeSeenKey),
+        'true',
+      );
+    });
+
+    test('persiste e recarrega em uma nova instância', () async {
+      final repository = InMemorySettingsRepository();
+      await SettingsController(repository: repository).markPhotoNoticeSeen();
+
+      final reloaded = SettingsController(repository: repository);
+      await reloaded.load();
+
+      expect(reloaded.photoNoticeSeen, isTrue);
+    });
+
+    test('valor salvo estranho vale como "ainda não viu"', () async {
+      final repository = InMemorySettingsRepository();
+      await repository.write(SettingsController.photoNoticeSeenKey, 'talvez');
+
+      final controller = SettingsController(repository: repository);
+      await controller.load();
+
+      expect(controller.photoNoticeSeen, isFalse);
+    });
+
+    test('falha ao gravar não desfaz nem derruba o app', () async {
+      final controller = SettingsController(repository: _FailingRepository());
+
+      await controller.markPhotoNoticeSeen();
+
+      expect(controller.photoNoticeSeen, isTrue);
+    });
+  });
 }

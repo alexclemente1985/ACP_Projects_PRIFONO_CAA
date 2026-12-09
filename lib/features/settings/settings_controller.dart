@@ -36,12 +36,17 @@ class SettingsController extends ChangeNotifier {
   /// Barra de frase em largura total no celular: 'true' ou 'false' (ADR-062).
   static const String sentenceBarFullWidthKey = 'sentence_bar_full_width';
 
+  /// O aviso da primeira foto (guardar o arquivo fora do aparelho) já foi
+  /// mostrado: 'true' ou ausente (ADR-064).
+  static const String photoNoticeSeenKey = 'photo_notice_seen';
+
   final SettingsRepository _repository;
   final AppLanguage defaultLanguage;
   ThemeMode _themeMode = ThemeMode.system;
   String? _pin;
   int _editIdleMinutes = EditIdleTimeout.defaultMinutes;
   bool _sentenceBarFullWidth = true;
+  bool _photoNoticeSeen = false;
   AppLanguage _language;
   List<Locale> _deviceLocales;
 
@@ -68,6 +73,9 @@ class SettingsController extends ChangeNotifier {
   /// No celular em pé, a frase ocupa a largura toda? Ligado por padrão.
   bool get sentenceBarFullWidth => _sentenceBarFullWidth;
 
+  /// A pessoa já viu o aviso da primeira foto? Ele aparece uma vez só.
+  bool get photoNoticeSeen => _photoNoticeSeen;
+
   /// Carrega as preferências salvas. Chamar uma vez, antes do primeiro frame.
   Future<void> load() async {
     final stored = await _repository.read(themeModeKey);
@@ -87,11 +95,15 @@ class SettingsController extends ChangeNotifier {
     // Só o 'false' gravado desliga: qualquer outra coisa vale o padrão.
     final loadedFullWidth =
         await _repository.read(sentenceBarFullWidthKey) != 'false';
+    // Só o 'true' gravado vale como "já viu".
+    final loadedPhotoNotice =
+        await _repository.read(photoNoticeSeenKey) == 'true';
     if (loaded == _themeMode &&
         loadedPin == _pin &&
         loadedLanguage == _language &&
         loadedIdle == _editIdleMinutes &&
-        loadedFullWidth == _sentenceBarFullWidth) {
+        loadedFullWidth == _sentenceBarFullWidth &&
+        loadedPhotoNotice == _photoNoticeSeen) {
       return;
     }
     _themeMode = loaded;
@@ -99,7 +111,21 @@ class SettingsController extends ChangeNotifier {
     _language = loadedLanguage;
     _editIdleMinutes = loadedIdle;
     _sentenceBarFullWidth = loadedFullWidth;
+    _photoNoticeSeen = loadedPhotoNotice;
     notifyListeners();
+  }
+
+  /// Anota que o aviso da primeira foto foi mostrado. Vale já e grava depois:
+  /// se não gravar, o aviso volta na próxima abertura do app, o que é
+  /// inofensivo. Nenhuma tela mostra este valor, então ninguém é avisado.
+  Future<void> markPhotoNoticeSeen() async {
+    if (_photoNoticeSeen) return;
+    _photoNoticeSeen = true;
+    try {
+      await _repository.write(photoNoticeSeenKey, 'true');
+    } on Exception catch (error) {
+      debugPrint('Falha ao salvar o aviso das fotos: $error');
+    }
   }
 
   /// Atualiza a tela primeiro e grava depois, como o tema.

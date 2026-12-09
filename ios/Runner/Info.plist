@@ -24,6 +24,10 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>O Privox usa a câmera para você tirar a foto de um card. A foto fica só neste aparelho.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>O Privox mostra as suas fotos para você escolher a imagem de um card. A foto escolhida fica só neste aparelho.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

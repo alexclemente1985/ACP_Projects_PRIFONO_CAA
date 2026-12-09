@@ -409,5 +409,30 @@
   "sentenceSpeakShort": "Falar",
   "settingsSentenceBarSection": "Barra de frase",
   "settingsSentenceBarFullWidth": "Usar a largura toda da tela",
-  "settingsSentenceBarFullWidthHelp": "No celular em pé, a frase ocupa uma linha inteira, com figuras maiores, e os botões ficam embaixo."
+  "settingsSentenceBarFullWidthHelp": "No celular em pé, a frase ocupa uma linha inteira, com figuras maiores, e os botões ficam embaixo.",
+  "cardImageSectionTitle": "Imagem",
+  "cardPhotoChoose": "Foto",
+  "cardPhotoChange": "Trocar foto",
+  "cardPhotoRemove": "Remover foto",
+  "cardPhotoSourceTitle": "Foto do card",
+  "cardPhotoTake": "Tirar foto",
+  "cardPhotoGallery": "Escolher da galeria",
+  "cardPhotoProcessing": "Preparando a foto…",
+  "cardPhotoReady": "Foto adicionada ao card.",
+  "photoErrorTooLarge": "Esta imagem é grande demais. Escolha outra.",
+  "photoErrorUnreadable": "Não foi possível ler esta imagem. Escolha outra.",
+  "photoErrorPickerFailed": "Não foi possível abrir a câmera ou a galeria. Tente de novo.",
+  "photoErrorSaveFailed": "Não foi possível guardar a foto no aparelho. Confira se há espaço livre.",
+  "photoNoticeTitle": "As fotos ficam neste aparelho",
+  "photoNoticeBody": "As fotos dos cards são guardadas só aqui, e a ACP Projects não as recebe. Se o aparelho for perdido ou quebrar, elas se perdem junto. Para não perdê-las, exporte as pranchas e guarde o arquivo fora do aparelho.",
+  "photoNoticeOk": "Entendi",
+  "photoSizeNoticeTitle": "Muitas fotos guardadas",
+  "photoSizeNoticeBody": "As fotos já ocupam {megabytes} MB. Perto de 25 MB, a cópia de segurança automática do Android deixa de ser feita. Exporte as pranchas e guarde o arquivo fora do aparelho.",
+  "@photoSizeNoticeBody": {
+    "placeholders": {
+      "megabytes": {
+        "type": "int"
+      }
+    }
+  }
 }
