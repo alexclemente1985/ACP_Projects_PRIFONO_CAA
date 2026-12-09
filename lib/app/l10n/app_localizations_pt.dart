@@ -858,10 +858,11 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'As pranchas têm $count fotos próprias.',
-      one: 'As pranchas têm 1 foto própria.',
+      other:
+          'O arquivo terá $count fotos próprias, contando as das pranchas ligadas.',
+      one: 'O arquivo terá 1 foto própria, contando as das pranchas ligadas.',
     );
-    return '$_temp0 O arquivo não tem senha: quem o receber poderá ver as fotos. Sem as fotos, os cards ficam só com o texto e o pictograma.';
+    return '$_temp0 Ele não tem senha: quem o receber poderá ver as fotos. Sem as fotos, os cards ficam só com o texto e o pictograma.';
   }
 
   @override

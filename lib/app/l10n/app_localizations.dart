@@ -1489,7 +1489,7 @@ abstract class AppLocalizations {
   /// No description provided for @boardFilePhotosBody.
   ///
   /// In pt, this message translates to:
-  /// **'{count, plural, =1{As pranchas têm 1 foto própria.} other{As pranchas têm {count} fotos próprias.}} O arquivo não tem senha: quem o receber poderá ver as fotos. Sem as fotos, os cards ficam só com o texto e o pictograma.'**
+  /// **'{count, plural, =1{O arquivo terá 1 foto própria, contando as das pranchas ligadas.} other{O arquivo terá {count} fotos próprias, contando as das pranchas ligadas.}} Ele não tem senha: quem o receber poderá ver as fotos. Sem as fotos, os cards ficam só com o texto e o pictograma.'**
   String boardFilePhotosBody(int count);
 
   /// No description provided for @boardFilePhotosInclude.

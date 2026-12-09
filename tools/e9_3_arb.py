@@ -22,7 +22,7 @@ KEYS = [
 TEXTS = {
     "pt": [
         "Incluir as fotos?",
-        "{count, plural, =1{As pranchas têm 1 foto própria.} other{As pranchas têm {count} fotos próprias.}} O arquivo não tem senha: quem o receber poderá ver as fotos. Sem as fotos, os cards ficam só com o texto e o pictograma.",
+        "{count, plural, =1{O arquivo terá 1 foto própria, contando as das pranchas ligadas.} other{O arquivo terá {count} fotos próprias, contando as das pranchas ligadas.}} Ele não tem senha: quem o receber poderá ver as fotos. Sem as fotos, os cards ficam só com o texto e o pictograma.",
         "Incluir fotos",
         "Sem fotos",
         "Com as fotos, o arquivo passa do limite de 40 MB. Você pode exportar sem as fotos.",
@@ -30,7 +30,7 @@ TEXTS = {
     ],
     "es": [
         "¿Incluir las fotos?",
-        "{count, plural, =1{Los tableros tienen 1 foto propia.} other{Los tableros tienen {count} fotos propias.}} El archivo no tiene contraseña: quien lo reciba podrá ver las fotos. Sin las fotos, las tarjetas quedan solo con el texto y el pictograma.",
+        "{count, plural, =1{El archivo tendrá 1 foto propia, contando las de los tableros enlazados.} other{El archivo tendrá {count} fotos propias, contando las de los tableros enlazados.}} No tiene contraseña: quien lo reciba podrá ver las fotos. Sin las fotos, las tarjetas quedan solo con el texto y el pictograma.",
         "Incluir fotos",
         "Sin fotos",
         "Con las fotos, el archivo supera el límite de 40 MB. Puedes exportarlo sin las fotos.",
@@ -38,7 +38,7 @@ TEXTS = {
     ],
     "en": [
         "Include the photos?",
-        "{count, plural, =1{The boards have 1 own photo.} other{The boards have {count} own photos.}} The file has no password: anyone who receives it can see the photos. Without the photos, cards keep only the text and the pictogram.",
+        "{count, plural, =1{The file will have 1 own photo, counting those on linked boards.} other{The file will have {count} own photos, counting those on linked boards.}} It has no password: anyone who receives it can see the photos. Without the photos, cards keep only the text and the pictogram.",
         "Include photos",
         "No photos",
         "With the photos, the file goes over the 40 MB limit. You can export it without the photos.",

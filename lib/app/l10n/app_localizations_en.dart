@@ -854,10 +854,11 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'The boards have $count own photos.',
-      one: 'The boards have 1 own photo.',
+      other:
+          'The file will have $count own photos, counting those on linked boards.',
+      one: 'The file will have 1 own photo, counting those on linked boards.',
     );
-    return '$_temp0 The file has no password: anyone who receives it can see the photos. Without the photos, cards keep only the text and the pictogram.';
+    return '$_temp0 It has no password: anyone who receives it can see the photos. Without the photos, cards keep only the text and the pictogram.';
   }
 
   @override

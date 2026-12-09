@@ -319,7 +319,9 @@ void main() {
         await exportCasa(tester);
         expect(find.text('Incluir as fotos?'), findsOneWidget);
         expect(
-          find.textContaining('As pranchas têm 1 foto própria.'),
+          find.textContaining(
+            'O arquivo terá 1 foto própria, contando as das pranchas ligadas.',
+          ),
           findsOneWidget,
         );
         expect(find.textContaining('não tem senha'), findsOneWidget);

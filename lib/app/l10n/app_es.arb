@@ -252,7 +252,7 @@
   "photoSizeNoticeTitle": "Muchas fotos guardadas",
   "photoSizeNoticeBody": "Las fotos ya ocupan {megabytes} MB. Cerca de 25 MB, la copia de seguridad automática de Android deja de hacerse. Exporta los tableros y guarda el archivo fuera del dispositivo.",
   "boardFilePhotosTitle": "¿Incluir las fotos?",
-  "boardFilePhotosBody": "{count, plural, =1{Los tableros tienen 1 foto propia.} other{Los tableros tienen {count} fotos propias.}} El archivo no tiene contraseña: quien lo reciba podrá ver las fotos. Sin las fotos, las tarjetas quedan solo con el texto y el pictograma.",
+  "boardFilePhotosBody": "{count, plural, =1{El archivo tendrá 1 foto propia, contando las de los tableros enlazados.} other{El archivo tendrá {count} fotos propias, contando las de los tableros enlazados.}} No tiene contraseña: quien lo reciba podrá ver las fotos. Sin las fotos, las tarjetas quedan solo con el texto y el pictograma.",
   "boardFilePhotosInclude": "Incluir fotos",
   "boardFilePhotosExclude": "Sin fotos",
   "boardFilePhotosTooLargeBody": "Con las fotos, el archivo supera el límite de 40 MB. Puedes exportarlo sin las fotos.",

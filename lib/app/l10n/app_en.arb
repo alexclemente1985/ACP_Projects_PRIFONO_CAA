@@ -252,7 +252,7 @@
   "photoSizeNoticeTitle": "Many photos stored",
   "photoSizeNoticeBody": "Photos already take up {megabytes} MB. Near 25 MB, Android's automatic backup stops working. Export the boards and store the file outside the device.",
   "boardFilePhotosTitle": "Include the photos?",
-  "boardFilePhotosBody": "{count, plural, =1{The boards have 1 own photo.} other{The boards have {count} own photos.}} The file has no password: anyone who receives it can see the photos. Without the photos, cards keep only the text and the pictogram.",
+  "boardFilePhotosBody": "{count, plural, =1{The file will have 1 own photo, counting those on linked boards.} other{The file will have {count} own photos, counting those on linked boards.}} It has no password: anyone who receives it can see the photos. Without the photos, cards keep only the text and the pictogram.",
   "boardFilePhotosInclude": "Include photos",
   "boardFilePhotosExclude": "No photos",
   "boardFilePhotosTooLargeBody": "With the photos, the file goes over the 40 MB limit. You can export it without the photos.",
