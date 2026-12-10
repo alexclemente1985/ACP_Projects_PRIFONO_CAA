@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:prifono_caa/app/l10n/app_localizations.dart';
 import 'package:prifono_caa/features/board_pdf/data/board_pdf_builder.dart';
 import 'package:prifono_caa/features/board_pdf/domain/arasaac_footer.dart';
@@ -90,6 +91,41 @@ void main() {
     final file = File('build/amostra_prancha.pdf');
     await file.parent.create(recursive: true);
     await file.writeAsBytes(bytes);
+  });
+
+  test('foto em JPEG, com e sem rodapé, gera PDF', () async {
+    final picture = img.Image(width: 500, height: 375);
+    img.fill(picture, color: img.ColorRgb8(86, 178, 203));
+    img.fillCircle(
+      picture,
+      x: 250,
+      y: 187,
+      radius: 120,
+      color: img.ColorRgb8(251, 183, 196),
+    );
+    final photo = img.encodeJpg(picture, quality: 80);
+    final sheet = BoardSheet(
+      name: 'Família',
+      columns: 3,
+      rows: 4,
+      cells: [
+        _cell(0, 0, 'Mamãe', image: photo),
+        _cell(1, 0, 'Água', image: _png),
+      ],
+    );
+    final l10n = lookupAppLocalizations(const Locale('pt'));
+
+    final both = await builder.build(
+      sheet,
+      footerLines: [...footer, l10n.pdfPhotosNotice],
+    );
+
+    expectPdf(both);
+    expectPdf(await builder.build(sheet, footerLines: const []));
+    // Amostra para conferir a olho o rodapé de quatro parágrafos em retrato.
+    final file = File('build/amostra_prancha_foto.pdf');
+    await file.parent.create(recursive: true);
+    await file.writeAsBytes(both);
   });
 
   test('imagem ilegível não derruba o PDF', () async {

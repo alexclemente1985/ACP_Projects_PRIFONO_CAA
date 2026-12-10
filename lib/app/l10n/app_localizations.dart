@@ -1459,7 +1459,7 @@ abstract class AppLocalizations {
   /// No description provided for @photoNoticeBody.
   ///
   /// In pt, this message translates to:
-  /// **'As fotos dos cards são guardadas só aqui, e a ACP Projects não as recebe. Se o aparelho for perdido ou quebrar, elas se perdem junto. Para não perdê-las, exporte as pranchas e guarde o arquivo fora do aparelho.'**
+  /// **'As fotos dos cards são guardadas só aqui, e a ACP Projects não as recebe. Se o aparelho for perdido ou quebrar, elas se perdem junto. Para não perdê-las, exporte as pranchas e guarde o arquivo fora do aparelho.\n\nUse apenas fotos que você tem direito de usar. Se aparecerem pessoas reconhecíveis, tenha a permissão delas, ou do responsável, antes de usar ou compartilhar a foto.'**
   String get photoNoticeBody;
 
   /// No description provided for @photoNoticeOk.
@@ -1515,6 +1515,24 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'As fotos deste arquivo foram feitas ou escolhidas por quem criou as pranchas. Não são pictogramas do ARASAAC e não estão sob a licença do ARASAAC.'**
   String get boardFilePhotosLicense;
+
+  /// No description provided for @pdfPhotosNotice.
+  ///
+  /// In pt, this message translates to:
+  /// **'As fotografias incorporadas pelo usuário são conteúdos independentes e não fazem parte dos recursos do ARASAAC.'**
+  String get pdfPhotosNotice;
+
+  /// No description provided for @pdfMissingImagesTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Faltam imagens'**
+  String get pdfMissingImagesTitle;
+
+  /// No description provided for @pdfMissingImagesMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 card sairá sem a imagem: a foto não está no aparelho ou o pictograma não pôde ser baixado.} other{{count} cards sairão sem a imagem: há fotos que não estão no aparelho ou pictogramas que não puderam ser baixados.}}'**
+  String pdfMissingImagesMessage(int count);
 }
 
 class _AppLocalizationsDelegate

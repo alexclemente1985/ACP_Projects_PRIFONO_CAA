@@ -247,7 +247,7 @@
   "photoErrorPickerFailed": "The camera or the gallery could not be opened. Try again.",
   "photoErrorSaveFailed": "The photo could not be saved on the device. Check that there is free space.",
   "photoNoticeTitle": "Photos stay on this device",
-  "photoNoticeBody": "Card photos are kept only here, and ACP Projects does not receive them. If the device is lost or breaks, they are lost with it. To keep them safe, export the boards and store the file outside the device.",
+  "photoNoticeBody": "Card photos are kept only here, and ACP Projects does not receive them. If the device is lost or breaks, they are lost with it. To keep them safe, export the boards and store the file outside the device.\n\nOnly use photos you have the right to use. If people can be recognized, get their permission, or their guardian's, before using or sharing the photo.",
   "photoNoticeOk": "Got it",
   "photoSizeNoticeTitle": "Many photos stored",
   "photoSizeNoticeBody": "Photos already take up {megabytes} MB. Near 25 MB, Android's automatic backup stops working. Export the boards and store the file outside the device.",
@@ -256,5 +256,8 @@
   "boardFilePhotosInclude": "Include photos",
   "boardFilePhotosExclude": "No photos",
   "boardFilePhotosTooLargeBody": "With the photos, the file goes over the 40 MB limit. You can export it without the photos.",
-  "boardFilePhotosLicense": "The photos in this file were taken or chosen by whoever created the boards. They are not ARASAAC pictograms and are not under the ARASAAC license."
+  "boardFilePhotosLicense": "The photos in this file were taken or chosen by whoever created the boards. They are not ARASAAC pictograms and are not under the ARASAAC license.",
+  "pdfPhotosNotice": "Photographs added by the user are independent content and are not part of the ARASAAC resources.",
+  "pdfMissingImagesTitle": "Missing images",
+  "pdfMissingImagesMessage": "{count, plural, =1{1 card will have no picture: the photo is not on this device or the pictogram could not be downloaded.} other{{count} cards will have no picture: some photos are not on this device or some pictograms could not be downloaded.}}"
 }

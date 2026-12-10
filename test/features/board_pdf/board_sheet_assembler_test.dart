@@ -14,6 +14,8 @@ import 'package:prifono_caa/features/symbols/data/arasaac_provider.dart';
 import 'package:prifono_caa/features/symbols/data/symbol_image_store.dart';
 import 'package:prifono_caa/features/symbols/domain/symbol_ref.dart';
 
+import '../../support/photo_fakes.dart';
+
 /// Só a assinatura de um PNG: basta para o cache aceitar o arquivo.
 final Uint8List _png = Uint8List.fromList(
   [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3],
@@ -26,8 +28,10 @@ CardContent _withSymbol(String id, {String source = SymbolRef.arasaac}) {
 void main() {
   late Directory root;
   late int calls;
+  late FakePhotoStore photos;
 
   setUp(() {
+    photos = FakePhotoStore();
     root = Directory.systemTemp.createTempSync('privox_sheet_');
     calls = 0;
   });
@@ -60,7 +64,7 @@ void main() {
     for (final content in contents) {
       await repository.addCard(board.id, content);
     }
-    return BoardSheetAssembler(store).assemble(
+    return BoardSheetAssembler(store, photos: photos).assemble(
       board,
       await repository.listCards(board.id),
     );
@@ -158,6 +162,84 @@ void main() {
     expect(result.missingImages, 1);
     expect(result.sheet.cells.first.image, isNull);
     expect(result.sheet.cells.last.image, _png);
+  });
+
+  test('a foto vai para o papel, inteira, e não conta como pictograma', () async {
+    final name = FakePhotoStore.nameOf(1);
+    final jpeg = Uint8List.fromList([0xFF, 0xD8, 0xFF, 7]);
+    photos.files[name] = jpeg;
+
+    final result = await assemble(storeWith(offline), [
+      CardContent(label: 'Mamãe', imagePath: name),
+    ]);
+
+    expect(result.sheet.cells.single.image, jpeg);
+    expect(result.hasPhoto, isTrue);
+    expect(result.hasPictogram, isFalse);
+    expect(result.missingImages, 0);
+    expect(calls, 0);
+  });
+
+  test('card com foto e pictograma imprime só a foto', () async {
+    final name = FakePhotoStore.nameOf(1);
+    photos.files[name] = Uint8List.fromList([0xFF, 0xD8, 0xFF, 7]);
+
+    final result = await assemble(storeWith(offline), [
+      CardContent(
+        label: 'Mamãe',
+        imagePath: name,
+        symbol: const SymbolRef(source: SymbolRef.arasaac, id: '101'),
+      ),
+    ]);
+
+    expect(result.sheet.cells.single.image, photos.files[name]);
+    expect(result.hasPictogram, isFalse);
+    expect(calls, 0);
+  });
+
+  test('foto que sumiu do aparelho conta como figura faltando', () async {
+    final result = await assemble(storeWith(offline), [
+      CardContent(label: 'Mamãe', imagePath: FakePhotoStore.nameOf(2)),
+    ]);
+
+    expect(result.sheet.cells.single.image, isNull);
+    expect(result.missingImages, 1);
+    expect(result.missingPhotos, 1);
+    expect(result.hasPhoto, isFalse);
+  });
+
+  test('nome que não é de foto vale como sem foto, como na tela', () async {
+    final result = await assemble(
+      storeWith((_) => http.Response.bytes(_png, 200)),
+      const [
+        CardContent(
+          label: 'Antigo',
+          imagePath: '/caminho/antigo.png',
+          symbol: SymbolRef(source: SymbolRef.arasaac, id: '101'),
+        ),
+      ],
+    );
+
+    expect(result.sheet.cells.single.image, _png);
+    expect(result.hasPictogram, isTrue);
+    expect(result.hasPhoto, isFalse);
+  });
+
+  test('pictograma que não baixou ainda pede a atribuição', () async {
+    final result = await assemble(storeWith(offline), [_withSymbol('101')]);
+
+    expect(result.missingImages, 1);
+    expect(result.missingPhotos, 0);
+    expect(result.hasPictogram, isTrue);
+  });
+
+  test('prancha só de texto não tem pictograma nem foto', () async {
+    final result = await assemble(storeWith(offline), const [
+      CardContent(label: 'Sim'),
+    ]);
+
+    expect(result.hasPictogram, isFalse);
+    expect(result.hasPhoto, isFalse);
   });
 
   test('símbolo de fonte desconhecida vira card sem figura', () async {

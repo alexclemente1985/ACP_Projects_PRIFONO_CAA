@@ -22,6 +22,7 @@ import 'package:prifono_caa/features/symbols/data/arasaac_provider.dart';
 import 'package:prifono_caa/features/symbols/data/symbol_image_store.dart';
 import 'package:prifono_caa/features/symbols/domain/symbol_ref.dart';
 
+import '../../support/photo_fakes.dart';
 import '../../support/unlock_edit_mode.dart';
 
 class _FakeOutput implements BoardPdfOutput {
@@ -73,6 +74,7 @@ class _FakeRenderer implements BoardPdfRenderer {
 }
 
 class _App {
+  final FakePhotoStore photos = FakePhotoStore();
   final _FakeOutput output = _FakeOutput();
   final _FakeRenderer renderer = _FakeRenderer();
   final EditModeController editMode = EditModeController();
@@ -107,6 +109,7 @@ Future<_App> _pumpApp(
         client: MockClient((_) async => throw http.ClientException('sem rede')),
       ),
       editMode: app.editMode,
+      photos: app.photos,
       pdfRenderer: app.renderer,
       pdfOutput: app.output,
       child: const PrifonoApp(),
@@ -123,6 +126,10 @@ Future<void> _choose(WidgetTester tester, String item) async {
   await tester.tap(find.text(item));
   await tester.pumpAndSettle();
 }
+
+const _photoPhrase =
+    'As fotografias incorporadas pelo usuário são conteúdos independentes e '
+    'não fazem parte dos recursos do ARASAAC.';
 
 const _waterWithPicture = CardContent(
   label: 'Água',
@@ -146,7 +153,7 @@ void main() {
       expect(tops, orderedEquals([...tops]..sort()));
     });
 
-    testWidgets('imprimir usa o nome, a orientação e o rodapé de licença', (
+    testWidgets('imprimir usa o nome e a orientação; só texto, sem rodapé', (
       tester,
     ) async {
       final app = await _pumpApp(tester);
@@ -156,8 +163,82 @@ void main() {
       expect(app.output.printed, [(name: 'Casa', landscape: true)]);
       expect(app.output.shared, isEmpty);
       expect(app.renderer.sheets.single.cells.single.label, 'Água');
-      expect(app.renderer.footer.join(' '), contains('Sergio Palao'));
-      expect(app.renderer.footer.join(' '), contains('CC BY-NC-SA'));
+      expect(app.renderer.footer, isEmpty);
+    });
+
+    testWidgets('com pictograma: rodapé de licença, sem a frase das fotos', (
+      tester,
+    ) async {
+      final app = await _pumpApp(tester, cards: const [_waterWithPicture]);
+
+      await _choose(tester, 'Imprimir');
+      await tester.tap(find.text('Continuar mesmo assim'));
+      await tester.pumpAndSettle();
+
+      final footer = app.renderer.footer.join(' ');
+      expect(footer, contains('Sergio Palao'));
+      expect(footer, contains('CC BY-NC-SA'));
+      expect(footer, isNot(contains(_photoPhrase)));
+    });
+
+    testWidgets('só com foto: o rodapé é apenas a frase das fotos', (
+      tester,
+    ) async {
+      final name = FakePhotoStore.nameOf(1);
+      final app = await _pumpApp(
+        tester,
+        cards: [CardContent(label: 'Mamãe', imagePath: name)],
+      );
+      app.photos.files[name] = Uint8List.fromList([0xFF, 0xD8, 0xFF, 7]);
+
+      await _choose(tester, 'Imprimir');
+
+      expect(app.renderer.footer, [_photoPhrase]);
+      expect(app.renderer.sheets.single.cells.single.image, isNotNull);
+      expect(app.output.printed, hasLength(1));
+    });
+
+    testWidgets('foto e pictograma: licença primeiro, frase das fotos no fim', (
+      tester,
+    ) async {
+      final name = FakePhotoStore.nameOf(1);
+      final app = await _pumpApp(
+        tester,
+        cards: [
+          _waterWithPicture,
+          CardContent(label: 'Mamãe', imagePath: name),
+        ],
+      );
+      app.photos.files[name] = Uint8List.fromList([0xFF, 0xD8, 0xFF, 7]);
+
+      await _choose(tester, 'Compartilhar PDF');
+      await tester.tap(find.text('Continuar mesmo assim'));
+      await tester.pumpAndSettle();
+
+      expect(app.renderer.footer.first, contains('Sergio Palao'));
+      expect(app.renderer.footer.last, _photoPhrase);
+      expect(app.output.shared, hasLength(1));
+    });
+
+    testWidgets('foto que sumiu: o aviso fala em imagens, não só pictogramas', (
+      tester,
+    ) async {
+      final app = await _pumpApp(
+        tester,
+        cards: [
+          CardContent(label: 'Mamãe', imagePath: FakePhotoStore.nameOf(3)),
+        ],
+      );
+
+      await _choose(tester, 'Imprimir');
+      expect(find.text('Faltam imagens'), findsOneWidget);
+      expect(find.textContaining('1 card sairá sem a imagem'), findsOneWidget);
+
+      await tester.tap(find.text('Continuar mesmo assim'));
+      await tester.pumpAndSettle();
+
+      expect(app.renderer.footer, isEmpty);
+      expect(app.output.printed, hasLength(1));
     });
 
     testWidgets('compartilhar entrega o arquivo .pdf', (tester) async {

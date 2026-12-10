@@ -6,32 +6,60 @@ import 'package:prifono_caa/features/board_pdf/domain/board_sheet.dart';
 import 'package:prifono_caa/features/boards/domain/board.dart';
 import 'package:prifono_caa/features/boards/domain/board_card.dart';
 import 'package:prifono_caa/features/boards/presentation/card_colors.dart';
+import 'package:prifono_caa/features/photos/data/photo_store.dart';
 import 'package:prifono_caa/features/symbols/data/symbol_image_store.dart';
 import 'package:prifono_caa/features/symbols/domain/symbol_provider.dart';
 import 'package:prifono_caa/features/symbols/domain/symbol_ref.dart';
 
-/// A prancha pronta para o gerador de PDF e quantos cards ficaram sem a
-/// figura que deveriam ter.
-typedef AssembledSheet = ({BoardSheet sheet, int missingImages});
+/// A prancha pronta para o gerador de PDF e o que o rodapé precisa saber.
+///
+/// - [missingImages]: cards que ficaram sem a figura que deveriam ter, dos
+///   quais [missingPhotos] por causa de foto própria que não está no aparelho.
+/// - [hasPictogram]: algum card usa pictograma, mesmo que o download tenha
+///   falhado (na dúvida, atribui).
+/// - [hasPhoto]: alguma foto própria vai mesmo para o papel.
+typedef AssembledSheet = ({
+  BoardSheet sheet,
+  int missingImages,
+  int missingPhotos,
+  bool hasPictogram,
+  bool hasPhoto,
+});
 
 /// Transforma a prancha guardada no que vai para o papel (ADR-053).
 class BoardSheetAssembler {
-  BoardSheetAssembler(this.images);
+  BoardSheetAssembler(this.images, {required this.photos});
 
   /// Depois de tantas falhas de download SEGUIDAS, para de tentar: sem
   /// internet, uma prancha grande não deve esperar card por card.
   static const int maxDownloadFailures = 3;
 
   final SymbolImageStore images;
+  final PhotoStore photos;
 
   Future<AssembledSheet> assemble(Board board, List<BoardCard> cards) async {
     final cells = <SheetCell>[];
     var missing = 0;
+    var missingPhotos = 0;
     var failuresInARow = 0;
+    var hasPictogram = false;
+    var hasPhoto = false;
     for (final card in cards) {
       Uint8List? image;
+      final photo = card.content.imagePath;
       final symbol = card.content.symbol;
-      if (symbol != null) {
+      // A mesma regra da tela (`cardImageFile`): havendo foto, é ela, nunca as
+      // duas juntas; nome que não é de foto vale como "sem foto".
+      if (photo != null && PhotoStore.isValidName(photo)) {
+        image = await photos.read(photo);
+        if (image == null) {
+          missing++;
+          missingPhotos++;
+        } else {
+          hasPhoto = true;
+        }
+      } else if (symbol != null) {
+        hasPictogram = true;
         try {
           final onDevice = images.isCached(symbol);
           if (onDevice || failuresInARow < maxDownloadFailures) {
@@ -57,6 +85,9 @@ class BoardSheetAssembler {
         cells: cells,
       ),
       missingImages: missing,
+      missingPhotos: missingPhotos,
+      hasPictogram: hasPictogram,
+      hasPhoto: hasPhoto,
     );
   }
 

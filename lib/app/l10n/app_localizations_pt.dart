@@ -837,7 +837,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get photoNoticeBody =>
-      'As fotos dos cards são guardadas só aqui, e a ACP Projects não as recebe. Se o aparelho for perdido ou quebrar, elas se perdem junto. Para não perdê-las, exporte as pranchas e guarde o arquivo fora do aparelho.';
+      'As fotos dos cards são guardadas só aqui, e a ACP Projects não as recebe. Se o aparelho for perdido ou quebrar, elas se perdem junto. Para não perdê-las, exporte as pranchas e guarde o arquivo fora do aparelho.\n\nUse apenas fotos que você tem direito de usar. Se aparecerem pessoas reconhecíveis, tenha a permissão delas, ou do responsável, antes de usar ou compartilhar a foto.';
 
   @override
   String get photoNoticeOk => 'Entendi';
@@ -878,4 +878,23 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get boardFilePhotosLicense =>
       'As fotos deste arquivo foram feitas ou escolhidas por quem criou as pranchas. Não são pictogramas do ARASAAC e não estão sob a licença do ARASAAC.';
+
+  @override
+  String get pdfPhotosNotice =>
+      'As fotografias incorporadas pelo usuário são conteúdos independentes e não fazem parte dos recursos do ARASAAC.';
+
+  @override
+  String get pdfMissingImagesTitle => 'Faltam imagens';
+
+  @override
+  String pdfMissingImagesMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count cards sairão sem a imagem: há fotos que não estão no aparelho ou pictogramas que não puderam ser baixados.',
+      one: '1 card sairá sem a imagem: a foto não está no aparelho ou o pictograma não pôde ser baixado.',
+    );
+    return '$_temp0';
+  }
 }

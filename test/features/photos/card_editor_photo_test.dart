@@ -162,6 +162,21 @@ void main() {
       expect(host.settings.photoNoticeSeen, isTrue);
     });
 
+    testWidgets('o aviso fala em direitos de uso e pessoas reconhecíveis', (
+      tester,
+    ) async {
+      final host = _Host();
+      await _openEditor(tester, host);
+
+      await _addPhoto(tester);
+
+      expect(
+        find.textContaining('Use apenas fotos que você tem direito de usar'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('pessoas reconhecíveis'), findsOneWidget);
+    });
+
     testWidgets('"Tirar foto" abre a câmera', (tester) async {
       final host = _Host();
       await _openEditor(tester, host);

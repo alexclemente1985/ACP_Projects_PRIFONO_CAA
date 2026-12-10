@@ -247,7 +247,7 @@
   "photoErrorPickerFailed": "No se pudo abrir la cámara o la galería. Vuelve a intentarlo.",
   "photoErrorSaveFailed": "No se pudo guardar la foto en el dispositivo. Comprueba que haya espacio libre.",
   "photoNoticeTitle": "Las fotos se quedan en este dispositivo",
-  "photoNoticeBody": "Las fotos de las tarjetas se guardan solo aquí, y ACP Projects no las recibe. Si el dispositivo se pierde o se estropea, se pierden con él. Para no perderlas, exporta los tableros y guarda el archivo fuera del dispositivo.",
+  "photoNoticeBody": "Las fotos de las tarjetas se guardan solo aquí, y ACP Projects no las recibe. Si el dispositivo se pierde o se estropea, se pierden con él. Para no perderlas, exporta los tableros y guarda el archivo fuera del dispositivo.\n\nUsa solo fotos que tengas derecho a usar. Si aparecen personas identificables, pide su permiso, o el de su responsable, antes de usar o compartir la foto.",
   "photoNoticeOk": "Entendido",
   "photoSizeNoticeTitle": "Muchas fotos guardadas",
   "photoSizeNoticeBody": "Las fotos ya ocupan {megabytes} MB. Cerca de 25 MB, la copia de seguridad automática de Android deja de hacerse. Exporta los tableros y guarda el archivo fuera del dispositivo.",
@@ -256,5 +256,8 @@
   "boardFilePhotosInclude": "Incluir fotos",
   "boardFilePhotosExclude": "Sin fotos",
   "boardFilePhotosTooLargeBody": "Con las fotos, el archivo supera el límite de 40 MB. Puedes exportarlo sin las fotos.",
-  "boardFilePhotosLicense": "Las fotos de este archivo fueron hechas o elegidas por quien creó los tableros. No son pictogramas de ARASAAC y no están bajo la licencia de ARASAAC."
+  "boardFilePhotosLicense": "Las fotos de este archivo fueron hechas o elegidas por quien creó los tableros. No son pictogramas de ARASAAC y no están bajo la licencia de ARASAAC.",
+  "pdfPhotosNotice": "Las fotografías incorporadas por el usuario son contenidos independientes y no forman parte de los recursos de ARASAAC.",
+  "pdfMissingImagesTitle": "Faltan imágenes",
+  "pdfMissingImagesMessage": "{count, plural, =1{1 tarjeta saldrá sin la imagen: la foto no está en el dispositivo o no se pudo descargar el pictograma.} other{{count} tarjetas saldrán sin la imagen: hay fotos que no están en el dispositivo o pictogramas que no se pudieron descargar.}}"
 }

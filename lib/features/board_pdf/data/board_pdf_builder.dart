@@ -6,6 +6,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:prifono_caa/features/board_pdf/domain/board_sheet.dart';
 import 'package:prifono_caa/features/board_pdf/domain/printable_text.dart';
+import 'package:prifono_caa/features/board_pdf/domain/sheet_footer.dart';
 import 'package:prifono_caa/features/board_pdf/domain/sheet_geometry.dart';
 import 'package:prifono_caa/features/boards/domain/board_card.dart';
 
@@ -27,7 +28,7 @@ class BoardPdfFonts {
   }
 }
 
-/// Desenha uma prancha em uma página A4: nome, grade e rodapé de licença.
+/// Desenha uma prancha em uma página A4: nome, grade e, se houver, rodapé.
 class BoardPdfBuilder {
   const BoardPdfBuilder({required this.fonts});
 
@@ -35,7 +36,6 @@ class BoardPdfBuilder {
 
   static const double _margin = 10 * PdfPageFormat.mm;
   static const double _titleHeight = 26;
-  static const double _footerHeight = 64;
   static const double _spacing = 6;
   static const double _gap = 6;
   static const double _cardPadding = 4;
@@ -68,12 +68,14 @@ class BoardPdfBuilder {
     );
     final format = pageFormatFor(sheet);
     final width = format.width - 2 * _margin;
+    final footerHeight = sheetFooterHeight(footerLines.length);
+    final footerSpace = footerLines.isEmpty ? 0.0 : footerHeight + _spacing;
     // O 1 ponto de sobra evita estouro por arredondamento.
     final gridHeight = format.height -
         2 * _margin -
         _titleHeight -
-        _footerHeight -
-        2 * _spacing -
+        _spacing -
+        footerSpace -
         1;
 
     document.addPage(
@@ -102,12 +104,14 @@ class BoardPdfBuilder {
               height: gridHeight,
               child: _grid(sheet, width, gridHeight),
             ),
-            pw.SizedBox(height: _spacing),
-            pw.SizedBox(
-              width: width,
-              height: _footerHeight,
-              child: _footer(footerLines),
-            ),
+            if (footerLines.isNotEmpty) ...[
+              pw.SizedBox(height: _spacing),
+              pw.SizedBox(
+                width: width,
+                height: footerHeight,
+                child: _footer(footerLines),
+              ),
+            ],
           ],
         ),
       ),
@@ -204,7 +208,8 @@ class BoardPdfBuilder {
               crossAxisAlignment: pw.CrossAxisAlignment.stretch,
               children: [
                 pw.Expanded(
-                  // Placa branca atrás do pictograma, como na tela (ADR-029).
+                  // Placa branca atrás da imagem, pictograma ou foto, inteira como
+                  // na tela (ADR-029, ADR-064).
                   child: pw.Container(
                     color: PdfColors.white,
                     padding: const pw.EdgeInsets.all(2),
