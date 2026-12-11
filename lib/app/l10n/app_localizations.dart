@@ -634,12 +634,6 @@ abstract class AppLocalizations {
   /// **'Pictogramas'**
   String get creditsArasaacTitle;
 
-  /// No description provided for @creditsArasaacOfficial.
-  ///
-  /// In pt, this message translates to:
-  /// **'Los símbolos pictográficos utilizados son propiedad del Gobierno de Aragón y han sido creados por Sergio Palao para ARASAAC (http://www.arasaac.org), que los distribuye bajo Licencia Creative Commons BY-NC-SA.'**
-  String get creditsArasaacOfficial;
-
   /// No description provided for @creditsArasaacBody.
   ///
   /// In pt, this message translates to:

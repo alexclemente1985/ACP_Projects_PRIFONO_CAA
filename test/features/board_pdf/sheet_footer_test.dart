@@ -8,8 +8,7 @@ List<String> _lines({required bool pictogram, required bool photo}) {
   return sheetFooterLines(
     hasPictogram: pictogram,
     hasPhoto: photo,
-    official: 'Oficial',
-    localized: 'Traduzido',
+    attribution: 'Atribuição',
     terms: 'Termos',
     photos: 'Fotos',
   );
@@ -20,12 +19,12 @@ void main() {
     expect(_lines(pictogram: false, photo: false), isEmpty);
     expect(
       _lines(pictogram: true, photo: false),
-      ['Oficial', 'Traduzido', 'Termos'],
+      ['Atribuição', 'Termos'],
     );
     expect(_lines(pictogram: false, photo: true), ['Fotos']);
     expect(
       _lines(pictogram: true, photo: true),
-      ['Oficial', 'Traduzido', 'Termos', 'Fotos'],
+      ['Atribuição', 'Termos', 'Fotos'],
     );
   });
 
@@ -47,7 +46,6 @@ void main() {
     for (final code in ['pt', 'es', 'en']) {
       final l10n = lookupAppLocalizations(Locale(code));
       for (final text in [
-        l10n.creditsArasaacOfficial,
         l10n.creditsArasaacBody,
         l10n.creditsArasaacTerms,
         l10n.pdfPhotosNotice,

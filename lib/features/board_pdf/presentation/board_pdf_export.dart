@@ -72,8 +72,7 @@ Future<void> exportBoardPdf(
       footerLines: sheetFooterLines(
         hasPictogram: assembled.hasPictogram,
         hasPhoto: assembled.hasPhoto,
-        official: l10n.creditsArasaacOfficial,
-        localized: l10n.creditsArasaacBody,
+        attribution: l10n.creditsArasaacBody,
         terms: l10n.creditsArasaacTerms,
         photos: l10n.pdfPhotosNotice,
       ),

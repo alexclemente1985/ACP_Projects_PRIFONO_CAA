@@ -40,7 +40,6 @@ class CreditsPage extends StatelessWidget {
                   _Section(
                     title: l10n.creditsArasaacTitle,
                     paragraphs: [
-                      l10n.creditsArasaacOfficial,
                       l10n.creditsArasaacBody,
                       l10n.creditsArasaacTerms,
                     ],

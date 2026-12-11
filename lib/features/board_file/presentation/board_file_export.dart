@@ -146,14 +146,14 @@ Future<bool> _askWithoutPhotos(BuildContext context) async {
 }
 
 /// O texto de licença que acompanha o arquivo, nos três idiomas do app: quem
-/// recebe o arquivo pode usar outro idioma (ADR-023). Com fotos, diz também
-/// que elas são de quem criou as pranchas e não são do ARASAAC (ADR-065).
+/// recebe o arquivo pode usar outro idioma (ADR-023). A atribuição do ARASAAC
+/// aparece uma vez por idioma (ADR-068). Com fotos, diz também que elas são de
+/// quem criou as pranchas e não são do ARASAAC (ADR-065).
 String boardFileLicenseText({bool withPhotos = false}) {
   final paragraphs = <String>{};
   for (final code in const ['pt', 'es', 'en']) {
     final texts = lookupAppLocalizations(Locale(code));
     paragraphs
-      ..add(texts.creditsArasaacOfficial)
       ..add(texts.creditsArasaacBody)
       ..add(texts.creditsArasaacTerms);
   }

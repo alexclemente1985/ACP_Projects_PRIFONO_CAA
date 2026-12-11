@@ -36,7 +36,8 @@ void main() {
       expect(find.textContaining('sem conta e sem anúncios'), findsOneWidget);
 
       expect(find.text('Pictogramas'), findsOneWidget);
-      expect(find.textContaining('Los símbolos pictográficos'), findsOneWidget);
+      expect(find.textContaining('Os símbolos pictográficos'), findsOneWidget);
+      expect(find.textContaining('Los símbolos pictográficos'), findsNothing);
       expect(find.textContaining('uso não comercial'), findsOneWidget);
       expect(find.textContaining('mesma licença'), findsOneWidget);
 

@@ -61,10 +61,23 @@ void main() {
     expect(_keys(pt), containsAll(['languageSectionTitle', 'languageAutomatic']));
   });
 
-  test('a atribuição oficial do ARASAAC é idêntica nos três idiomas', () {
-    // É o texto exigido pelo ARASAAC: não se traduz nem se reescreve.
-    final official = pt['creditsArasaacOfficial'];
-    expect(_load('es')['creditsArasaacOfficial'], official);
-    expect(_load('en')['creditsArasaacOfficial'], official);
+  test('há um só texto de atribuição do ARASAAC por idioma', () {
+    // O ARASAAC pediu o texto uma vez só (11/12/2026, ADR-068). O endereço
+    // antigo com "www" não volta.
+    for (final locale in ['pt', 'es', 'en']) {
+      final arb = _load(locale);
+      expect(arb, isNot(contains('creditsArasaacOfficial')), reason: locale);
+      final values = arb.values.whereType<String>();
+      expect(
+        values.where((value) => value.contains('Sergio Palao')),
+        hasLength(1),
+        reason: locale,
+      );
+      expect(
+        values.where((value) => value.contains('www.arasaac.org')),
+        isEmpty,
+        reason: locale,
+      );
+    }
   });
 }

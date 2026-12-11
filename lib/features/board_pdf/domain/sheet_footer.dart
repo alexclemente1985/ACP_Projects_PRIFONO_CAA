@@ -9,19 +9,14 @@ import 'package:prifono_caa/features/board_pdf/domain/printable_text.dart';
 List<String> sheetFooterLines({
   required bool hasPictogram,
   required bool hasPhoto,
-  required String official,
-  required String localized,
+  required String attribution,
   required String terms,
   required String photos,
 }) {
   final photoLine = printableText(photos);
   return [
     if (hasPictogram)
-      ...arasaacFooterLines(
-        official: official,
-        localized: localized,
-        terms: terms,
-      ),
+      ...arasaacFooterLines(attribution: attribution, terms: terms),
     if (hasPhoto && photoLine.isNotEmpty) photoLine,
   ];
 }

@@ -58,8 +58,7 @@ void main() {
     builder = BoardPdfBuilder(fonts: await BoardPdfFonts.load(rootBundle));
     final l10n = lookupAppLocalizations(const Locale('pt'));
     footer = arasaacFooterLines(
-      official: l10n.creditsArasaacOfficial,
-      localized: l10n.creditsArasaacBody,
+      attribution: l10n.creditsArasaacBody,
       terms: l10n.creditsArasaacTerms,
     );
   });

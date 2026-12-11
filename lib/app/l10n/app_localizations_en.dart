@@ -333,10 +333,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creditsArasaacTitle => 'Pictograms';
 
   @override
-  String get creditsArasaacOfficial =>
-      'Los símbolos pictográficos utilizados son propiedad del Gobierno de Aragón y han sido creados por Sergio Palao para ARASAAC (http://www.arasaac.org), que los distribuye bajo Licencia Creative Commons BY-NC-SA.';
-
-  @override
   String get creditsArasaacBody =>
       'The pictographic symbols used are the property of the Government of Aragon and were created by Sergio Palao for ARASAAC (https://arasaac.org), which distributes them under a Creative Commons license (BY-NC-SA).';
 
