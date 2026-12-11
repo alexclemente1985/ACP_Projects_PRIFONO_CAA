@@ -7,6 +7,7 @@ import 'package:prifono_caa/features/boards/domain/board_card.dart';
 import 'package:prifono_caa/features/boards/domain/board_layout.dart';
 import 'package:prifono_caa/features/boards/domain/board_repository.dart';
 import 'package:prifono_caa/features/boards/domain/new_board.dart';
+import 'package:prifono_caa/features/profiles/domain/profile.dart';
 
 /// Implementação em memória do [BoardRepository]. Serve para testes de widget
 /// (que não esperam um banco real). Os testes de contrato garantem que ela se
@@ -20,6 +21,10 @@ class InMemoryBoardRepository implements BoardRepository {
   final List<BoardCard> _cards = [];
   int _nextBoardId = 1;
   int _nextCardId = 1;
+  final List<Profile> _profiles = [const Profile(id: 1, name: '')];
+  final Map<int, int> _profileOfBoard = {};
+  int _nextProfileId = 2;
+  int _currentProfileId = 1;
 
   /// Mesmo critério do SQLite: milissegundos, em UTC.
   DateTime _stamp() => DateTime.fromMillisecondsSinceEpoch(
@@ -28,7 +33,74 @@ class InMemoryBoardRepository implements BoardRepository {
       );
 
   @override
+  int get currentProfileId => _currentProfileId;
+
+  @override
+  Future<List<Profile>> listProfiles() async => List.of(_profiles);
+
+  @override
+  Future<void> selectProfile(int id) async {
+    _profileIndex(id);
+    _currentProfileId = id;
+  }
+
+  @override
+  Future<Profile> createProfile(String name) async {
+    final profile = Profile(
+      id: _nextProfileId,
+      name: Profile.checkName(name),
+    );
+    _nextProfileId++;
+    _profiles.add(profile);
+    return profile;
+  }
+
+  @override
+  Future<Profile> renameProfile(int id, String name) async {
+    final cleanName = Profile.checkName(name);
+    final index = _profileIndex(id);
+    return _profiles[index] = Profile(id: id, name: cleanName);
+  }
+
+  @override
+  Future<int> countBoards(int profileId) async =>
+      _boards.where((b) => _profileOfBoard[b.id] == profileId).length;
+
+  @override
+  Future<void> deleteProfile(int id) async {
+    if (!_profiles.any((p) => p.id == id)) return;
+    if (_profiles.length == 1) {
+      throw StateError('o último perfil não pode ser apagado');
+    }
+    final boardIds = [
+      for (final board in _boards)
+        if (_profileOfBoard[board.id] == id) board.id,
+    ];
+    for (final boardId in boardIds) {
+      await deleteBoard(boardId);
+    }
+    _profiles.removeWhere((p) => p.id == id);
+    if (_currentProfileId == id) _currentProfileId = _profiles.first.id;
+  }
+
+  /// Lança NotFoundException se o perfil não existir.
+  int _profileIndex(int id) {
+    final index = _profiles.indexWhere((p) => p.id == id);
+    if (index < 0) throw NotFoundException('profile', id);
+    return index;
+  }
+
+  @override
   Future<List<Board>> listBoards() async {
+    final all = await listAllBoards();
+    return [
+      for (final board in all)
+        if (_profileOfBoard[board.id] == _currentProfileId) board,
+    ];
+  }
+
+  @override
+  Future<List<Board>> listAllBoards() async {
     return List.of(_boards)
       ..sort((a, b) {
         final byPosition = a.position.compareTo(b.position);
@@ -67,6 +139,7 @@ class InMemoryBoardRepository implements BoardRepository {
       updatedAt: stamp,
     );
     _boards.add(board);
+    _profileOfBoard[board.id] = _currentProfileId;
     return board;
   }
 
@@ -128,6 +201,7 @@ class InMemoryBoardRepository implements BoardRepository {
   @override
   Future<void> deleteBoard(int id) async {
     _boards.removeWhere((b) => b.id == id);
+    _profileOfBoard.remove(id);
     _cards.removeWhere((c) => c.boardId == id); // cascata
     for (var i = 0; i < _cards.length; i++) {
       final card = _cards[i];

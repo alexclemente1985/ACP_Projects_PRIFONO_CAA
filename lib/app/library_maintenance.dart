@@ -36,7 +36,8 @@ class LibraryMaintenance {
       final usedPhotos = <String>{};
       final usedSymbols = <SymbolRef>{};
       // Se a leitura falhar, nada é apagado.
-      for (final board in await boards.listBoards()) {
+      // Todos os perfis: foto de outro perfil continua em uso.
+      for (final board in await boards.listAllBoards()) {
         for (final card in await boards.listCards(board.id)) {
           final photo = card.content.imagePath;
           if (photo != null) usedPhotos.add(photo);

@@ -889,4 +889,136 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String boardsTitleWithProfile(String name) {
+    return 'Boards · $name';
+  }
+
+  @override
+  String get profileDefaultName => 'Profile 1';
+
+  @override
+  String get profilesTitle => 'Profiles';
+
+  @override
+  String get profilesButtonHint => 'Switch, create, rename or delete profiles';
+
+  @override
+  String get profileInUse => 'In use';
+
+  @override
+  String profileInUseAnnounce(String name) {
+    return 'In use: $name.';
+  }
+
+  @override
+  String get profileNew => 'New profile';
+
+  @override
+  String get profileRename => 'Rename profile';
+
+  @override
+  String get profileDelete => 'Delete profile';
+
+  @override
+  String get profileNameLabel => 'Profile name or code';
+
+  @override
+  String get profileNameHelp =>
+      'Use only a name or code, like “Home” or “A1”. Do not use personal data, such as a person’s full name.';
+
+  @override
+  String get profileNameRequired => 'Give the profile a name.';
+
+  @override
+  String get profileDeleteTitle => 'Delete profile?';
+
+  @override
+  String profileDeleteMessage(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Its $count boards and the cards on them will be deleted too.',
+      one: 'Its board and the cards on it will be deleted too.',
+      zero: 'It has no boards.',
+    );
+    return 'The profile “$name” will be deleted. $_temp0 This cannot be undone.';
+  }
+
+  @override
+  String get profileDeleteLast => 'The last profile cannot be deleted.';
+
+  @override
+  String boardFilesExportAllProfile(String name) {
+    return 'Export all boards in “$name”';
+  }
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get tutorialSkip => 'Skip';
+
+  @override
+  String get tutorialNext => 'Next';
+
+  @override
+  String get tutorialPrevious => 'Back';
+
+  @override
+  String get tutorialDone => 'Done';
+
+  @override
+  String tutorialStepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get tutorialHelpTooltip => 'Help: how to use Privox';
+
+  @override
+  String get tutorialSettingsButton => 'View the tutorial';
+
+  @override
+  String get tutorialStep1Title => 'Tap to speak';
+
+  @override
+  String get tutorialStep1Body =>
+      'Tap a card and Privox says its word. The card is also added to the sentence bar at the top. Some cards open another board after speaking.';
+
+  @override
+  String get tutorialStep2Title => 'The sentence bar';
+
+  @override
+  String get tutorialStep2Body =>
+      'The cards you tap build a sentence in the bar. Tap the speak button to hear the whole sentence. You can delete the last word, clear everything and drag words to change their order.';
+
+  @override
+  String get tutorialStep3Title => 'Lock and PIN';
+
+  @override
+  String get tutorialStep3Body =>
+      'Creating and editing only works in edit mode. Hold the lock for 1.5 seconds to enter. If you turned on a PIN in Settings, tap the lock and enter the PIN. Editing locks by itself after a while without touches and when the app goes to the background.';
+
+  @override
+  String get tutorialStep4Title => 'Create, edit and drag';
+
+  @override
+  String get tutorialStep4Body =>
+      'In edit mode, tap a + to create a card: text, an ARASAAC pictogram or your own photo, color and size. Tap a card to edit it. Press and drag to move it; dropping it on another card swaps the two. With a screen reader, use the Move… button in the editor.';
+
+  @override
+  String get tutorialStep5Title => 'Print and save';
+
+  @override
+  String get tutorialStep5Body =>
+      'In edit mode, the ⋮ menu of each board has Print, Share PDF and Export file. The file button at the top of the list exports all boards of the profile or imports boards from a file. Importing only adds. Keep the file outside the device to have a copy.';
+
+  @override
+  String get tutorialStep6Title => 'Profiles, Settings and help';
+
+  @override
+  String get tutorialStep6Body =>
+      'Profiles keep sets of boards separate on the same device, for example one for each child. In edit mode, tap the title of the board list to switch or create profiles; use only a name or code, never personal data. Settings has the theme, PIN, automatic lock and language. The ? button opens this tutorial whenever you want.';
 }

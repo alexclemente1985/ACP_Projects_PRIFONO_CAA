@@ -1527,6 +1527,222 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'{count, plural, =1{1 card sairá sem a imagem: a foto não está no aparelho ou o pictograma não pôde ser baixado.} other{{count} cards sairão sem a imagem: há fotos que não estão no aparelho ou pictogramas que não puderam ser baixados.}}'**
   String pdfMissingImagesMessage(int count);
+
+  /// No description provided for @boardsTitleWithProfile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pranchas · {name}'**
+  String boardsTitleWithProfile(String name);
+
+  /// No description provided for @profileDefaultName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfil 1'**
+  String get profileDefaultName;
+
+  /// No description provided for @profilesTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfis'**
+  String get profilesTitle;
+
+  /// No description provided for @profilesButtonHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trocar, criar, renomear ou excluir perfis'**
+  String get profilesButtonHint;
+
+  /// No description provided for @profileInUse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Em uso'**
+  String get profileInUse;
+
+  /// No description provided for @profileInUseAnnounce.
+  ///
+  /// In pt, this message translates to:
+  /// **'Em uso: {name}.'**
+  String profileInUseAnnounce(String name);
+
+  /// No description provided for @profileNew.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo perfil'**
+  String get profileNew;
+
+  /// No description provided for @profileRename.
+  ///
+  /// In pt, this message translates to:
+  /// **'Renomear perfil'**
+  String get profileRename;
+
+  /// No description provided for @profileDelete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir perfil'**
+  String get profileDelete;
+
+  /// No description provided for @profileNameLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome ou código do perfil'**
+  String get profileNameLabel;
+
+  /// No description provided for @profileNameHelp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Use só um nome ou código, como “Casa” ou “A1”. Não use dados pessoais, como o nome completo de uma pessoa.'**
+  String get profileNameHelp;
+
+  /// No description provided for @profileNameRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dê um nome ao perfil.'**
+  String get profileNameRequired;
+
+  /// No description provided for @profileDeleteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir perfil?'**
+  String get profileDeleteTitle;
+
+  /// No description provided for @profileDeleteMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'O perfil “{name}” será excluído. {count, plural, =0{Ele não tem pranchas.} =1{A prancha dele e os cards dela também serão excluídos.} other{As {count} pranchas dele e os cards delas também serão excluídos.}} Isso não pode ser desfeito.'**
+  String profileDeleteMessage(String name, int count);
+
+  /// No description provided for @profileDeleteLast.
+  ///
+  /// In pt, this message translates to:
+  /// **'O último perfil não pode ser excluído.'**
+  String get profileDeleteLast;
+
+  /// No description provided for @boardFilesExportAllProfile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar todas as pranchas de “{name}”'**
+  String boardFilesExportAllProfile(String name);
+
+  /// No description provided for @commonClose.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar'**
+  String get commonClose;
+
+  /// No description provided for @tutorialSkip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pular'**
+  String get tutorialSkip;
+
+  /// No description provided for @tutorialNext.
+  ///
+  /// In pt, this message translates to:
+  /// **'Próximo'**
+  String get tutorialNext;
+
+  /// No description provided for @tutorialPrevious.
+  ///
+  /// In pt, this message translates to:
+  /// **'Anterior'**
+  String get tutorialPrevious;
+
+  /// No description provided for @tutorialDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concluir'**
+  String get tutorialDone;
+
+  /// No description provided for @tutorialStepOf.
+  ///
+  /// In pt, this message translates to:
+  /// **'Passo {current} de {total}'**
+  String tutorialStepOf(int current, int total);
+
+  /// No description provided for @tutorialHelpTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajuda: como usar o Privox'**
+  String get tutorialHelpTooltip;
+
+  /// No description provided for @tutorialSettingsButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver o tutorial'**
+  String get tutorialSettingsButton;
+
+  /// No description provided for @tutorialStep1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque para falar'**
+  String get tutorialStep1Title;
+
+  /// No description provided for @tutorialStep1Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque num card e o Privox fala a palavra dele. O card também entra na barra de frase, no alto da tela. Alguns cards abrem outra prancha depois de falar.'**
+  String get tutorialStep1Body;
+
+  /// No description provided for @tutorialStep2Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'A barra de frase'**
+  String get tutorialStep2Title;
+
+  /// No description provided for @tutorialStep2Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Os cards que você toca formam uma frase na barra. Toque no botão de falar para ouvir a frase inteira. Dá para apagar a última palavra, limpar tudo e arrastar as palavras para mudar a ordem.'**
+  String get tutorialStep2Body;
+
+  /// No description provided for @tutorialStep3Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadeado e PIN'**
+  String get tutorialStep3Title;
+
+  /// No description provided for @tutorialStep3Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar e editar só é possível no modo de edição. Segure o cadeado por 1,5 segundo para entrar. Se você ligou um PIN nos Ajustes, toque no cadeado e digite o PIN. A edição trava sozinha depois de um tempo sem toques e quando o app vai para segundo plano.'**
+  String get tutorialStep3Body;
+
+  /// No description provided for @tutorialStep4Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar, editar e arrastar'**
+  String get tutorialStep4Title;
+
+  /// No description provided for @tutorialStep4Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'No modo de edição, toque num + para criar um card: texto, pictograma do ARASAAC ou foto sua, cor e tamanho. Toque num card para editar. Segure e arraste para mover; soltar sobre outro card troca os dois de lugar. Com leitor de tela, use o botão Mover… do editor.'**
+  String get tutorialStep4Body;
+
+  /// No description provided for @tutorialStep5Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imprimir e guardar'**
+  String get tutorialStep5Title;
+
+  /// No description provided for @tutorialStep5Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'No modo de edição, o menu ⋮ de cada prancha tem Imprimir, Compartilhar PDF e Exportar arquivo. O botão de arquivo, no alto da lista, exporta todas as pranchas do perfil ou importa pranchas de um arquivo. Importar só acrescenta. Guarde o arquivo fora do aparelho para ter uma cópia.'**
+  String get tutorialStep5Body;
+
+  /// No description provided for @tutorialStep6Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfis, Ajustes e ajuda'**
+  String get tutorialStep6Title;
+
+  /// No description provided for @tutorialStep6Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfis separam conjuntos de pranchas no mesmo aparelho, por exemplo um para cada criança. No modo de edição, toque no título da lista de pranchas para trocar ou criar perfis; use só um nome ou código, nunca dados pessoais. Nos Ajustes ficam o tema, o PIN, o bloqueio automático e o idioma. O botão ? abre este tutorial quando você quiser.'**
+  String get tutorialStep6Body;
 }
 
 class _AppLocalizationsDelegate

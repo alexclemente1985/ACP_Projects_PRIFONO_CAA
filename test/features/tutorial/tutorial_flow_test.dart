@@ -1,0 +1,381 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:prifono_caa/app/app.dart';
+import 'package:prifono_caa/app/app_scope.dart';
+import 'package:prifono_caa/app/l10n/app_localizations.dart';
+import 'package:prifono_caa/features/boards/data/in_memory_board_repository.dart';
+import 'package:prifono_caa/features/boards/presentation/board_page.dart';
+import 'package:prifono_caa/features/boards/presentation/boards_list_page.dart';
+import 'package:prifono_caa/features/settings/data/in_memory_settings_repository.dart';
+import 'package:prifono_caa/features/settings/presentation/settings_page.dart';
+import 'package:prifono_caa/features/settings/settings_controller.dart';
+import 'package:prifono_caa/features/symbols/data/arasaac_provider.dart';
+import 'package:prifono_caa/features/symbols/data/symbol_image_store.dart';
+import 'package:prifono_caa/features/tutorial/presentation/tutorial_page.dart';
+
+import '../../support/pump_editing_app.dart';
+import '../../support/unlock_edit_mode.dart';
+
+// TUTORIAL EM CARROSSEL E BOTÃO "?" (E12-3, ADR-069).
+
+/// Textos em português, lidos do próprio ARB.
+AppLocalizations get _pt => lookupAppLocalizations(const Locale('pt'));
+
+const int _steps = 6;
+
+String _stepOf(int current) => _pt.tutorialStepOf(current, _steps);
+
+List<String> get _titles => [
+  _pt.tutorialStep1Title,
+  _pt.tutorialStep2Title,
+  _pt.tutorialStep3Title,
+  _pt.tutorialStep4Title,
+  _pt.tutorialStep5Title,
+  _pt.tutorialStep6Title,
+];
+
+/// O app inteiro, com a splash, com o tutorial de primeira abertura ligado
+/// (como no `main.dart`) e uma prancha, "Casa".
+Future<SettingsController> _pumpFirstRun(
+  WidgetTester tester, {
+  SettingsController? settings,
+}) async {
+  final provider = ArasaacProvider(
+    client: MockClient((_) async => http.Response('[]', 404)),
+  );
+  final root = Directory.systemTemp.createTempSync('privox_tutorial_');
+  addTearDown(() => root.deleteSync(recursive: true));
+  final repository = InMemoryBoardRepository();
+  await repository.createBoard(name: 'Casa');
+  final used = settings ?? SettingsController(showTutorialOnFirstRun: true);
+
+  await tester.pumpWidget(
+    AppScope(
+      settings: used,
+      boards: repository,
+      symbols: provider,
+      symbolImages: SymbolImageStore(root: root, provider: provider),
+      child: const PrifonoApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return used;
+}
+
+Future<void> _next(WidgetTester tester) async {
+  await tester.tap(find.widgetWithText(FilledButton, _pt.tutorialNext));
+  await tester.pumpAndSettle();
+}
+
+Future<void> _openHelp(WidgetTester tester) async {
+  await tester.tap(find.byTooltip(_pt.tutorialHelpTooltip));
+  await tester.pumpAndSettle();
+}
+
+void _reduceMotionOn(WidgetTester tester) {
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+}
+
+void main() {
+  group('primeira abertura', () {
+    testWidgets('depois da splash vem o tutorial, no passo 1', (tester) async {
+      await _pumpFirstRun(tester);
+
+      expect(find.byType(TutorialPage), findsOneWidget);
+      expect(find.byType(BoardsListPage), findsNothing);
+      expect(find.text(_stepOf(1)), findsOneWidget);
+      expect(find.text(_pt.tutorialStep1Title), findsOneWidget);
+    });
+
+    testWidgets('"Pular" aparece em todos os seis passos', (tester) async {
+      await _pumpFirstRun(tester);
+
+      for (var step = 1; step <= _steps; step++) {
+        expect(find.text(_stepOf(step)), findsOneWidget);
+        expect(find.text(_titles[step - 1]), findsOneWidget);
+        expect(
+          find.widgetWithText(TextButton, _pt.tutorialSkip),
+          findsOneWidget,
+        );
+        if (step < _steps) await _next(tester);
+      }
+    });
+
+    testWidgets('"Pular" leva à lista de pranchas e marca como visto', (
+      tester,
+    ) async {
+      final settings = await _pumpFirstRun(tester);
+
+      await tester.tap(find.widgetWithText(TextButton, _pt.tutorialSkip));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TutorialPage), findsNothing);
+      expect(find.byType(BoardsListPage), findsOneWidget);
+      expect(find.text('Casa'), findsOneWidget);
+      expect(settings.shouldShowTutorial, isFalse);
+    });
+
+    testWidgets('no último passo o botão é "Concluir" e leva à lista', (
+      tester,
+    ) async {
+      final settings = await _pumpFirstRun(tester);
+      expect(find.text(_pt.tutorialDone), findsNothing);
+
+      for (var step = 1; step < _steps; step++) {
+        await _next(tester);
+      }
+      expect(find.text(_stepOf(_steps)), findsOneWidget);
+      expect(find.text(_pt.tutorialNext), findsNothing);
+
+      await tester.tap(find.widgetWithText(FilledButton, _pt.tutorialDone));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(BoardsListPage), findsOneWidget);
+      expect(settings.shouldShowTutorial, isFalse);
+    });
+
+    testWidgets('"Anterior" volta um passo e está desligado no primeiro', (
+      tester,
+    ) async {
+      await _pumpFirstRun(tester);
+      final previous = find.widgetWithText(OutlinedButton, _pt.tutorialPrevious);
+      expect(tester.widget<OutlinedButton>(previous).onPressed, isNull);
+
+      await _next(tester);
+      expect(find.text(_stepOf(2)), findsOneWidget);
+      await tester.tap(previous);
+      await tester.pumpAndSettle();
+
+      expect(find.text(_stepOf(1)), findsOneWidget);
+    });
+
+    testWidgets('arrastar de lado troca de passo', (tester) async {
+      await _pumpFirstRun(tester);
+
+      await tester.fling(
+        find.text(_pt.tutorialStep1Title),
+        const Offset(-400, 0),
+        1000,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text(_stepOf(2)), findsOneWidget);
+    });
+
+    testWidgets('o "voltar" do sistema volta um passo; no primeiro, sai', (
+      tester,
+    ) async {
+      await _pumpFirstRun(tester);
+      await _next(tester);
+      expect(find.text(_stepOf(2)), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text(_stepOf(1)), findsOneWidget);
+      expect(find.byType(TutorialPage), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(BoardsListPage), findsOneWidget);
+    });
+
+    testWidgets('nada avança sozinho', (tester) async {
+      await _pumpFirstRun(tester);
+
+      await tester.pump(const Duration(minutes: 1));
+
+      expect(find.text(_stepOf(1)), findsOneWidget);
+    });
+
+    testWidgets('na abertura seguinte vai direto para a lista', (tester) async {
+      final repository = InMemorySettingsRepository();
+      final first = SettingsController(
+        repository: repository,
+        showTutorialOnFirstRun: true,
+      );
+      await _pumpFirstRun(tester, settings: first);
+      await tester.tap(find.widgetWithText(TextButton, _pt.tutorialSkip));
+      await tester.pumpAndSettle();
+
+      // "Fecha" o app e abre de novo, com as mesmas preferências gravadas.
+      await tester.pumpWidget(const SizedBox());
+      final second = SettingsController(
+        repository: repository,
+        showTutorialOnFirstRun: true,
+      );
+      await second.load();
+      await _pumpFirstRun(tester, settings: second);
+
+      expect(find.byType(TutorialPage), findsNothing);
+      expect(find.byType(BoardsListPage), findsOneWidget);
+    });
+  });
+
+  group('botão "?"', () {
+    testWidgets('na lista de pranchas, em uso, abre o tutorial com "Fechar"', (
+      tester,
+    ) async {
+      await pumpEditingApp(tester, boards: {'Casa': const []});
+      expect(find.byTooltip(_pt.tutorialHelpTooltip), findsOneWidget);
+
+      await _openHelp(tester);
+
+      expect(find.byType(TutorialPage), findsOneWidget);
+      expect(find.text(_stepOf(1)), findsOneWidget);
+      expect(find.text(_pt.tutorialSkip), findsNothing);
+      expect(find.widgetWithText(TextButton, _pt.commonClose), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(TextButton, _pt.commonClose));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TutorialPage), findsNothing);
+      expect(find.byType(BoardsListPage), findsOneWidget);
+    });
+
+    testWidgets('em edição, fechar volta ao mesmo lugar e a edição segue', (
+      tester,
+    ) async {
+      final app = await pumpEditingApp(tester, boards: {'Casa': const []});
+      await unlockEditMode(tester);
+      expect(app.editMode.isEditing, isTrue);
+
+      await _openHelp(tester);
+      await tester.tap(find.widgetWithText(TextButton, _pt.commonClose));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(BoardsListPage), findsOneWidget);
+      expect(app.editMode.isEditing, isTrue);
+    });
+
+    testWidgets('na prancha, também em uso, e fechar volta para a prancha', (
+      tester,
+    ) async {
+      await pumpEditingApp(tester, boards: {'Casa': const []});
+      await tester.tap(find.text('Casa'));
+      await tester.pumpAndSettle();
+      expect(find.byType(BoardPage), findsOneWidget);
+
+      await _openHelp(tester);
+      for (var step = 1; step < _steps; step++) {
+        await _next(tester);
+      }
+      // No último passo o botão de baixo também é "Fechar".
+      await tester.tap(find.widgetWithText(FilledButton, _pt.commonClose));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TutorialPage), findsNothing);
+      expect(find.byType(BoardPage), findsOneWidget);
+    });
+
+    testWidgets('o "voltar" do sistema no primeiro passo fecha o tutorial', (
+      tester,
+    ) async {
+      await pumpEditingApp(tester, boards: {'Casa': const []});
+      await _openHelp(tester);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TutorialPage), findsNothing);
+      expect(find.byType(BoardsListPage), findsOneWidget);
+    });
+
+    testWidgets('abrir pelo "?" não mexe no "já visto"', (tester) async {
+      final app = await pumpEditingApp(tester, boards: {'Casa': const []});
+
+      await _openHelp(tester);
+      await tester.tap(find.widgetWithText(TextButton, _pt.commonClose));
+      await tester.pumpAndSettle();
+
+      expect(app.settings.shouldShowTutorial, isFalse);
+    });
+
+    testWidgets('os Ajustes têm "Ver o tutorial", e fechar volta aos Ajustes', (
+      tester,
+    ) async {
+      await pumpEditingApp(tester, boards: {'Casa': const []});
+      await tester.tap(find.byTooltip(_pt.settingsTitle));
+      await tester.pumpAndSettle();
+      expect(find.byType(SettingsPage), findsOneWidget);
+
+      await tester.ensureVisible(find.text(_pt.tutorialSettingsButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_pt.tutorialSettingsButton));
+      await tester.pumpAndSettle();
+      expect(find.byType(TutorialPage), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(TextButton, _pt.commonClose));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TutorialPage), findsNothing);
+      expect(find.byType(SettingsPage), findsOneWidget);
+    });
+  });
+
+  group('acessibilidade', () {
+    testWidgets('com "reduzir movimento" o passo muda na hora', (tester) async {
+      _reduceMotionOn(tester);
+      await _pumpFirstRun(tester);
+
+      await tester.tap(find.widgetWithText(FilledButton, _pt.tutorialNext));
+      await tester.pump();
+
+      expect(find.text(_stepOf(2)), findsOneWidget);
+    });
+
+    testWidgets('texto em 200% no celular: sem estouro e botões grandes', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(720, 1280);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.reset);
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await _pumpFirstRun(tester);
+
+      for (var step = 1; step <= _steps; step++) {
+        expect(tester.takeException(), isNull, reason: 'passo $step');
+        expect(find.byType(Scrollable), findsWidgets);
+        final skip = find.widgetWithText(TextButton, _pt.tutorialSkip);
+        expect(tester.getSize(skip).height, greaterThanOrEqualTo(48));
+        final action = find.byType(FilledButton);
+        expect(tester.getSize(action).height, greaterThanOrEqualTo(48));
+        if (step < _steps) await _next(tester);
+      }
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('o número do passo é uma região viva para o leitor de tela', (
+      tester,
+    ) async {
+      await _pumpFirstRun(tester);
+      final handle = tester.ensureSemantics();
+      await tester.pump();
+
+      final node = tester.getSemantics(find.text(_stepOf(1)));
+
+      expect(node, isSemantics(label: _stepOf(1), isLiveRegion: true));
+      handle.dispose();
+    });
+
+    testWidgets('o título de cada passo é um cabeçalho', (tester) async {
+      await _pumpFirstRun(tester);
+      final handle = tester.ensureSemantics();
+      await tester.pump();
+
+      final node = tester.getSemantics(find.text(_pt.tutorialStep1Title));
+
+      expect(
+        node,
+        isSemantics(label: _pt.tutorialStep1Title, isHeader: true),
+      );
+      handle.dispose();
+    });
+  });
+}

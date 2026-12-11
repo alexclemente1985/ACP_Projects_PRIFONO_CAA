@@ -6,6 +6,7 @@ const List<List<String>> kMigrations = [
   _v1,
   _v2,
   _v3,
+  _v4,
 ];
 
 const List<String> _v1 = [
@@ -89,4 +90,26 @@ const List<String> _v3 = [
     ) / (SELECT grid_columns FROM boards WHERE boards.id = cards.board_id)
   ''',
   'CREATE INDEX idx_cards_board_cell ON cards (board_id, grid_row, grid_col)',
+];
+
+/// Perfis (ADR-052/069). As pranchas que já existem vão para o primeiro perfil,
+/// de id 1 e sem nome (a tela mostra o nome padrão no idioma do app).
+///
+/// `profile_id` aceita NULL porque o SQLite não deixa acrescentar, com as
+/// chaves estrangeiras ligadas, uma coluna `REFERENCES` com outro valor
+/// padrão. O repositório sempre grava o perfil.
+const List<String> _v4 = [
+  '''
+  CREATE TABLE profiles (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL DEFAULT '',
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+  )
+  ''',
+  "INSERT INTO profiles (id, name, created_at, updated_at) VALUES (1, '', 0, 0)",
+  'ALTER TABLE boards ADD COLUMN profile_id INTEGER '
+      'REFERENCES profiles(id) ON DELETE CASCADE',
+  'UPDATE boards SET profile_id = 1',
+  'CREATE INDEX idx_boards_profile ON boards (profile_id, position)',
 ];

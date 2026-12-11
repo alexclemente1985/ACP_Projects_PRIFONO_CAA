@@ -14,6 +14,7 @@ import 'package:prifono_caa/features/photos/data/photo_processor.dart';
 import 'package:prifono_caa/features/photos/data/photo_store.dart';
 import 'package:prifono_caa/features/photos/data/silent_photo_picker.dart';
 import 'package:prifono_caa/features/photos/domain/photo_picker.dart';
+import 'package:prifono_caa/features/profiles/presentation/profiles_controller.dart';
 import 'package:prifono_caa/features/sentence/presentation/sentence_controller.dart';
 import 'package:prifono_caa/features/settings/settings_controller.dart';
 import 'package:prifono_caa/features/speech/data/silent_speech_service.dart';
@@ -43,8 +44,11 @@ class AppScope extends InheritedWidget {
     PhotoStore? photos,
     SentenceController? sentence,
     EditModeController? editMode,
+    ProfilesController? profiles,
     super.key,
-  })  : photos = photos ?? _unusedPhotoStore(),
+  })  : profiles = profiles ??
+            ProfilesController(repository: boards, settings: settings),
+        photos = photos ?? _unusedPhotoStore(),
         sentence = sentence ?? SentenceController(),
         editMode = editMode ?? EditModeController();
 
@@ -59,6 +63,11 @@ class AppScope extends InheritedWidget {
 
   final SettingsController settings;
   final BoardRepository boards;
+
+  /// Os perfis e qual está em uso (ADR-069). Criado aqui se ninguém passar
+  /// um; o `main.dart` entrega o seu, já carregado.
+  final ProfilesController profiles;
+
   final SymbolProvider symbols;
   final SymbolImageStore symbolImages;
 
@@ -117,6 +126,7 @@ class AppScope extends InheritedWidget {
         photoPicker != oldWidget.photoPicker ||
         photoProcessor != oldWidget.photoProcessor ||
         sentence != oldWidget.sentence ||
-        editMode != oldWidget.editMode;
+        editMode != oldWidget.editMode ||
+        profiles != oldWidget.profiles;
   }
 }

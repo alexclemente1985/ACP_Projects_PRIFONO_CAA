@@ -14,6 +14,7 @@ import 'package:prifono_caa/features/board_pdf/data/printing_board_pdf_output.da
 import 'package:prifono_caa/features/boards/data/sqlite_board_repository.dart';
 import 'package:prifono_caa/features/photos/data/image_picker_photo_picker.dart';
 import 'package:prifono_caa/features/photos/data/photo_store.dart';
+import 'package:prifono_caa/features/profiles/presentation/profiles_controller.dart';
 import 'package:prifono_caa/features/settings/data/sqlite_settings_repository.dart';
 import 'package:prifono_caa/features/settings/domain/app_language.dart';
 import 'package:prifono_caa/features/settings/settings_controller.dart';
@@ -32,6 +33,8 @@ Future<void> main() async {
     repository: SqliteSettingsRepository(database.db),
     defaultLanguage: AppLanguage.system,
     deviceLocales: WidgetsBinding.instance.platformDispatcher.locales,
+    // A primeira abertura mostra o tutorial (ADR-069).
+    showTutorialOnFirstRun: true,
   );
   // Carregar antes do primeiro frame evita o tema "piscar" ao abrir.
   await settings.load();
@@ -56,6 +59,9 @@ Future<void> main() async {
   ImagePickerPhotoPicker.useAndroidPhotoPicker();
 
   final boards = SqliteBoardRepository(database.db);
+  // Antes do primeiro frame: a lista já abre no perfil em uso.
+  final profiles = ProfilesController(repository: boards, settings: settings);
+  await profiles.load();
   final photos = PhotoStore(
     root: Directory(p.join(supportDir.path, PhotoStore.folderName)),
   );
@@ -72,6 +78,7 @@ Future<void> main() async {
     AppScope(
       settings: settings,
       boards: boards,
+      profiles: profiles,
       symbols: symbols,
       symbolImages: symbolImages,
       speech: speech,

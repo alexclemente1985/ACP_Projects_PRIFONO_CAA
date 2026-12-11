@@ -896,4 +896,138 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String boardsTitleWithProfile(String name) {
+    return 'Tableros · $name';
+  }
+
+  @override
+  String get profileDefaultName => 'Perfil 1';
+
+  @override
+  String get profilesTitle => 'Perfiles';
+
+  @override
+  String get profilesButtonHint =>
+      'Cambiar, crear, renombrar o eliminar perfiles';
+
+  @override
+  String get profileInUse => 'En uso';
+
+  @override
+  String profileInUseAnnounce(String name) {
+    return 'En uso: $name.';
+  }
+
+  @override
+  String get profileNew => 'Nuevo perfil';
+
+  @override
+  String get profileRename => 'Renombrar perfil';
+
+  @override
+  String get profileDelete => 'Eliminar perfil';
+
+  @override
+  String get profileNameLabel => 'Nombre o código del perfil';
+
+  @override
+  String get profileNameHelp =>
+      'Usa solo un nombre o código, como “Casa” o “A1”. No uses datos personales, como el nombre completo de una persona.';
+
+  @override
+  String get profileNameRequired => 'Ponle un nombre al perfil.';
+
+  @override
+  String get profileDeleteTitle => '¿Eliminar perfil?';
+
+  @override
+  String profileDeleteMessage(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Sus $count tableros y las tarjetas de estos también se eliminarán.',
+      one: 'Su tablero y las tarjetas de este también se eliminarán.',
+      zero: 'No tiene tableros.',
+    );
+    return 'El perfil “$name” se eliminará. $_temp0 Esta acción no se puede deshacer.';
+  }
+
+  @override
+  String get profileDeleteLast => 'El último perfil no se puede eliminar.';
+
+  @override
+  String boardFilesExportAllProfile(String name) {
+    return 'Exportar todos los tableros de “$name”';
+  }
+
+  @override
+  String get commonClose => 'Cerrar';
+
+  @override
+  String get tutorialSkip => 'Omitir';
+
+  @override
+  String get tutorialNext => 'Siguiente';
+
+  @override
+  String get tutorialPrevious => 'Anterior';
+
+  @override
+  String get tutorialDone => 'Terminar';
+
+  @override
+  String tutorialStepOf(int current, int total) {
+    return 'Paso $current de $total';
+  }
+
+  @override
+  String get tutorialHelpTooltip => 'Ayuda: cómo usar Privox';
+
+  @override
+  String get tutorialSettingsButton => 'Ver el tutorial';
+
+  @override
+  String get tutorialStep1Title => 'Toca para hablar';
+
+  @override
+  String get tutorialStep1Body =>
+      'Toca una tarjeta y Privox dice su palabra. La tarjeta también entra en la barra de frase, en la parte de arriba. Algunas tarjetas abren otro tablero después de hablar.';
+
+  @override
+  String get tutorialStep2Title => 'La barra de frase';
+
+  @override
+  String get tutorialStep2Body =>
+      'Las tarjetas que tocas forman una frase en la barra. Toca el botón de hablar para oír la frase completa. Puedes borrar la última palabra, borrar todo y arrastrar las palabras para cambiar el orden.';
+
+  @override
+  String get tutorialStep3Title => 'Candado y PIN';
+
+  @override
+  String get tutorialStep3Body =>
+      'Crear y editar solo es posible en el modo de edición. Mantén pulsado el candado 1,5 segundos para entrar. Si activaste un PIN en Ajustes, toca el candado y escribe el PIN. La edición se bloquea sola tras un tiempo sin toques y cuando la app pasa a segundo plano.';
+
+  @override
+  String get tutorialStep4Title => 'Crear, editar y arrastrar';
+
+  @override
+  String get tutorialStep4Body =>
+      'En el modo de edición, toca un + para crear una tarjeta: texto, pictograma de ARASAAC o foto tuya, color y tamaño. Toca una tarjeta para editarla. Mantén pulsado y arrastra para moverla; soltarla sobre otra tarjeta intercambia las dos. Con lector de pantalla, usa el botón Mover… del editor.';
+
+  @override
+  String get tutorialStep5Title => 'Imprimir y guardar';
+
+  @override
+  String get tutorialStep5Body =>
+      'En el modo de edición, el menú ⋮ de cada tablero tiene Imprimir, Compartir PDF y Exportar archivo. El botón de archivo, arriba de la lista, exporta todos los tableros del perfil o importa tableros desde un archivo. Importar solo añade. Guarda el archivo fuera del dispositivo para tener una copia.';
+
+  @override
+  String get tutorialStep6Title => 'Perfiles, Ajustes y ayuda';
+
+  @override
+  String get tutorialStep6Body =>
+      'Los perfiles separan conjuntos de tableros en el mismo dispositivo, por ejemplo uno para cada niño. En el modo de edición, toca el título de la lista de tableros para cambiar o crear perfiles; usa solo un nombre o código, nunca datos personales. En Ajustes están el tema, el PIN, el bloqueo automático y el idioma. El botón ? abre este tutorial cuando quieras.';
 }

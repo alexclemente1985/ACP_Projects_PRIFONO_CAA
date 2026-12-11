@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:prifono_caa/app/app_scope.dart';
 import 'package:prifono_caa/app/l10n/app_localizations.dart';
@@ -11,7 +13,10 @@ import 'package:prifono_caa/features/boards/presentation/board_page.dart';
 import 'package:prifono_caa/features/boards/presentation/boards_controller.dart';
 import 'package:prifono_caa/features/editing/presentation/edit_lock_button.dart';
 import 'package:prifono_caa/features/editing/presentation/edit_lock_on_background.dart';
+import 'package:prifono_caa/features/profiles/presentation/profile_text.dart';
+import 'package:prifono_caa/features/profiles/presentation/profiles_dialog.dart';
 import 'package:prifono_caa/features/settings/presentation/settings_page.dart';
+import 'package:prifono_caa/features/tutorial/presentation/help_button.dart';
 
 enum _BoardAction { edit, printPdf, sharePdf, exportFile, delete }
 
@@ -39,6 +44,9 @@ class _BoardsListPageState extends State<BoardsListPage> {
   void initState() {
     super.initState();
     _controller.load();
+    // O `main.dart` já entrega os perfis carregados; sem isso (testes), lê aqui.
+    final profiles = AppScope.of(context).profiles;
+    if (profiles.profiles.isEmpty) unawaited(profiles.load());
   }
 
   @override
@@ -158,6 +166,51 @@ class _BoardsListPageState extends State<BoardsListPage> {
     );
   }
 
+  /// A janela de perfis. Não abre com um arquivo ou PDF sendo preparado.
+  Future<void> _openProfiles() async {
+    if (_busy) return;
+    await showProfilesDialog(
+      context,
+      onChanged: () {
+        if (mounted) unawaited(_controller.load());
+      },
+    );
+  }
+
+  /// O título: com 2 ou mais perfis leva o nome do que está em uso. No modo de
+  /// edição é o botão que abre os perfis (ADR-069).
+  Widget _buildTitle(AppLocalizations l10n, {required bool editing}) {
+    final profiles = AppScope.of(context).profiles;
+    final current = profiles.current;
+    final text = profiles.hasMany && current != null
+        ? l10n.boardsTitleWithProfile(profileLabel(l10n, current))
+        : l10n.boardsTitle;
+    if (!editing) return Text(text, maxLines: 1, overflow: TextOverflow.ellipsis);
+
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: Semantics(
+        hint: l10n.profilesButtonHint,
+        child: TextButton(
+          style: TextButton.styleFrom(
+            textStyle: Theme.of(context).textTheme.titleLarge,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+          ),
+          onPressed: () => unawaited(_openProfiles()),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis),
+              ),
+              const Icon(Icons.arrow_drop_down),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   void _openSettings() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => const SettingsPage()),
@@ -176,17 +229,27 @@ class _BoardsListPageState extends State<BoardsListPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final editMode = AppScope.of(context).editMode;
+    final scope = AppScope.of(context);
+    final editMode = scope.editMode;
 
     // O EditLockOnBackground fica aqui, na tela inicial (sempre na pilha),
     // para travar a edição quando o app vai para segundo plano.
     return EditLockOnBackground(
       child: ListenableBuilder(
-        listenable: editMode,
+        listenable: Listenable.merge([editMode, scope.profiles]),
         builder: (context, _) =>
             _buildScaffold(context, l10n, editing: editMode.isEditing),
       ),
     );
+  }
+
+  /// Com 2 ou mais perfis, o arquivo leva só as pranchas do perfil em uso: o
+  /// texto diz qual, para ninguém achar que é uma cópia de tudo.
+  String _exportAllLabel(AppLocalizations l10n) {
+    final profiles = AppScope.of(context).profiles;
+    final current = profiles.current;
+    if (!profiles.hasMany || current == null) return l10n.boardFilesExportAll;
+    return l10n.boardFilesExportAllProfile(profileLabel(l10n, current));
   }
 
   Widget _buildScaffold(
@@ -196,7 +259,7 @@ class _BoardsListPageState extends State<BoardsListPage> {
   }) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.boardsTitle),
+        title: _buildTitle(l10n, editing: editing),
         actions: [
           // Antes do cadeado: ele e os Ajustes continuam no mesmo canto.
           if (editing)
@@ -211,10 +274,11 @@ class _BoardsListPageState extends State<BoardsListPage> {
                 ),
                 PopupMenuItem(
                   value: _FilesAction.exportAll,
-                  child: Text(l10n.boardFilesExportAll),
+                  child: Text(_exportAllLabel(l10n)),
                 ),
               ],
             ),
+          const HelpButton(),
           const EditLockButton(),
           IconButton(
             tooltip: l10n.settingsTitle,

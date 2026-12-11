@@ -6,6 +6,7 @@ import 'package:prifono_caa/features/boards/domain/board_layout.dart';
 import 'package:prifono_caa/features/boards/domain/board_repository.dart';
 import 'package:prifono_caa/features/boards/domain/new_board.dart';
 import 'package:prifono_caa/features/boards/domain/word_class.dart';
+import 'package:prifono_caa/features/profiles/domain/profile.dart';
 import 'package:prifono_caa/features/symbols/domain/symbol_ref.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -19,10 +20,102 @@ class SqliteBoardRepository implements BoardRepository {
 
   int _stamp() => _now().millisecondsSinceEpoch;
 
+  /// O perfil criado pela migração v4. Quem lembra a escolha da pessoa é o
+  /// `ProfilesController`, que chama [selectProfile] na abertura.
+  int _profileId = 1;
+
+  // -------------------------------------------------------------- profiles
+
+  @override
+  int get currentProfileId => _profileId;
+
+  @override
+  Future<List<Profile>> listProfiles() async {
+    final rows = await _db.query('profiles', orderBy: 'id ASC');
+    return rows.map(_profileFromRow).toList();
+  }
+
+  @override
+  Future<void> selectProfile(int id) async {
+    if (await _profileById(_db, id) == null) {
+      throw NotFoundException('profile', id);
+    }
+    _profileId = id;
+  }
+
+  @override
+  Future<Profile> createProfile(String name) async {
+    final cleanName = Profile.checkName(name);
+    final stamp = _stamp();
+    final id = await _db.insert('profiles', {
+      'name': cleanName,
+      'created_at': stamp,
+      'updated_at': stamp,
+    });
+    return Profile(id: id, name: cleanName);
+  }
+
+  @override
+  Future<Profile> renameProfile(int id, String name) async {
+    final cleanName = Profile.checkName(name);
+    final count = await _db.update(
+      'profiles',
+      {'name': cleanName, 'updated_at': _stamp()},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+    if (count == 0) throw NotFoundException('profile', id);
+    return Profile(id: id, name: cleanName);
+  }
+
+  @override
+  Future<int> countBoards(int profileId) async {
+    return Sqflite.firstIntValue(
+          await _db.rawQuery(
+            'SELECT COUNT(*) FROM boards WHERE profile_id = ?',
+            [profileId],
+          ),
+        ) ??
+        0;
+  }
+
+  @override
+  Future<void> deleteProfile(int id) async {
+    final next = await _db.transaction<int?>((txn) async {
+      if (await _profileById(txn, id) == null) return null;
+      final others = await txn.query(
+        'profiles',
+        where: 'id <> ?',
+        whereArgs: [id],
+        orderBy: 'id ASC',
+        limit: 1,
+      );
+      if (others.isEmpty) {
+        throw StateError('o último perfil não pode ser apagado');
+      }
+      // Pranchas e cards saem juntos por ON DELETE CASCADE.
+      await txn.delete('profiles', where: 'id = ?', whereArgs: [id]);
+      return others.first['id']! as int;
+    });
+    // Só depois de a transação valer.
+    if (next != null && _profileId == id) _profileId = next;
+  }
+
   // ---------------------------------------------------------------- boards
 
   @override
   Future<List<Board>> listBoards() async {
+    final rows = await _db.query(
+      'boards',
+      where: 'profile_id = ?',
+      whereArgs: [_profileId],
+      orderBy: 'position ASC, id ASC',
+    );
+    return rows.map(_boardFromRow).toList();
+  }
+
+  @override
+  Future<List<Board>> listAllBoards() async {
     final rows = await _db.query('boards', orderBy: 'position ASC, id ASC');
     return rows.map(_boardFromRow).toList();
   }
@@ -38,6 +131,7 @@ class SqliteBoardRepository implements BoardRepository {
   }) async {
     final cleanName = Board.checkName(name);
     Board.checkGrid(gridColumns, gridRows);
+    final profileId = _profileId;
 
     // Transação: ler a próxima posição e inserir é uma operação só.
     return _db.transaction<Board>((txn) async {
@@ -49,6 +143,7 @@ class SqliteBoardRepository implements BoardRepository {
           0;
       final stamp = _stamp();
       final id = await txn.insert('boards', {
+        'profile_id': profileId,
         'name': cleanName,
         'grid_columns': gridColumns,
         'grid_rows': gridRows,
@@ -83,6 +178,8 @@ class SqliteBoardRepository implements BoardRepository {
   @override
   Future<List<Board>> importBoards(List<NewBoard> boards) async {
     checkNewBoards(boards);
+    // Lido uma vez: o lote inteiro entra no mesmo perfil.
+    final profileId = _profileId;
 
     // Uma transação: falha no meio não deixa metade do arquivo no banco.
     return _db.transaction<List<Board>>((txn) async {
@@ -97,6 +194,7 @@ class SqliteBoardRepository implements BoardRepository {
       for (final board in boards) {
         ids.add(
           await txn.insert('boards', {
+            'profile_id': profileId,
             'name': Board.checkName(board.name),
             'grid_columns': board.gridColumns,
             'grid_rows': board.gridRows,
@@ -310,6 +408,20 @@ class SqliteBoardRepository implements BoardRepository {
   }
 
   // --------------------------------------------------------------- helpers
+
+  Future<Profile?> _profileById(DatabaseExecutor executor, int id) async {
+    final rows = await executor.query(
+      'profiles',
+      where: 'id = ?',
+      whereArgs: [id],
+      limit: 1,
+    );
+    return rows.isEmpty ? null : _profileFromRow(rows.first);
+  }
+
+  static Profile _profileFromRow(Map<String, Object?> row) {
+    return Profile(id: row['id']! as int, name: row['name']! as String);
+  }
 
   Future<Board?> _boardById(DatabaseExecutor executor, int id) async {
     final rows = await executor.query(

@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:prifono_caa/app/app_scope.dart';
 import 'package:prifono_caa/app/l10n/app_localizations.dart';
 import 'package:prifono_caa/app/navigation.dart';
 import 'package:prifono_caa/app/theme/brand_tokens.dart';
 import 'package:prifono_caa/features/about/privox_mark.dart';
 import 'package:prifono_caa/features/boards/presentation/boards_list_page.dart';
+import 'package:prifono_caa/features/tutorial/presentation/tutorial_page.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -54,7 +58,26 @@ class _SplashPageState extends State<SplashPage>
   void _goHome() {
     if (_navigated || !mounted) return;
     _navigated = true;
-    Navigator.of(context).pushReplacement<void, void>(
+    final navigator = Navigator.of(context);
+    final settings = AppScope.of(context).settings;
+    // Primeiro uso: o tutorial vem antes da lista, e pode ser pulado (ADR-069).
+    if (settings.shouldShowTutorial) {
+      navigator.pushReplacement<void, void>(
+        fadeRoute<void>(
+          TutorialPage(
+            firstRun: true,
+            onDone: () {
+              unawaited(settings.markTutorialSeen());
+              navigator.pushReplacement<void, void>(
+                fadeRoute<void>(const BoardsListPage()),
+              );
+            },
+          ),
+        ),
+      );
+      return;
+    }
+    navigator.pushReplacement<void, void>(
       fadeRoute<void>(const BoardsListPage()),
     );
   }

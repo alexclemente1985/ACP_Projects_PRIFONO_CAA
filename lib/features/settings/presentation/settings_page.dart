@@ -8,6 +8,7 @@ import 'package:prifono_caa/features/pin/presentation/pin_flows.dart';
 import 'package:prifono_caa/features/sentence/domain/sentence_bar_layout.dart';
 import 'package:prifono_caa/features/settings/domain/app_language.dart';
 import 'package:prifono_caa/features/settings/domain/edit_idle_timeout.dart';
+import 'package:prifono_caa/features/tutorial/presentation/help_button.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -193,6 +194,11 @@ class SettingsPage extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: 24),
+              OutlinedButton(
+                onPressed: () => unawaited(openTutorial(context)),
+                child: Text(l10n.tutorialSettingsButton),
+              ),
+              const SizedBox(height: 12),
               OutlinedButton(
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(builder: (_) => const CreditsPage()),

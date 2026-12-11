@@ -1,11 +1,19 @@
 import 'package:prifono_caa/features/boards/domain/board.dart';
 import 'package:prifono_caa/features/boards/domain/board_card.dart';
 import 'package:prifono_caa/features/boards/domain/new_board.dart';
+import 'package:prifono_caa/features/profiles/domain/profile_repository.dart';
 
 /// Contrato de acesso a pranchas e cards. A UI só conhece esta interface.
-abstract interface class BoardRepository {
-  /// Pranchas na ordem de exibição.
+///
+/// As pranchas são separadas por perfil (ADR-052): listar, criar e importar
+/// valem para o perfil atual ([currentProfileId]).
+abstract interface class BoardRepository implements ProfileRepository {
+  /// Pranchas do perfil atual, na ordem de exibição.
   Future<List<Board>> listBoards();
+
+  /// Pranchas de TODOS os perfis. Só para a arrumação das imagens: quem
+  /// mostra ou exporta pranchas usa [listBoards].
+  Future<List<Board>> listAllBoards();
 
   Future<Board?> getBoard(int id);
 

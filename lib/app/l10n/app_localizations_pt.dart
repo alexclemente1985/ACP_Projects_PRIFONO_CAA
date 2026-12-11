@@ -893,4 +893,136 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String boardsTitleWithProfile(String name) {
+    return 'Pranchas · $name';
+  }
+
+  @override
+  String get profileDefaultName => 'Perfil 1';
+
+  @override
+  String get profilesTitle => 'Perfis';
+
+  @override
+  String get profilesButtonHint => 'Trocar, criar, renomear ou excluir perfis';
+
+  @override
+  String get profileInUse => 'Em uso';
+
+  @override
+  String profileInUseAnnounce(String name) {
+    return 'Em uso: $name.';
+  }
+
+  @override
+  String get profileNew => 'Novo perfil';
+
+  @override
+  String get profileRename => 'Renomear perfil';
+
+  @override
+  String get profileDelete => 'Excluir perfil';
+
+  @override
+  String get profileNameLabel => 'Nome ou código do perfil';
+
+  @override
+  String get profileNameHelp =>
+      'Use só um nome ou código, como “Casa” ou “A1”. Não use dados pessoais, como o nome completo de uma pessoa.';
+
+  @override
+  String get profileNameRequired => 'Dê um nome ao perfil.';
+
+  @override
+  String get profileDeleteTitle => 'Excluir perfil?';
+
+  @override
+  String profileDeleteMessage(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'As $count pranchas dele e os cards delas também serão excluídos.',
+      one: 'A prancha dele e os cards dela também serão excluídos.',
+      zero: 'Ele não tem pranchas.',
+    );
+    return 'O perfil “$name” será excluído. $_temp0 Isso não pode ser desfeito.';
+  }
+
+  @override
+  String get profileDeleteLast => 'O último perfil não pode ser excluído.';
+
+  @override
+  String boardFilesExportAllProfile(String name) {
+    return 'Exportar todas as pranchas de “$name”';
+  }
+
+  @override
+  String get commonClose => 'Fechar';
+
+  @override
+  String get tutorialSkip => 'Pular';
+
+  @override
+  String get tutorialNext => 'Próximo';
+
+  @override
+  String get tutorialPrevious => 'Anterior';
+
+  @override
+  String get tutorialDone => 'Concluir';
+
+  @override
+  String tutorialStepOf(int current, int total) {
+    return 'Passo $current de $total';
+  }
+
+  @override
+  String get tutorialHelpTooltip => 'Ajuda: como usar o Privox';
+
+  @override
+  String get tutorialSettingsButton => 'Ver o tutorial';
+
+  @override
+  String get tutorialStep1Title => 'Toque para falar';
+
+  @override
+  String get tutorialStep1Body =>
+      'Toque num card e o Privox fala a palavra dele. O card também entra na barra de frase, no alto da tela. Alguns cards abrem outra prancha depois de falar.';
+
+  @override
+  String get tutorialStep2Title => 'A barra de frase';
+
+  @override
+  String get tutorialStep2Body =>
+      'Os cards que você toca formam uma frase na barra. Toque no botão de falar para ouvir a frase inteira. Dá para apagar a última palavra, limpar tudo e arrastar as palavras para mudar a ordem.';
+
+  @override
+  String get tutorialStep3Title => 'Cadeado e PIN';
+
+  @override
+  String get tutorialStep3Body =>
+      'Criar e editar só é possível no modo de edição. Segure o cadeado por 1,5 segundo para entrar. Se você ligou um PIN nos Ajustes, toque no cadeado e digite o PIN. A edição trava sozinha depois de um tempo sem toques e quando o app vai para segundo plano.';
+
+  @override
+  String get tutorialStep4Title => 'Criar, editar e arrastar';
+
+  @override
+  String get tutorialStep4Body =>
+      'No modo de edição, toque num + para criar um card: texto, pictograma do ARASAAC ou foto sua, cor e tamanho. Toque num card para editar. Segure e arraste para mover; soltar sobre outro card troca os dois de lugar. Com leitor de tela, use o botão Mover… do editor.';
+
+  @override
+  String get tutorialStep5Title => 'Imprimir e guardar';
+
+  @override
+  String get tutorialStep5Body =>
+      'No modo de edição, o menu ⋮ de cada prancha tem Imprimir, Compartilhar PDF e Exportar arquivo. O botão de arquivo, no alto da lista, exporta todas as pranchas do perfil ou importa pranchas de um arquivo. Importar só acrescenta. Guarde o arquivo fora do aparelho para ter uma cópia.';
+
+  @override
+  String get tutorialStep6Title => 'Perfis, Ajustes e ajuda';
+
+  @override
+  String get tutorialStep6Body =>
+      'Perfis separam conjuntos de pranchas no mesmo aparelho, por exemplo um para cada criança. No modo de edição, toque no título da lista de pranchas para trocar ou criar perfis; use só um nome ou código, nunca dados pessoais. Nos Ajustes ficam o tema, o PIN, o bloqueio automático e o idioma. O botão ? abre este tutorial quando você quiser.';
 }

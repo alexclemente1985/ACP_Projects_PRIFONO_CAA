@@ -19,7 +19,8 @@ const SymbolRef _symbol = SymbolRef(source: SymbolRef.arasaac, id: '2349');
 
 class _BrokenRepository extends InMemoryBoardRepository {
   @override
-  Future<List<Board>> listBoards() => throw Exception('banco indisponível');
+  Future<List<Board>> listAllBoards() =>
+      throw Exception('banco indisponível');
 }
 
 void main() {
@@ -71,6 +72,22 @@ void main() {
     expect(report!.removedPhotos, 1);
     expect(photos.fileFor(used).existsSync(), isTrue);
     expect(photos.fileFor(unused).existsSync(), isFalse);
+  });
+
+  test('foto usada em outro perfil não é apagada', () async {
+    final other = await oldPhoto();
+    final repository = await boardsWith(CardContent(imagePath: other));
+    final profile = await repository.createProfile('B');
+    await repository.selectProfile(profile.id);
+
+    final report = await LibraryMaintenance(
+      boards: repository,
+      symbols: symbols(),
+      photos: photos,
+    ).run();
+
+    expect(report!.removedPhotos, 0);
+    expect(photos.fileFor(other).existsSync(), isTrue);
   });
 
   test('baixa o pictograma que falta', () async {
