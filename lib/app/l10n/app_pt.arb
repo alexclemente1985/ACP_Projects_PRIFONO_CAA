@@ -533,5 +533,13 @@
   "tutorialStep5Title": "Imprimir e guardar",
   "tutorialStep5Body": "No modo de edição, o menu ⋮ de cada prancha tem Imprimir, Compartilhar PDF e Exportar arquivo. O botão de arquivo, no alto da lista, exporta todas as pranchas do perfil ou importa pranchas de um arquivo. Importar só acrescenta. Guarde o arquivo fora do aparelho para ter uma cópia.",
   "tutorialStep6Title": "Perfis, Ajustes e ajuda",
-  "tutorialStep6Body": "Perfis separam conjuntos de pranchas no mesmo aparelho, por exemplo um para cada criança. No modo de edição, toque no título da lista de pranchas para trocar ou criar perfis; use só um nome ou código, nunca dados pessoais. Nos Ajustes ficam o tema, o PIN, o bloqueio automático e o idioma. O botão ? abre este tutorial quando você quiser."
+  "tutorialStep6Body": "Perfis separam conjuntos de pranchas no mesmo aparelho, por exemplo um para cada criança. No modo de edição, toque no título da lista de pranchas para trocar ou criar perfis; use só um nome ou código, nunca dados pessoais. Nos Ajustes ficam o tema, o PIN, o bloqueio automático e o idioma. O botão ? abre este tutorial quando você quiser.",
+  "updateAvailable": "Há uma versão nova do Privox.",
+  "updateNow": "Atualizar",
+  "updateNotNow": "Agora não",
+  "updateDownloading": "Baixando a atualização. Você pode continuar usando o app.",
+  "updateReady": "Atualização baixada. Reinicie o Privox para concluir.",
+  "updateRestart": "Reiniciar",
+  "updateLater": "Depois",
+  "updateFailed": "Não foi possível atualizar agora. Você também pode atualizar pela Play Store."
 }

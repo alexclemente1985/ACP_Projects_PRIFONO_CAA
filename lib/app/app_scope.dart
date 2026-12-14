@@ -21,6 +21,7 @@ import 'package:prifono_caa/features/speech/data/silent_speech_service.dart';
 import 'package:prifono_caa/features/speech/domain/speech_service.dart';
 import 'package:prifono_caa/features/symbols/data/symbol_image_store.dart';
 import 'package:prifono_caa/features/symbols/domain/symbol_provider.dart';
+import 'package:prifono_caa/features/update/presentation/update_controller.dart';
 
 /// Disponibiliza dependências para toda a árvore de widgets.
 ///
@@ -45,12 +46,14 @@ class AppScope extends InheritedWidget {
     SentenceController? sentence,
     EditModeController? editMode,
     ProfilesController? profiles,
+    UpdateController? updates,
     super.key,
   })  : profiles = profiles ??
             ProfilesController(repository: boards, settings: settings),
         photos = photos ?? _unusedPhotoStore(),
         sentence = sentence ?? SentenceController(),
-        editMode = editMode ?? EditModeController();
+        editMode = editMode ?? EditModeController(),
+        updates = updates ?? UpdateController();
 
   /// Pasta das fotos quando ninguém passa uma: aponta para uma pasta
   /// temporária que não é criada enquanto nada for gravado. Serve aos testes
@@ -106,6 +109,10 @@ class AppScope extends InheritedWidget {
   /// se ninguém passar um, pelo mesmo motivo da [sentence].
   final EditModeController editMode;
 
+  /// Aviso de versão nova (ADR-073). O padrão nunca avisa; o `main.dart`
+  /// entrega o do Google Play no Android.
+  final UpdateController updates;
+
   static AppScope of(BuildContext context) {
     final scope = context.getInheritedWidgetOfExactType<AppScope>();
     assert(scope != null, 'AppScope não encontrado acima na árvore de widgets.');
@@ -127,6 +134,7 @@ class AppScope extends InheritedWidget {
         photoProcessor != oldWidget.photoProcessor ||
         sentence != oldWidget.sentence ||
         editMode != oldWidget.editMode ||
-        profiles != oldWidget.profiles;
+        profiles != oldWidget.profiles ||
+        updates != oldWidget.updates;
   }
 }

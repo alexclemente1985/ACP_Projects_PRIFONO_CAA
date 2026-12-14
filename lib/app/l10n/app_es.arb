@@ -294,5 +294,13 @@
   "tutorialStep5Title": "Imprimir y guardar",
   "tutorialStep5Body": "En el modo de edición, el menú ⋮ de cada tablero tiene Imprimir, Compartir PDF y Exportar archivo. El botón de archivo, arriba de la lista, exporta todos los tableros del perfil o importa tableros desde un archivo. Importar solo añade. Guarda el archivo fuera del dispositivo para tener una copia.",
   "tutorialStep6Title": "Perfiles, Ajustes y ayuda",
-  "tutorialStep6Body": "Los perfiles separan conjuntos de tableros en el mismo dispositivo, por ejemplo uno para cada niño. En el modo de edición, toca el título de la lista de tableros para cambiar o crear perfiles; usa solo un nombre o código, nunca datos personales. En Ajustes están el tema, el PIN, el bloqueo automático y el idioma. El botón ? abre este tutorial cuando quieras."
+  "tutorialStep6Body": "Los perfiles separan conjuntos de tableros en el mismo dispositivo, por ejemplo uno para cada niño. En el modo de edición, toca el título de la lista de tableros para cambiar o crear perfiles; usa solo un nombre o código, nunca datos personales. En Ajustes están el tema, el PIN, el bloqueo automático y el idioma. El botón ? abre este tutorial cuando quieras.",
+  "updateAvailable": "Hay una versión nueva de Privox.",
+  "updateNow": "Actualizar",
+  "updateNotNow": "Ahora no",
+  "updateDownloading": "Descargando la actualización. Puedes seguir usando la app.",
+  "updateReady": "Actualización descargada. Reinicia Privox para terminar.",
+  "updateRestart": "Reiniciar",
+  "updateLater": "Más tarde",
+  "updateFailed": "No se pudo actualizar ahora. También puedes actualizar desde Play Store."
 }

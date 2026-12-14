@@ -294,5 +294,13 @@
   "tutorialStep5Title": "Print and save",
   "tutorialStep5Body": "In edit mode, the ⋮ menu of each board has Print, Share PDF and Export file. The file button at the top of the list exports all boards of the profile or imports boards from a file. Importing only adds. Keep the file outside the device to have a copy.",
   "tutorialStep6Title": "Profiles, Settings and help",
-  "tutorialStep6Body": "Profiles keep sets of boards separate on the same device, for example one for each child. In edit mode, tap the title of the board list to switch or create profiles; use only a name or code, never personal data. Settings has the theme, PIN, automatic lock and language. The ? button opens this tutorial whenever you want."
+  "tutorialStep6Body": "Profiles keep sets of boards separate on the same device, for example one for each child. In edit mode, tap the title of the board list to switch or create profiles; use only a name or code, never personal data. Settings has the theme, PIN, automatic lock and language. The ? button opens this tutorial whenever you want.",
+  "updateAvailable": "A new version of Privox is available.",
+  "updateNow": "Update",
+  "updateNotNow": "Not now",
+  "updateDownloading": "Downloading the update. You can keep using the app.",
+  "updateReady": "Update downloaded. Restart Privox to finish.",
+  "updateRestart": "Restart",
+  "updateLater": "Later",
+  "updateFailed": "Could not update now. You can also update from the Play Store."
 }

@@ -21,6 +21,9 @@ import 'package:prifono_caa/features/settings/settings_controller.dart';
 import 'package:prifono_caa/features/speech/data/flutter_tts_speech_service.dart';
 import 'package:prifono_caa/features/symbols/data/arasaac_provider.dart';
 import 'package:prifono_caa/features/symbols/data/symbol_image_store.dart';
+import 'package:prifono_caa/features/update/data/play_app_updater.dart';
+import 'package:prifono_caa/features/update/data/silent_app_updater.dart';
+import 'package:prifono_caa/features/update/presentation/update_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -86,6 +89,13 @@ Future<void> main() async {
       boardFiles: const SystemBoardFileIo(),
       photos: photos,
       photoPicker: ImagePickerPhotoPicker(),
+      // Só no Android: é um recurso do Google Play (ADR-073). Nada é
+      // consultado agora, só quando alguém entra no modo de edição.
+      updates: UpdateController(
+        updater: Platform.isAndroid
+            ? const PlayAppUpdater()
+            : const SilentAppUpdater(),
+      ),
       child: const PrifonoApp(),
     ),
   );

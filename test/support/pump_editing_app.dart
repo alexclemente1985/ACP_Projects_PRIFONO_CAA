@@ -16,6 +16,7 @@ import 'package:prifono_caa/features/sentence/presentation/sentence_controller.d
 import 'package:prifono_caa/features/settings/settings_controller.dart';
 import 'package:prifono_caa/features/symbols/data/arasaac_provider.dart';
 import 'package:prifono_caa/features/symbols/data/symbol_image_store.dart';
+import 'package:prifono_caa/features/update/presentation/update_controller.dart';
 
 import '../features/speech/fake_speech_service.dart';
 
@@ -38,7 +39,7 @@ class EditingApp {
 /// cards). [pin] liga o PIN do modo de edição e [idleMinutes] escolhe o
 /// bloqueio por inatividade (0 = desligado; sem informar vale o padrão, 5).
 /// [editMode], [photos], [photoPicker] e [photoProcessor] entram no
-/// `AppScope` no lugar dos padrões (E9-2).
+/// `AppScope` no lugar dos padrões (E9-2); [updates] também (E13-1).
 ///
 /// (O nome do arquivo não termina em `_test` de propósito: é só um apoio.)
 Future<EditingApp> pumpEditingApp(
@@ -50,6 +51,7 @@ Future<EditingApp> pumpEditingApp(
   PhotoStore? photos,
   PhotoPicker photoPicker = const SilentPhotoPicker(),
   PhotoProcessor photoProcessor = const PhotoProcessor(),
+  UpdateController? updates,
 }) async {
   final settings = SettingsController();
   if (pin != null) await settings.setPin(pin);
@@ -83,6 +85,7 @@ Future<EditingApp> pumpEditingApp(
       photos: photos,
       photoPicker: photoPicker,
       photoProcessor: photoProcessor,
+      updates: updates,
       child: const PrifonoApp(),
     ),
   );

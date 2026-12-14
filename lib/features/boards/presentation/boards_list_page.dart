@@ -13,10 +13,13 @@ import 'package:prifono_caa/features/boards/presentation/board_page.dart';
 import 'package:prifono_caa/features/boards/presentation/boards_controller.dart';
 import 'package:prifono_caa/features/editing/presentation/edit_lock_button.dart';
 import 'package:prifono_caa/features/editing/presentation/edit_lock_on_background.dart';
+import 'package:prifono_caa/features/editing/presentation/edit_mode_controller.dart';
 import 'package:prifono_caa/features/profiles/presentation/profile_text.dart';
 import 'package:prifono_caa/features/profiles/presentation/profiles_dialog.dart';
 import 'package:prifono_caa/features/settings/presentation/settings_page.dart';
 import 'package:prifono_caa/features/tutorial/presentation/help_button.dart';
+import 'package:prifono_caa/features/update/presentation/update_banner.dart';
+import 'package:prifono_caa/features/update/presentation/update_controller.dart';
 
 enum _BoardAction { edit, printPdf, sharePdf, exportFile, delete }
 
@@ -37,6 +40,10 @@ class _BoardsListPageState extends State<BoardsListPage> {
   late final BoardsController _controller =
       BoardsController(AppScope.of(context).boards);
 
+  late final EditModeController _editMode = AppScope.of(context).editMode;
+  late final UpdateController _updates = AppScope.of(context).updates;
+  bool _wasEditing = false;
+
   /// Há um PDF ou um arquivo sendo preparado: outro pedido é ignorado.
   bool _busy = false;
 
@@ -47,10 +54,21 @@ class _BoardsListPageState extends State<BoardsListPage> {
     // O `main.dart` já entrega os perfis carregados; sem isso (testes), lê aqui.
     final profiles = AppScope.of(context).profiles;
     if (profiles.profiles.isEmpty) unawaited(profiles.load());
+    _wasEditing = _editMode.isEditing;
+    _editMode.addListener(_onEditModeChanged);
+  }
+
+  /// A loja só é consultada quando um adulto entra no modo de edição: quem
+  /// está só se comunicando nunca vê o aviso (ADR-073).
+  void _onEditModeChanged() {
+    final editing = _editMode.isEditing;
+    if (editing && !_wasEditing) unawaited(_updates.refresh());
+    _wasEditing = editing;
   }
 
   @override
   void dispose() {
+    _editMode.removeListener(_onEditModeChanged);
     _controller.dispose();
     super.dispose();
   }
@@ -236,7 +254,7 @@ class _BoardsListPageState extends State<BoardsListPage> {
     // para travar a edição quando o app vai para segundo plano.
     return EditLockOnBackground(
       child: ListenableBuilder(
-        listenable: Listenable.merge([editMode, scope.profiles]),
+        listenable: Listenable.merge([editMode, scope.profiles, _updates]),
         builder: (context, _) =>
             _buildScaffold(context, l10n, editing: editMode.isEditing),
       ),
@@ -295,58 +313,85 @@ class _BoardsListPageState extends State<BoardsListPage> {
             )
           : null,
       body: SafeArea(
-        child: ListenableBuilder(
-          listenable: _controller,
-          builder: (context, _) {
-            switch (_controller.status) {
-              case BoardsStatus.loading:
-                return Center(
-                  child: CircularProgressIndicator(
-                    semanticsLabel: l10n.commonLoading,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final showUpdate =
+                editing && _updates.notice != UpdateNotice.none;
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // No máximo metade da altura: com texto grande e tela baixa
+                // a faixa rola, em vez de esconder as pranchas.
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: constraints.maxHeight / 2,
                   ),
-                );
-              case BoardsStatus.error:
-                return _CenteredMessage(
-                  title: l10n.boardsLoadError,
-                  action: FilledButton(
-                    onPressed: _controller.load,
-                    child: Text(l10n.commonRetry),
-                  ),
-                );
-              case BoardsStatus.ready:
-                if (_controller.boards.isEmpty) {
-                  return _CenteredMessage(
-                    title: l10n.boardsEmptyTitle,
-                    message: l10n.boardsEmptyMessage,
-                    action: FilledButton(
-                      onPressed: _create,
-                      child: Text(l10n.boardsEmptyAction),
-                    ),
-                  );
-                }
-                return ListView.separated(
-                  // Espaço no fim para o botão flutuante não cobrir o último item.
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
-                  itemCount: _controller.boards.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 12),
-                  itemBuilder: (context, index) {
-                    final board = _controller.boards[index];
-                    return _BoardTile(
-                      board: board,
-                      editing: editing,
-                      onOpen: () => _open(board),
-                      onEdit: () => _edit(board),
-                      onPdf: (target, origin) =>
-                          _exportPdf(board, target, origin),
-                      onExport: () => _exportFile(board),
-                      onDelete: () => _delete(board),
-                    );
-                  },
-                );
-            }
+                  child: showUpdate
+                      ? SingleChildScrollView(
+                          child: UpdateBanner(controller: _updates),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+                Expanded(child: _buildBoards(l10n, editing: editing)),
+              ],
+            );
           },
         ),
       ),
+    );
+  }
+
+  Widget _buildBoards(AppLocalizations l10n, {required bool editing}) {
+    return ListenableBuilder(
+      listenable: _controller,
+      builder: (context, _) {
+        switch (_controller.status) {
+          case BoardsStatus.loading:
+            return Center(
+              child: CircularProgressIndicator(
+                semanticsLabel: l10n.commonLoading,
+              ),
+            );
+          case BoardsStatus.error:
+            return _CenteredMessage(
+              title: l10n.boardsLoadError,
+              action: FilledButton(
+                onPressed: _controller.load,
+                child: Text(l10n.commonRetry),
+              ),
+            );
+          case BoardsStatus.ready:
+            if (_controller.boards.isEmpty) {
+              return _CenteredMessage(
+                title: l10n.boardsEmptyTitle,
+                message: l10n.boardsEmptyMessage,
+                action: FilledButton(
+                  onPressed: _create,
+                  child: Text(l10n.boardsEmptyAction),
+                ),
+              );
+            }
+            return ListView.separated(
+              // Espaço no fim para o botão flutuante não cobrir o último item.
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+              itemCount: _controller.boards.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 12),
+              itemBuilder: (context, index) {
+                final board = _controller.boards[index];
+                return _BoardTile(
+                  board: board,
+                  editing: editing,
+                  onOpen: () => _open(board),
+                  onEdit: () => _edit(board),
+                  onPdf: (target, origin) =>
+                      _exportPdf(board, target, origin),
+                  onExport: () => _exportFile(board),
+                  onDelete: () => _delete(board),
+                );
+              },
+            );
+        }
+      },
     );
   }
 }

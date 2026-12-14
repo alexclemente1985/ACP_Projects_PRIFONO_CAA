@@ -1743,6 +1743,54 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Perfis separam conjuntos de pranchas no mesmo aparelho, por exemplo um para cada criança. No modo de edição, toque no título da lista de pranchas para trocar ou criar perfis; use só um nome ou código, nunca dados pessoais. Nos Ajustes ficam o tema, o PIN, o bloqueio automático e o idioma. O botão ? abre este tutorial quando você quiser.'**
   String get tutorialStep6Body;
+
+  /// No description provided for @updateAvailable.
+  ///
+  /// In pt, this message translates to:
+  /// **'Há uma versão nova do Privox.'**
+  String get updateAvailable;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualizar'**
+  String get updateNow;
+
+  /// No description provided for @updateNotNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora não'**
+  String get updateNotNow;
+
+  /// No description provided for @updateDownloading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixando a atualização. Você pode continuar usando o app.'**
+  String get updateDownloading;
+
+  /// No description provided for @updateReady.
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualização baixada. Reinicie o Privox para concluir.'**
+  String get updateReady;
+
+  /// No description provided for @updateRestart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reiniciar'**
+  String get updateRestart;
+
+  /// No description provided for @updateLater.
+  ///
+  /// In pt, this message translates to:
+  /// **'Depois'**
+  String get updateLater;
+
+  /// No description provided for @updateFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível atualizar agora. Você também pode atualizar pela Play Store.'**
+  String get updateFailed;
 }
 
 class _AppLocalizationsDelegate

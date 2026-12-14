@@ -1025,4 +1025,31 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get tutorialStep6Body =>
       'Perfis separam conjuntos de pranchas no mesmo aparelho, por exemplo um para cada criança. No modo de edição, toque no título da lista de pranchas para trocar ou criar perfis; use só um nome ou código, nunca dados pessoais. Nos Ajustes ficam o tema, o PIN, o bloqueio automático e o idioma. O botão ? abre este tutorial quando você quiser.';
+
+  @override
+  String get updateAvailable => 'Há uma versão nova do Privox.';
+
+  @override
+  String get updateNow => 'Atualizar';
+
+  @override
+  String get updateNotNow => 'Agora não';
+
+  @override
+  String get updateDownloading =>
+      'Baixando a atualização. Você pode continuar usando o app.';
+
+  @override
+  String get updateReady =>
+      'Atualização baixada. Reinicie o Privox para concluir.';
+
+  @override
+  String get updateRestart => 'Reiniciar';
+
+  @override
+  String get updateLater => 'Depois';
+
+  @override
+  String get updateFailed =>
+      'Não foi possível atualizar agora. Você também pode atualizar pela Play Store.';
 }

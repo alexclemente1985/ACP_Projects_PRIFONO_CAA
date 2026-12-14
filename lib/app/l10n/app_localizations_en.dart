@@ -1021,4 +1021,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tutorialStep6Body =>
       'Profiles keep sets of boards separate on the same device, for example one for each child. In edit mode, tap the title of the board list to switch or create profiles; use only a name or code, never personal data. Settings has the theme, PIN, automatic lock and language. The ? button opens this tutorial whenever you want.';
+
+  @override
+  String get updateAvailable => 'A new version of Privox is available.';
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
+  String get updateNotNow => 'Not now';
+
+  @override
+  String get updateDownloading =>
+      'Downloading the update. You can keep using the app.';
+
+  @override
+  String get updateReady => 'Update downloaded. Restart Privox to finish.';
+
+  @override
+  String get updateRestart => 'Restart';
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get updateFailed =>
+      'Could not update now. You can also update from the Play Store.';
 }

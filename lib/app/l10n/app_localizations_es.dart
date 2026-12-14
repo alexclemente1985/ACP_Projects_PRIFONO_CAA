@@ -1030,4 +1030,31 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tutorialStep6Body =>
       'Los perfiles separan conjuntos de tableros en el mismo dispositivo, por ejemplo uno para cada niño. En el modo de edición, toca el título de la lista de tableros para cambiar o crear perfiles; usa solo un nombre o código, nunca datos personales. En Ajustes están el tema, el PIN, el bloqueo automático y el idioma. El botón ? abre este tutorial cuando quieras.';
+
+  @override
+  String get updateAvailable => 'Hay una versión nueva de Privox.';
+
+  @override
+  String get updateNow => 'Actualizar';
+
+  @override
+  String get updateNotNow => 'Ahora no';
+
+  @override
+  String get updateDownloading =>
+      'Descargando la actualización. Puedes seguir usando la app.';
+
+  @override
+  String get updateReady =>
+      'Actualización descargada. Reinicia Privox para terminar.';
+
+  @override
+  String get updateRestart => 'Reiniciar';
+
+  @override
+  String get updateLater => 'Más tarde';
+
+  @override
+  String get updateFailed =>
+      'No se pudo actualizar ahora. También puedes actualizar desde Play Store.';
 }
