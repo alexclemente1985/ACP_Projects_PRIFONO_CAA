@@ -322,12 +322,6 @@ abstract class AppLocalizations {
   /// **'Salvando…'**
   String get cardSaving;
 
-  /// No description provided for @cardSymbolSectionTitle.
-  ///
-  /// In pt, this message translates to:
-  /// **'Pictograma'**
-  String get cardSymbolSectionTitle;
-
   /// No description provided for @cardSymbolChoose.
   ///
   /// In pt, this message translates to:
@@ -1258,12 +1252,6 @@ abstract class AppLocalizations {
   /// **'Arquivo de pranchas'**
   String get boardFilesSectionTitle;
 
-  /// No description provided for @boardFilesHelp.
-  ///
-  /// In pt, this message translates to:
-  /// **'Guarde uma cópia das pranchas no aparelho ou em um serviço de nuvem seu, ou traga pranchas de um arquivo. Importar só acrescenta: nada é substituído.'**
-  String get boardFilesHelp;
-
   /// No description provided for @boardFilesExportAll.
   ///
   /// In pt, this message translates to:
@@ -1791,6 +1779,72 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Não foi possível atualizar agora. Você também pode atualizar pela Play Store.'**
   String get updateFailed;
+
+  /// No description provided for @backupMenu.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup de todos os perfis'**
+  String get backupMenu;
+
+  /// No description provided for @backupBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{O arquivo terá o nome do perfil e as pranchas dele.} other{O arquivo terá os nomes dos {count} perfis e as pranchas de cada um.}} Ele não tem senha: guarde em local seguro. Para restaurar, use “Importar pranchas”.'**
+  String backupBody(int count);
+
+  /// No description provided for @backupPhotos.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Há 1 foto própria. Sem ela, o card volta só com o texto e o pictograma.} other{Há {count} fotos próprias. Sem elas, os cards voltam só com o texto e o pictograma.}}'**
+  String backupPhotos(int count);
+
+  /// No description provided for @backupSave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar backup'**
+  String get backupSave;
+
+  /// No description provided for @backupTooLargeBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com as fotos, o backup passa do limite de tamanho. Sem elas, os cards voltam só com o texto e o pictograma.'**
+  String get backupTooLargeBody;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Backup salvo com 1 perfil.} other{Backup salvo com {count} perfis.}}'**
+  String backupSaved(int count);
+
+  /// No description provided for @backupRestoreTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar backup?'**
+  String get backupRestoreTitle;
+
+  /// No description provided for @backupRestoreBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Este arquivo tem 1 perfil.} other{Este arquivo tem {count} perfis.}} Os perfis e as pranchas serão acrescentados. Nada do que já está neste aparelho é apagado.'**
+  String backupRestoreBody(int count);
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar'**
+  String get backupRestore;
+
+  /// No description provided for @backupRestoring.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurando o backup…'**
+  String get backupRestoring;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 perfil restaurado.} other{{count} perfis restaurados.}}'**
+  String backupRestored(int count);
 }
 
 class _AppLocalizationsDelegate

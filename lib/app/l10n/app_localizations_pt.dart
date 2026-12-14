@@ -156,9 +156,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get cardSaving => 'Salvando…';
 
   @override
-  String get cardSymbolSectionTitle => 'Pictograma';
-
-  @override
   String get cardSymbolChoose => 'Escolher pictograma';
 
   @override
@@ -701,10 +698,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get boardFilesSectionTitle => 'Arquivo de pranchas';
 
   @override
-  String get boardFilesHelp =>
-      'Guarde uma cópia das pranchas no aparelho ou em um serviço de nuvem seu, ou traga pranchas de um arquivo. Importar só acrescenta: nada é substituído.';
-
-  @override
   String get boardFilesExportAll => 'Exportar todas as pranchas';
 
   @override
@@ -1052,4 +1045,80 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get updateFailed =>
       'Não foi possível atualizar agora. Você também pode atualizar pela Play Store.';
+
+  @override
+  String get backupMenu => 'Backup de todos os perfis';
+
+  @override
+  String backupBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'O arquivo terá os nomes dos $count perfis e as pranchas de cada um.',
+      one: 'O arquivo terá o nome do perfil e as pranchas dele.',
+    );
+    return '$_temp0 Ele não tem senha: guarde em local seguro. Para restaurar, use “Importar pranchas”.';
+  }
+
+  @override
+  String backupPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Há $count fotos próprias. Sem elas, os cards voltam só com o texto e o pictograma.',
+      one: 'Há 1 foto própria. Sem ela, o card volta só com o texto e o pictograma.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupSave => 'Salvar backup';
+
+  @override
+  String get backupTooLargeBody =>
+      'Com as fotos, o backup passa do limite de tamanho. Sem elas, os cards voltam só com o texto e o pictograma.';
+
+  @override
+  String backupSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Backup salvo com $count perfis.',
+      one: 'Backup salvo com 1 perfil.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupRestoreTitle => 'Restaurar backup?';
+
+  @override
+  String backupRestoreBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Este arquivo tem $count perfis.',
+      one: 'Este arquivo tem 1 perfil.',
+    );
+    return '$_temp0 Os perfis e as pranchas serão acrescentados. Nada do que já está neste aparelho é apagado.';
+  }
+
+  @override
+  String get backupRestore => 'Restaurar';
+
+  @override
+  String get backupRestoring => 'Restaurando o backup…';
+
+  @override
+  String backupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count perfis restaurados.',
+      one: '1 perfil restaurado.',
+    );
+    return '$_temp0';
+  }
 }

@@ -5,15 +5,19 @@ import 'package:prifono_caa/features/boards/domain/board_repository.dart';
 import 'package:prifono_caa/features/boards/domain/new_board.dart';
 
 /// As pranchas que vão para o arquivo (ADR-054). Sem [rootId], todas. Com ele,
-/// a prancha e tudo o que ela alcança por link, com a raiz em primeiro.
+/// a prancha e tudo o que ela alcança por link, com a raiz em primeiro. São as
+/// do perfil em uso ou, com [profileId], as desse perfil (ADR-074).
 ///
 /// O `imagePath` (nome da foto do card) acompanha o card; quem gera o arquivo
 /// decide se as fotos vão (ADR-065).
 Future<List<NewBoard>> collectBoards(
   BoardRepository repository, {
   int? rootId,
+  int? profileId,
 }) async {
-  final all = await repository.listBoards();
+  final all = profileId == null
+      ? await repository.listBoards()
+      : await repository.listBoardsOf(profileId);
   final byId = {for (final board in all) board.id: board};
   final cards = <int, List<BoardCard>>{};
   final pending = <int>[

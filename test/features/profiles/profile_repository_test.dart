@@ -6,6 +6,7 @@ import 'package:prifono_caa/features/boards/data/sqlite_board_repository.dart';
 import 'package:prifono_caa/features/boards/domain/board_card.dart';
 import 'package:prifono_caa/features/boards/domain/board_repository.dart';
 import 'package:prifono_caa/features/boards/domain/new_board.dart';
+import 'package:prifono_caa/features/profiles/domain/new_profile.dart';
 import 'package:prifono_caa/features/profiles/domain/profile.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -100,6 +101,104 @@ void _contract(Future<BoardRepository> Function() create) {
     await expectLater(repository.deleteProfile(1), throwsStateError);
 
     expect(await names(), ['Casa']);
+  });
+
+  group('restaurar um backup (ADR-074)', () {
+    const home = NewBoard(
+      name: 'Casa',
+      gridColumns: 2,
+      gridRows: 2,
+      cards: [
+        NewCard(
+          placement: CardPlacement(col: 0, row: 0),
+          content: CardContent(label: 'Comer'),
+          linkTo: 1,
+        ),
+      ],
+    );
+    const food = NewBoard(name: 'Comidas', gridColumns: 2, gridRows: 2);
+
+    Future<List<String>> profileNames() async =>
+        [for (final p in await repository.listProfiles()) p.name];
+
+    test('o primeiro ocupa o perfil pedido e os outros são criados', () async {
+      final first = await repository.importProfiles(
+        const [
+          NewProfile(name: '', boards: [home, food]),
+          NewProfile(name: 'Ana', boards: [food]),
+          NewProfile(name: 'Bia'),
+        ],
+        into: 1,
+      );
+
+      expect(first, 1);
+      expect(repository.currentProfileId, 1);
+      expect(await profileNames(), ['', 'Ana', 'Bia']);
+      final boards = await repository.listBoards();
+      expect([for (final b in boards) b.name], ['Casa', 'Comidas']);
+      final card = (await repository.listCards(boards.first.id)).single;
+      expect(card.content.linkBoardId, boards.last.id);
+      final ana = (await repository.listProfiles())[1];
+      expect(await repository.listBoardsOf(ana.id), hasLength(1));
+      expect(repository.currentProfileId, 1);
+    });
+
+    test('sem perfil pedido, todos são novos', () async {
+      await repository.createBoard(name: 'Escola');
+
+      final first = await repository.importProfiles(const [
+        NewProfile(name: 'Ana', boards: [food]),
+      ]);
+
+      expect(first, isNot(1));
+      expect(await profileNames(), ['', 'Ana']);
+      expect(await names(), ['Escola']);
+      expect(await repository.countBoards(first), 1);
+    });
+
+    test('lote inválido não grava nada', () async {
+      const overlapping = NewBoard(
+        name: 'Ruim',
+        gridColumns: 2,
+        gridRows: 2,
+        cards: [
+          NewCard(
+            placement: CardPlacement(col: 0, row: 0),
+            content: CardContent(label: 'a'),
+          ),
+          NewCard(
+            placement: CardPlacement(col: 0, row: 0),
+            content: CardContent(label: 'b'),
+          ),
+        ],
+      );
+
+      await expectLater(
+        repository.importProfiles(const [
+          NewProfile(name: 'Ana', boards: [food]),
+          NewProfile(name: 'Bia', boards: [overlapping]),
+        ]),
+        throwsArgumentError,
+      );
+      await expectLater(
+        repository.importProfiles(const [NewProfile(name: '')]),
+        throwsArgumentError,
+      );
+      await expectLater(
+        repository.importProfiles(const []),
+        throwsArgumentError,
+      );
+      await expectLater(
+        repository.importProfiles(
+          const [NewProfile(name: 'Ana', boards: [food])],
+          into: 99,
+        ),
+        throwsA(isA<NotFoundException>()),
+      );
+
+      expect(await profileNames(), ['']);
+      expect(await repository.listAllBoards(), isEmpty);
+    });
   });
 }
 

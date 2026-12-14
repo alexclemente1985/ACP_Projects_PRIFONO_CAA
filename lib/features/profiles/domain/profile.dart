@@ -6,6 +6,9 @@ import 'package:flutter/foundation.dart';
 class Profile {
   const Profile({required this.id, required this.name});
 
+  /// Tamanho máximo do nome (ADR-071).
+  static const int maxNameLength = 40;
+
   final int id;
 
   /// Vazio = o primeiro perfil, que ainda não recebeu nome: a tela mostra um

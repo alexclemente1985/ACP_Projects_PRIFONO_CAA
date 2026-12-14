@@ -85,6 +85,15 @@ class ProfilesController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Depois de restaurar um backup (ADR-074): relê a lista e passa a usar o
+  /// perfil [id].
+  Future<void> showRestored(int id) async {
+    await _repository.selectProfile(id);
+    _profiles = await _repository.listProfiles();
+    await _remember();
+    notifyListeners();
+  }
+
   /// Não conseguir gravar a escolha não desfaz a troca: na próxima abertura o
   /// app volta ao perfil anterior.
   Future<void> _remember() async {

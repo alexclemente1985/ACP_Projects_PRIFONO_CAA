@@ -5,6 +5,7 @@ import 'package:prifono_caa/app/app_scope.dart';
 import 'package:prifono_caa/app/l10n/app_localizations.dart';
 import 'package:prifono_caa/features/board_file/presentation/board_file_export.dart';
 import 'package:prifono_caa/features/board_file/presentation/board_file_import.dart';
+import 'package:prifono_caa/features/board_file/presentation/full_backup_export.dart';
 import 'package:prifono_caa/features/board_pdf/presentation/board_pdf_export.dart';
 import 'package:prifono_caa/features/boards/domain/board.dart';
 import 'package:prifono_caa/features/boards/domain/board_capacity.dart';
@@ -24,7 +25,7 @@ import 'package:prifono_caa/features/update/presentation/update_controller.dart'
 enum _BoardAction { edit, printPdf, sharePdf, exportFile, delete }
 
 /// O menu "Arquivo de pranchas" do cabeçalho (ADR-054, E8-4).
-enum _FilesAction { importBoards, exportAll }
+enum _FilesAction { importBoards, exportAll, fullBackup }
 
 /// Tela inicial: lista de pranchas.
 class BoardsListPage extends StatefulWidget {
@@ -171,6 +172,13 @@ class _BoardsListPageState extends State<BoardsListPage> {
     );
   }
 
+  /// Todos os perfis num arquivo só (ADR-074).
+  Future<void> _exportBackup() {
+    return _once(
+      (release) => exportFullBackup(context, onPrepared: release),
+    );
+  }
+
   Future<void> _import() {
     return _once((_) async {
       final imported = await importBoardFile(context);
@@ -241,6 +249,8 @@ class _BoardsListPageState extends State<BoardsListPage> {
         _import();
       case _FilesAction.exportAll:
         _exportFile(null);
+      case _FilesAction.fullBackup:
+        _exportBackup();
     }
   }
 
@@ -293,6 +303,10 @@ class _BoardsListPageState extends State<BoardsListPage> {
                 PopupMenuItem(
                   value: _FilesAction.exportAll,
                   child: Text(_exportAllLabel(l10n)),
+                ),
+                PopupMenuItem(
+                  value: _FilesAction.fullBackup,
+                  child: Text(l10n.backupMenu),
                 ),
               ],
             ),

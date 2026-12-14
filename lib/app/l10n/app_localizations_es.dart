@@ -156,9 +156,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cardSaving => 'Guardando…';
 
   @override
-  String get cardSymbolSectionTitle => 'Pictograma';
-
-  @override
   String get cardSymbolChoose => 'Elegir pictograma';
 
   @override
@@ -703,10 +700,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get boardFilesSectionTitle => 'Archivo de tableros';
 
   @override
-  String get boardFilesHelp =>
-      'Guarda una copia de los tableros en el dispositivo o en un servicio en la nube tuyo, o trae tableros desde un archivo. Importar solo añade: no se sustituye nada.';
-
-  @override
   String get boardFilesExportAll => 'Exportar todos los tableros';
 
   @override
@@ -1057,4 +1050,80 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get updateFailed =>
       'No se pudo actualizar ahora. También puedes actualizar desde Play Store.';
+
+  @override
+  String get backupMenu => 'Copia de seguridad de todos los perfiles';
+
+  @override
+  String backupBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'El archivo tendrá los nombres de los $count perfiles y los tableros de cada uno.',
+      one: 'El archivo tendrá el nombre del perfil y sus tableros.',
+    );
+    return '$_temp0 No tiene contraseña: guárdalo en un lugar seguro. Para restaurar, usa “Importar tableros”.';
+  }
+
+  @override
+  String backupPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Hay $count fotos propias. Sin ellas, las tarjetas vuelven solo con el texto y el pictograma.',
+      one: 'Hay 1 foto propia. Sin ella, la tarjeta vuelve solo con el texto y el pictograma.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupSave => 'Guardar copia';
+
+  @override
+  String get backupTooLargeBody =>
+      'Con las fotos, la copia supera el límite de tamaño. Sin ellas, las tarjetas vuelven solo con el texto y el pictograma.';
+
+  @override
+  String backupSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Copia guardada con $count perfiles.',
+      one: 'Copia guardada con 1 perfil.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupRestoreTitle => '¿Restaurar la copia?';
+
+  @override
+  String backupRestoreBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Este archivo tiene $count perfiles.',
+      one: 'Este archivo tiene 1 perfil.',
+    );
+    return '$_temp0 Los perfiles y los tableros se añadirán. No se borra nada de lo que ya está en este dispositivo.';
+  }
+
+  @override
+  String get backupRestore => 'Restaurar';
+
+  @override
+  String get backupRestoring => 'Restaurando la copia…';
+
+  @override
+  String backupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count perfiles restaurados.',
+      one: '1 perfil restaurado.',
+    );
+    return '$_temp0';
+  }
 }

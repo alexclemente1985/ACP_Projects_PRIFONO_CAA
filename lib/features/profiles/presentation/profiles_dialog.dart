@@ -284,7 +284,7 @@ class _ProfileNameDialog extends StatefulWidget {
 
 class _ProfileNameDialogState extends State<_ProfileNameDialog> {
   /// Um nome curto basta (é um nome ou um código).
-  static const int maxLength = 40;
+  static const int maxLength = Profile.maxNameLength;
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   late final TextEditingController _name =

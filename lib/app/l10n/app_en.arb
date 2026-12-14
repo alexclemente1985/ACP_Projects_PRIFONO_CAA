@@ -37,7 +37,6 @@
   "cardSpeechLabel": "Spoken text (optional)",
   "cardSpeechHelper": "If left empty, the app says the card text.",
   "cardSaving": "Saving…",
-  "cardSymbolSectionTitle": "Pictogram",
   "cardSymbolChoose": "Choose pictogram",
   "cardSymbolChange": "Change pictogram",
   "cardSymbolRemove": "Remove pictogram",
@@ -214,7 +213,6 @@
   "creditsLicenses": "Licenses",
   "boardExportFile": "Export file",
   "boardFilesSectionTitle": "Board file",
-  "boardFilesHelp": "Keep a copy of your boards on this device or in a cloud service of yours, or bring in boards from a file. Importing only adds: nothing is replaced.",
   "boardFilesExportAll": "Export all boards",
   "boardFilesImport": "Import boards",
   "boardFileSaved": "{count, plural, =1{File saved with 1 board.} other{File saved with {count} boards.}}",
@@ -302,5 +300,16 @@
   "updateReady": "Update downloaded. Restart Privox to finish.",
   "updateRestart": "Restart",
   "updateLater": "Later",
-  "updateFailed": "Could not update now. You can also update from the Play Store."
+  "updateFailed": "Could not update now. You can also update from the Play Store.",
+  "backupMenu": "Back up all profiles",
+  "backupBody": "{count, plural, =1{The file will have the profile’s name and its boards.} other{The file will have the names of the {count} profiles and each one’s boards.}} It has no password: keep it somewhere safe. To restore it, use “Import boards”.",
+  "backupPhotos": "{count, plural, =1{There is 1 photo of your own. Without it, the card comes back with only the text and pictogram.} other{There are {count} photos of your own. Without them, the cards come back with only the text and pictogram.}}",
+  "backupSave": "Save backup",
+  "backupTooLargeBody": "With the photos, the backup is over the size limit. Without them, the cards come back with only the text and pictogram.",
+  "backupSaved": "{count, plural, =1{Backup saved with 1 profile.} other{Backup saved with {count} profiles.}}",
+  "backupRestoreTitle": "Restore backup?",
+  "backupRestoreBody": "{count, plural, =1{This file has 1 profile.} other{This file has {count} profiles.}} The profiles and boards will be added. Nothing already on this device is deleted.",
+  "backupRestore": "Restore",
+  "backupRestoring": "Restoring the backup…",
+  "backupRestored": "{count, plural, =1{1 profile restored.} other{{count} profiles restored.}}"
 }

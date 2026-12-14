@@ -155,9 +155,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardSaving => 'Saving…';
 
   @override
-  String get cardSymbolSectionTitle => 'Pictogram';
-
-  @override
   String get cardSymbolChoose => 'Choose pictogram';
 
   @override
@@ -698,10 +695,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boardFilesSectionTitle => 'Board file';
 
   @override
-  String get boardFilesHelp =>
-      'Keep a copy of your boards on this device or in a cloud service of yours, or bring in boards from a file. Importing only adds: nothing is replaced.';
-
-  @override
   String get boardFilesExportAll => 'Export all boards';
 
   @override
@@ -1047,4 +1040,80 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get updateFailed =>
       'Could not update now. You can also update from the Play Store.';
+
+  @override
+  String get backupMenu => 'Back up all profiles';
+
+  @override
+  String backupBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The file will have the names of the $count profiles and each one’s boards.',
+      one: 'The file will have the profile’s name and its boards.',
+    );
+    return '$_temp0 It has no password: keep it somewhere safe. To restore it, use “Import boards”.';
+  }
+
+  @override
+  String backupPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'There are $count photos of your own. Without them, the cards come back with only the text and pictogram.',
+      one: 'There is 1 photo of your own. Without it, the card comes back with only the text and pictogram.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupSave => 'Save backup';
+
+  @override
+  String get backupTooLargeBody =>
+      'With the photos, the backup is over the size limit. Without them, the cards come back with only the text and pictogram.';
+
+  @override
+  String backupSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Backup saved with $count profiles.',
+      one: 'Backup saved with 1 profile.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupRestoreTitle => 'Restore backup?';
+
+  @override
+  String backupRestoreBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This file has $count profiles.',
+      one: 'This file has 1 profile.',
+    );
+    return '$_temp0 The profiles and boards will be added. Nothing already on this device is deleted.';
+  }
+
+  @override
+  String get backupRestore => 'Restore';
+
+  @override
+  String get backupRestoring => 'Restoring the backup…';
+
+  @override
+  String backupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count profiles restored.',
+      one: '1 profile restored.',
+    );
+    return '$_temp0';
+  }
 }

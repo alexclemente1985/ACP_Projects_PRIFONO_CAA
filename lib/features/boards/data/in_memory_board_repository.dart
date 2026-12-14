@@ -7,6 +7,7 @@ import 'package:prifono_caa/features/boards/domain/board_card.dart';
 import 'package:prifono_caa/features/boards/domain/board_layout.dart';
 import 'package:prifono_caa/features/boards/domain/board_repository.dart';
 import 'package:prifono_caa/features/boards/domain/new_board.dart';
+import 'package:prifono_caa/features/profiles/domain/new_profile.dart';
 import 'package:prifono_caa/features/profiles/domain/profile.dart';
 
 /// Implementação em memória do [BoardRepository]. Serve para testes de widget
@@ -91,11 +92,14 @@ class InMemoryBoardRepository implements BoardRepository {
   }
 
   @override
-  Future<List<Board>> listBoards() async {
+  Future<List<Board>> listBoards() => listBoardsOf(_currentProfileId);
+
+  @override
+  Future<List<Board>> listBoardsOf(int profileId) async {
     final all = await listAllBoards();
     return [
       for (final board in all)
-        if (_profileOfBoard[board.id] == _currentProfileId) board,
+        if (_profileOfBoard[board.id] == profileId) board,
     ];
   }
 
@@ -168,7 +172,36 @@ class InMemoryBoardRepository implements BoardRepository {
   @override
   Future<List<Board>> importBoards(List<NewBoard> boards) async {
     checkNewBoards(boards); // antes de mexer: é tudo ou nada
+    return _addBoards(boards);
+  }
 
+  @override
+  Future<int> importProfiles(List<NewProfile> profiles, {int? into}) async {
+    checkNewProfiles(profiles, into: into);
+    if (into != null) _profileIndex(into);
+
+    final current = _currentProfileId;
+    final ids = <int>[];
+    for (final profile in profiles) {
+      final name = profile.name.trim();
+      final int profileId;
+      if (ids.isEmpty && into != null) {
+        profileId = into;
+        _profiles[_profileIndex(into)] = Profile(id: into, name: name);
+      } else {
+        profileId = _nextProfileId++;
+        _profiles.add(Profile(id: profileId, name: name));
+      }
+      _currentProfileId = profileId;
+      await _addBoards(profile.boards);
+      ids.add(profileId);
+    }
+    _currentProfileId = current;
+    return ids.first;
+  }
+
+  /// Cria no perfil atual as pranchas e os cards de um lote já conferido.
+  Future<List<Board>> _addBoards(List<NewBoard> boards) async {
     final created = <Board>[];
     for (final board in boards) {
       created.add(

@@ -6,6 +6,7 @@ import 'package:prifono_caa/features/boards/domain/board_layout.dart';
 import 'package:prifono_caa/features/boards/domain/board_repository.dart';
 import 'package:prifono_caa/features/boards/domain/new_board.dart';
 import 'package:prifono_caa/features/boards/domain/word_class.dart';
+import 'package:prifono_caa/features/profiles/domain/new_profile.dart';
 import 'package:prifono_caa/features/profiles/domain/profile.dart';
 import 'package:prifono_caa/features/symbols/domain/symbol_ref.dart';
 import 'package:sqflite/sqflite.dart';
@@ -104,11 +105,14 @@ class SqliteBoardRepository implements BoardRepository {
   // ---------------------------------------------------------------- boards
 
   @override
-  Future<List<Board>> listBoards() async {
+  Future<List<Board>> listBoards() => listBoardsOf(_profileId);
+
+  @override
+  Future<List<Board>> listBoardsOf(int profileId) async {
     final rows = await _db.query(
       'boards',
       where: 'profile_id = ?',
-      whereArgs: [_profileId],
+      whereArgs: [profileId],
       orderBy: 'position ASC, id ASC',
     );
     return rows.map(_boardFromRow).toList();
@@ -183,43 +187,89 @@ class SqliteBoardRepository implements BoardRepository {
 
     // Uma transação: falha no meio não deixa metade do arquivo no banco.
     return _db.transaction<List<Board>>((txn) async {
-      var position = Sqflite.firstIntValue(
-            await txn.rawQuery(
-              'SELECT COALESCE(MAX(position), -1) + 1 FROM boards',
-            ),
-          ) ??
-          0;
+      final ids = await _insertBoards(txn, profileId, boards, _stamp());
+      return [for (final id in ids) (await _boardById(txn, id))!];
+    });
+  }
+
+  @override
+  Future<int> importProfiles(List<NewProfile> profiles, {int? into}) async {
+    checkNewProfiles(profiles, into: into);
+
+    // Uma transação só para o backup inteiro.
+    return _db.transaction<int>((txn) async {
       final stamp = _stamp();
       final ids = <int>[];
-      for (final board in boards) {
-        ids.add(
-          await txn.insert('boards', {
-            'profile_id': profileId,
-            'name': Board.checkName(board.name),
-            'grid_columns': board.gridColumns,
-            'grid_rows': board.gridRows,
-            'position': position++,
-            'created_at': stamp,
-            'updated_at': stamp,
-          }),
-        );
-      }
-      // Os cards vêm depois: um link pode apontar para uma prancha adiante.
-      for (var i = 0; i < boards.length; i++) {
-        var order = 0;
-        for (final card in boards[i].cards) {
-          await txn.insert('cards', {
-            ..._contentToRow(card.contentFor(ids)),
-            ..._placementToRow(card.placement),
-            'board_id': ids[i],
-            'position': order++,
+      for (final profile in profiles) {
+        final name = profile.name.trim();
+        final int profileId;
+        if (ids.isEmpty && into != null) {
+          final count = await txn.update(
+            'profiles',
+            {'name': name, 'updated_at': stamp},
+            where: 'id = ?',
+            whereArgs: [into],
+          );
+          if (count == 0) throw NotFoundException('profile', into);
+          profileId = into;
+        } else {
+          profileId = await txn.insert('profiles', {
+            'name': name,
             'created_at': stamp,
             'updated_at': stamp,
           });
         }
+        await _insertBoards(txn, profileId, profile.boards, stamp);
+        ids.add(profileId);
       }
-      return [for (final id in ids) (await _boardById(txn, id))!];
+      return ids.first;
     });
+  }
+
+  /// Grava as pranchas e os cards no perfil [profileId], ao final da lista, e
+  /// devolve os ids na ordem dada. Só dentro de uma transação, com o lote já
+  /// conferido.
+  Future<List<int>> _insertBoards(
+    DatabaseExecutor txn,
+    int profileId,
+    List<NewBoard> boards,
+    int stamp,
+  ) async {
+    var position = Sqflite.firstIntValue(
+          await txn.rawQuery(
+            'SELECT COALESCE(MAX(position), -1) + 1 FROM boards',
+          ),
+        ) ??
+        0;
+    final ids = <int>[];
+    for (final board in boards) {
+      ids.add(
+        await txn.insert('boards', {
+          'profile_id': profileId,
+          'name': Board.checkName(board.name),
+          'grid_columns': board.gridColumns,
+          'grid_rows': board.gridRows,
+          'position': position++,
+          'created_at': stamp,
+          'updated_at': stamp,
+        }),
+      );
+    }
+    // Os cards vêm depois: um link pode apontar para uma prancha adiante.
+    for (var i = 0; i < boards.length; i++) {
+      var order = 0;
+      for (final card in boards[i].cards) {
+        await txn.insert('cards', {
+          ..._contentToRow(card.contentFor(ids)),
+          ..._placementToRow(card.placement),
+          'board_id': ids[i],
+          'position': order++,
+          'created_at': stamp,
+          'updated_at': stamp,
+        });
+      }
+    }
+    return ids;
   }
 
   @override

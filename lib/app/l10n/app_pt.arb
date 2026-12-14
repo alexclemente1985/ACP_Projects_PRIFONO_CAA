@@ -71,7 +71,6 @@
   "cardSpeechLabel": "Texto falado (opcional)",
   "cardSpeechHelper": "Se ficar vazio, o app fala o texto do card.",
   "cardSaving": "Salvando…",
-  "cardSymbolSectionTitle": "Pictograma",
   "cardSymbolChoose": "Escolher pictograma",
   "cardSymbolChange": "Trocar pictograma",
   "cardSymbolRemove": "Remover pictograma",
@@ -370,7 +369,6 @@
   "creditsLicenses": "Licenças",
   "boardExportFile": "Exportar arquivo",
   "boardFilesSectionTitle": "Arquivo de pranchas",
-  "boardFilesHelp": "Guarde uma cópia das pranchas no aparelho ou em um serviço de nuvem seu, ou traga pranchas de um arquivo. Importar só acrescenta: nada é substituído.",
   "boardFilesExportAll": "Exportar todas as pranchas",
   "boardFilesImport": "Importar pranchas",
   "boardFileSaved": "{count, plural, =1{Arquivo salvo com 1 prancha.} other{Arquivo salvo com {count} pranchas.}}",
@@ -541,5 +539,51 @@
   "updateReady": "Atualização baixada. Reinicie o Privox para concluir.",
   "updateRestart": "Reiniciar",
   "updateLater": "Depois",
-  "updateFailed": "Não foi possível atualizar agora. Você também pode atualizar pela Play Store."
+  "updateFailed": "Não foi possível atualizar agora. Você também pode atualizar pela Play Store.",
+  "backupMenu": "Backup de todos os perfis",
+  "backupBody": "{count, plural, =1{O arquivo terá o nome do perfil e as pranchas dele.} other{O arquivo terá os nomes dos {count} perfis e as pranchas de cada um.}} Ele não tem senha: guarde em local seguro. Para restaurar, use “Importar pranchas”.",
+  "@backupBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPhotos": "{count, plural, =1{Há 1 foto própria. Sem ela, o card volta só com o texto e o pictograma.} other{Há {count} fotos próprias. Sem elas, os cards voltam só com o texto e o pictograma.}}",
+  "@backupPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupSave": "Salvar backup",
+  "backupTooLargeBody": "Com as fotos, o backup passa do limite de tamanho. Sem elas, os cards voltam só com o texto e o pictograma.",
+  "backupSaved": "{count, plural, =1{Backup salvo com 1 perfil.} other{Backup salvo com {count} perfis.}}",
+  "@backupSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreTitle": "Restaurar backup?",
+  "backupRestoreBody": "{count, plural, =1{Este arquivo tem 1 perfil.} other{Este arquivo tem {count} perfis.}} Os perfis e as pranchas serão acrescentados. Nada do que já está neste aparelho é apagado.",
+  "@backupRestoreBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestore": "Restaurar",
+  "backupRestoring": "Restaurando o backup…",
+  "backupRestored": "{count, plural, =1{1 perfil restaurado.} other{{count} perfis restaurados.}}",
+  "@backupRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
