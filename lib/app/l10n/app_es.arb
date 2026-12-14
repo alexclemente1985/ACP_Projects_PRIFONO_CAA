@@ -311,5 +311,6 @@
   "backupRestoreBody": "{count, plural, =1{Este archivo tiene 1 perfil.} other{Este archivo tiene {count} perfiles.}} Los perfiles y los tableros se añadirán. No se borra nada de lo que ya está en este dispositivo.",
   "backupRestore": "Restaurar",
   "backupRestoring": "Restaurando la copia…",
-  "backupRestored": "{count, plural, =1{1 perfil restaurado.} other{{count} perfiles restaurados.}}"
+  "backupRestored": "{count, plural, =1{1 perfil restaurado.} other{{count} perfiles restaurados.}}",
+  "updateIndicator": "Hay una versión nueva de Privox. Actualízala en el modo de edición."
 }

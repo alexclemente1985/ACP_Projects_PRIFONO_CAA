@@ -21,6 +21,7 @@ import 'package:prifono_caa/features/settings/presentation/settings_page.dart';
 import 'package:prifono_caa/features/tutorial/presentation/help_button.dart';
 import 'package:prifono_caa/features/update/presentation/update_banner.dart';
 import 'package:prifono_caa/features/update/presentation/update_controller.dart';
+import 'package:prifono_caa/features/update/presentation/update_indicator.dart';
 
 enum _BoardAction { edit, printPdf, sharePdf, exportFile, delete }
 
@@ -44,6 +45,7 @@ class _BoardsListPageState extends State<BoardsListPage> {
   late final EditModeController _editMode = AppScope.of(context).editMode;
   late final UpdateController _updates = AppScope.of(context).updates;
   bool _wasEditing = false;
+  late final AppLifecycleListener _lifecycle;
 
   /// Há um PDF ou um arquivo sendo preparado: outro pedido é ignorado.
   bool _busy = false;
@@ -57,18 +59,26 @@ class _BoardsListPageState extends State<BoardsListPage> {
     if (profiles.profiles.isEmpty) unawaited(profiles.load());
     _wasEditing = _editMode.isEditing;
     _editMode.addListener(_onEditModeChanged);
+    // A loja é consultada ao abrir e ao voltar ao app, para o ícone aparecer
+    // no modo de uso (ADR-075). Num aparelho de CAA o app pode ficar dias
+    // aberto sem reiniciar.
+    _lifecycle = AppLifecycleListener(onResume: _checkForUpdate);
+    _checkForUpdate();
   }
 
-  /// A loja só é consultada quando um adulto entra no modo de edição: quem
-  /// está só se comunicando nunca vê o aviso (ADR-073).
+  void _checkForUpdate() => unawaited(_updates.refresh());
+
+  /// Entrar na edição consulta de novo. A faixa com os botões só existe lá:
+  /// quem está se comunicando vê no máximo o ícone (ADR-073 e 075).
   void _onEditModeChanged() {
     final editing = _editMode.isEditing;
-    if (editing && !_wasEditing) unawaited(_updates.refresh());
+    if (editing && !_wasEditing) _checkForUpdate();
     _wasEditing = editing;
   }
 
   @override
   void dispose() {
+    _lifecycle.dispose();
     _editMode.removeListener(_onEditModeChanged);
     _controller.dispose();
     super.dispose();
@@ -310,6 +320,7 @@ class _BoardsListPageState extends State<BoardsListPage> {
                 ),
               ],
             ),
+          const UpdateIndicator(),
           const HelpButton(),
           const EditLockButton(),
           IconButton(

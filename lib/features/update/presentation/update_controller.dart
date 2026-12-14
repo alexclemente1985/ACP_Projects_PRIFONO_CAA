@@ -17,6 +17,7 @@ class UpdateController extends ChangeNotifier {
   UpdateNotice _notice = UpdateNotice.none;
   bool _dismissed = false;
   bool _checking = false;
+  bool _downloading = false;
   bool _disposed = false;
 
   /// Muda a cada troca de estado: uma consulta que começou antes e voltou
@@ -25,9 +26,15 @@ class UpdateController extends ChangeNotifier {
 
   UpdateNotice get notice => _dismissed ? UpdateNotice.none : _notice;
 
-  /// Pergunta à loja o estado atual. Chamado só ao entrar no modo de edição.
+  /// Há versão nova por instalar, mesmo depois de "Agora não" ou "Depois".
+  /// É o que o ícone do cabeçalho mostra no modo de uso (ADR-075).
+  bool get hasUpdate => _notice != UpdateNotice.none;
+
+  /// Pergunta à loja o estado atual. Chamado ao abrir o app, ao voltar a ele
+  /// e ao entrar no modo de edição. Durante o download não pergunta: a volta
+  /// da janela da Play não pode trocar "Baixando" por "Atualizar".
   Future<void> refresh() async {
-    if (_dismissed || _checking) return;
+    if (_dismissed || _checking || _downloading) return;
     _checking = true;
     final revision = _revision;
     final status = await _updater.check();
@@ -46,7 +53,10 @@ class UpdateController extends ChangeNotifier {
   Future<void> download() async {
     if (notice != UpdateNotice.available) return;
     _show(UpdateNotice.downloading);
-    switch (await _updater.download()) {
+    _downloading = true;
+    final result = await _updater.download();
+    _downloading = false;
+    switch (result) {
       case UpdateDownload.downloaded:
         _show(UpdateNotice.ready);
       case UpdateDownload.declined:

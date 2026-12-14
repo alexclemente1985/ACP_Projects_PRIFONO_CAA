@@ -585,5 +585,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "updateIndicator": "Há uma versão nova do Privox. Atualize no modo de edição."
 }

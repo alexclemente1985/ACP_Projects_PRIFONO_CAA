@@ -1121,4 +1121,8 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get updateIndicator =>
+      'Há uma versão nova do Privox. Atualize no modo de edição.';
 }

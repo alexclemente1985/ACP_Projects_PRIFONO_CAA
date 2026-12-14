@@ -1845,6 +1845,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'{count, plural, =1{1 perfil restaurado.} other{{count} perfis restaurados.}}'**
   String backupRestored(int count);
+
+  /// No description provided for @updateIndicator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Há uma versão nova do Privox. Atualize no modo de edição.'**
+  String get updateIndicator;
 }
 
 class _AppLocalizationsDelegate

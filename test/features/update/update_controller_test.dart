@@ -102,6 +102,33 @@ void main() {
     expect(updater.checks, 1);
   });
 
+  test('dispensar esconde o aviso, mas a versão nova continua', () async {
+    final controller = UpdateController(
+      updater: FakeAppUpdater(status: UpdateStatus.available),
+    );
+    expect(controller.hasUpdate, isFalse);
+
+    await controller.refresh();
+    controller.dismiss();
+
+    expect(controller.notice, UpdateNotice.none);
+    expect(controller.hasUpdate, isTrue);
+  });
+
+  test('durante o download não consulta a loja', () async {
+    final updater = FakeAppUpdater(status: UpdateStatus.available);
+    final controller = UpdateController(updater: updater);
+    await controller.refresh();
+
+    final download = controller.download();
+    await controller.refresh();
+
+    expect(updater.checks, 1);
+    expect(controller.notice, UpdateNotice.downloading);
+    updater.finishDownload(UpdateDownload.downloaded);
+    await download;
+  });
+
   test('sem pedido de download não há o que baixar nem instalar', () async {
     final updater = FakeAppUpdater();
     final controller = UpdateController(updater: updater);

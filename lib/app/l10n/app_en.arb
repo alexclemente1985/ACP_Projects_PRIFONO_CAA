@@ -311,5 +311,6 @@
   "backupRestoreBody": "{count, plural, =1{This file has 1 profile.} other{This file has {count} profiles.}} The profiles and boards will be added. Nothing already on this device is deleted.",
   "backupRestore": "Restore",
   "backupRestoring": "Restoring the backup…",
-  "backupRestored": "{count, plural, =1{1 profile restored.} other{{count} profiles restored.}}"
+  "backupRestored": "{count, plural, =1{1 profile restored.} other{{count} profiles restored.}}",
+  "updateIndicator": "A new version of Privox is available. Update it in edit mode."
 }
