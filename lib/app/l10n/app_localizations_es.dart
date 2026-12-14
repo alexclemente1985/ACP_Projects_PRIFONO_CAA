@@ -966,10 +966,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tutorialNext => 'Siguiente';
 
   @override
-  String get tutorialPrevious => 'Anterior';
-
-  @override
-  String get tutorialDone => 'Terminar';
+  String get tutorialPrevious => 'Atrás';
 
   @override
   String tutorialStepOf(int current, int total) {
@@ -986,43 +983,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tutorialStep1Title => 'Toca para hablar';
 
   @override
-  String get tutorialStep1Body =>
-      'Toca una tarjeta y Privox dice su palabra. La tarjeta también entra en la barra de frase, en la parte de arriba. Algunas tarjetas abren otro tablero después de hablar.';
+  String get tutorialStep2Title => 'Forma tu frase';
 
   @override
-  String get tutorialStep2Title => 'La barra de frase';
+  String get tutorialStep3Title => 'Protege el modo de edición';
 
   @override
-  String get tutorialStep2Body =>
-      'Las tarjetas que tocas forman una frase en la barra. Toca el botón de hablar para oír la frase completa. Puedes borrar la última palabra, borrar todo y arrastrar las palabras para cambiar el orden.';
+  String get tutorialStep4Title => 'Crea y organiza';
 
   @override
-  String get tutorialStep3Title => 'Candado y PIN';
+  String get tutorialStep5Title => 'Imprime y guarda';
 
   @override
-  String get tutorialStep3Body =>
-      'Crear y editar solo es posible en el modo de edición. Mantén pulsado el candado 1,5 segundos para entrar. Si activaste un PIN en Ajustes, toca el candado y escribe el PIN. La edición se bloquea sola tras un tiempo sin toques y cuando la app pasa a segundo plano.';
-
-  @override
-  String get tutorialStep4Title => 'Crear, editar y arrastrar';
-
-  @override
-  String get tutorialStep4Body =>
-      'En el modo de edición, toca un + para crear una tarjeta: texto, pictograma de ARASAAC o foto tuya, color y tamaño. Toca una tarjeta para editarla. Mantén pulsado y arrastra para moverla; soltarla sobre otra tarjeta intercambia las dos. Con lector de pantalla, usa el botón Mover… del editor.';
-
-  @override
-  String get tutorialStep5Title => 'Imprimir y guardar';
-
-  @override
-  String get tutorialStep5Body =>
-      'En el modo de edición, el menú ⋮ de cada tablero tiene Imprimir, Compartir PDF y Exportar archivo. El botón de archivo, arriba de la lista, exporta todos los tableros del perfil o importa tableros desde un archivo. Importar solo añade. Guarda el archivo fuera del dispositivo para tener una copia.';
-
-  @override
-  String get tutorialStep6Title => 'Perfiles, Ajustes y ayuda';
-
-  @override
-  String get tutorialStep6Body =>
-      'Los perfiles separan conjuntos de tableros en el mismo dispositivo, por ejemplo uno para cada niño. En el modo de edición, toca el título de la lista de tableros para cambiar o crear perfiles; usa solo un nombre o código, nunca datos personales. En Ajustes están el tema, el PIN, el bloqueo automático y el idioma. El botón ? abre este tutorial cuando quieras.';
+  String get tutorialStep6Title => 'Ajusta Privox a tu gusto';
 
   @override
   String get updateAvailable => 'Hay una versión nueva de Privox.';
@@ -1130,4 +1103,173 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get updateIndicator =>
       'Hay una versión nueva de Privox. Actualízala en el modo de edición.';
+
+  @override
+  String get tutorialStart => 'Empezar a usar';
+
+  @override
+  String get tutorialStep1Subtitle => 'Un toque basta para comunicarse.';
+
+  @override
+  String get tutorialStep1Item1Title => 'Toca una tarjeta';
+
+  @override
+  String get tutorialStep1Item1Body =>
+      'Privox dice la palabra y añade la tarjeta a la barra de frase, arriba.';
+
+  @override
+  String get tutorialStep1Item2Title => 'Explora otros tableros';
+
+  @override
+  String get tutorialStep1Item2Body =>
+      'Algunas tarjetas abren otro tablero después de decir la palabra.';
+
+  @override
+  String get tutorialStep2Subtitle =>
+      'Las tarjetas que tocas aparecen en la barra de frase.';
+
+  @override
+  String get tutorialStep2Item1Title => 'Escucha la frase completa';
+
+  @override
+  String get tutorialStep2Item1Body =>
+      'Toca el botón de hablar para oír todas las tarjetas de la barra.';
+
+  @override
+  String get tutorialStep2Item2Title => 'Borra con control';
+
+  @override
+  String get tutorialStep2Item2Body =>
+      'Borra solo la última palabra o toda la frase.';
+
+  @override
+  String get tutorialStep2Item3Title => 'Cambia el orden';
+
+  @override
+  String get tutorialStep2Item3Body =>
+      'Arrastra las tarjetas en la barra para reorganizar la frase.';
+
+  @override
+  String get tutorialStep3Subtitle =>
+      'Solo quien desbloquea puede crear o editar.';
+
+  @override
+  String get tutorialStep3Item1Title => 'Sin PIN';
+
+  @override
+  String get tutorialStep3Item1Body =>
+      'Mantén pulsado el candado 1,5 segundos para entrar en el modo de edición.';
+
+  @override
+  String get tutorialStep3Item2Title => 'Con PIN';
+
+  @override
+  String get tutorialStep3Item2Body =>
+      'Toca el candado y escribe el código definido en Ajustes.';
+
+  @override
+  String get tutorialStep3Item3Title => 'Bloqueo automático';
+
+  @override
+  String get tutorialStep3Item3Body =>
+      'La edición se bloquea tras un tiempo sin toques o cuando la app pasa a segundo plano.';
+
+  @override
+  String get tutorialStep4Subtitle =>
+      'En el modo de edición, deja tus tarjetas y tableros a tu manera.';
+
+  @override
+  String get tutorialStep4Item1Title => 'Crea una tarjeta';
+
+  @override
+  String get tutorialStep4Item1Body =>
+      'Toca + y usa texto, pictograma de ARASAAC o foto. Elige también el color y el tamaño.';
+
+  @override
+  String get tutorialStep4Item2Title => 'Edita y mueve';
+
+  @override
+  String get tutorialStep4Item2Body =>
+      'Toca la tarjeta para editarla. Mantén pulsado y arrastra para moverla; suéltala sobre otra para intercambiarlas.';
+
+  @override
+  String get tutorialStep4Item3Title => 'Con lector de pantalla';
+
+  @override
+  String get tutorialStep4Item3Body =>
+      'Usa el botón “Mover…” del editor para cambiar la tarjeta de posición.';
+
+  @override
+  String get tutorialStep5Subtitle =>
+      'Comparte tus tableros y conserva una copia de seguridad.';
+
+  @override
+  String get tutorialStep5Item1Title => 'En el menú de cada tablero';
+
+  @override
+  String get tutorialStep5Item1Body =>
+      'Imprime, comparte en PDF o exporta el archivo del tablero.';
+
+  @override
+  String get tutorialStep5Item2Title => 'En la lista de tableros';
+
+  @override
+  String get tutorialStep5Item2Body =>
+      'Exporta todos los tableros del perfil o importa un archivo. Importar solo añade contenido.';
+
+  @override
+  String get tutorialStep5Item3Title => 'Haz una copia de seguridad';
+
+  @override
+  String get tutorialStep5Item3Body =>
+      'Guarda la “Copia de todos los perfiles” y conserva el archivo fuera del dispositivo.';
+
+  @override
+  String get tutorialStep6Subtitle =>
+      'Perfiles, preferencias y ayuda en un solo lugar.';
+
+  @override
+  String get tutorialStep6Item1Title => 'Un perfil para cada persona';
+
+  @override
+  String get tutorialStep6Item1Body =>
+      'En el modo de edición, toca el título de la lista para cambiar o crear perfiles. Usa solo un nombre o código, sin datos personales.';
+
+  @override
+  String get tutorialStep6Item2Title => 'Tus preferencias';
+
+  @override
+  String get tutorialStep6Item2Body =>
+      'En Ajustes, configura tema, PIN, bloqueo automático e idioma.';
+
+  @override
+  String get tutorialStep6Item3Title => 'Ayuda siempre disponible';
+
+  @override
+  String get tutorialStep6Item3Body =>
+      'Toca ? para abrir este tutorial cuando quieras.';
+
+  @override
+  String get tutorialStep6Item4Title => 'Actualizaciones';
+
+  @override
+  String get tutorialStep6Item4Body =>
+      'Un icono en la parte de arriba avisa de una versión nueva. Se actualiza en el modo de edición.';
+
+  @override
+  String get tutorialWelcomeTitle => '¡Hola!\nQué bueno tenerte aquí.';
+
+  @override
+  String get tutorialWelcomeSubtitle =>
+      'Privox te ayuda a comunicarte con imágenes, palabras y voz.';
+
+  @override
+  String get tutorialWelcomeCardTitle => '¿Empezamos a tu ritmo?';
+
+  @override
+  String get tutorialWelcomeCardBody =>
+      'Este tutorial muestra los primeros pasos. Puedes volver y repasar cada explicación.';
+
+  @override
+  String get tutorialWelcomeButton => 'Conocer Privox';
 }

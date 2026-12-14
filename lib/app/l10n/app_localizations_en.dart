@@ -960,9 +960,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tutorialPrevious => 'Back';
 
   @override
-  String get tutorialDone => 'Done';
-
-  @override
   String tutorialStepOf(int current, int total) {
     return 'Step $current of $total';
   }
@@ -977,43 +974,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tutorialStep1Title => 'Tap to speak';
 
   @override
-  String get tutorialStep1Body =>
-      'Tap a card and Privox says its word. The card is also added to the sentence bar at the top. Some cards open another board after speaking.';
+  String get tutorialStep2Title => 'Build your sentence';
 
   @override
-  String get tutorialStep2Title => 'The sentence bar';
+  String get tutorialStep3Title => 'Protect edit mode';
 
   @override
-  String get tutorialStep2Body =>
-      'The cards you tap build a sentence in the bar. Tap the speak button to hear the whole sentence. You can delete the last word, clear everything and drag words to change their order.';
+  String get tutorialStep4Title => 'Create and organize';
 
   @override
-  String get tutorialStep3Title => 'Lock and PIN';
+  String get tutorialStep5Title => 'Print and keep';
 
   @override
-  String get tutorialStep3Body =>
-      'Creating and editing only works in edit mode. Hold the lock for 1.5 seconds to enter. If you turned on a PIN in Settings, tap the lock and enter the PIN. Editing locks by itself after a while without touches and when the app goes to the background.';
-
-  @override
-  String get tutorialStep4Title => 'Create, edit and drag';
-
-  @override
-  String get tutorialStep4Body =>
-      'In edit mode, tap a + to create a card: text, an ARASAAC pictogram or your own photo, color and size. Tap a card to edit it. Press and drag to move it; dropping it on another card swaps the two. With a screen reader, use the Move… button in the editor.';
-
-  @override
-  String get tutorialStep5Title => 'Print and save';
-
-  @override
-  String get tutorialStep5Body =>
-      'In edit mode, the ⋮ menu of each board has Print, Share PDF and Export file. The file button at the top of the list exports all boards of the profile or imports boards from a file. Importing only adds. Keep the file outside the device to have a copy.';
-
-  @override
-  String get tutorialStep6Title => 'Profiles, Settings and help';
-
-  @override
-  String get tutorialStep6Body =>
-      'Profiles keep sets of boards separate on the same device, for example one for each child. In edit mode, tap the title of the board list to switch or create profiles; use only a name or code, never personal data. Settings has the theme, PIN, automatic lock and language. The ? button opens this tutorial whenever you want.';
+  String get tutorialStep6Title => 'Make Privox yours';
 
   @override
   String get updateAvailable => 'A new version of Privox is available.';
@@ -1120,4 +1093,173 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get updateIndicator =>
       'A new version of Privox is available. Update it in edit mode.';
+
+  @override
+  String get tutorialStart => 'Start using';
+
+  @override
+  String get tutorialStep1Subtitle => 'One tap is enough to communicate.';
+
+  @override
+  String get tutorialStep1Item1Title => 'Tap a card';
+
+  @override
+  String get tutorialStep1Item1Body =>
+      'Privox says the word and adds the card to the sentence bar at the top.';
+
+  @override
+  String get tutorialStep1Item2Title => 'Explore other boards';
+
+  @override
+  String get tutorialStep1Item2Body =>
+      'Some cards open another board after the word is spoken.';
+
+  @override
+  String get tutorialStep2Subtitle =>
+      'The cards you tap appear in the sentence bar.';
+
+  @override
+  String get tutorialStep2Item1Title => 'Hear the whole sentence';
+
+  @override
+  String get tutorialStep2Item1Body =>
+      'Tap the speak button to hear every card in the bar.';
+
+  @override
+  String get tutorialStep2Item2Title => 'Delete with control';
+
+  @override
+  String get tutorialStep2Item2Body =>
+      'Delete just the last word or clear the whole sentence.';
+
+  @override
+  String get tutorialStep2Item3Title => 'Change the order';
+
+  @override
+  String get tutorialStep2Item3Body =>
+      'Drag the cards in the bar to rearrange the sentence.';
+
+  @override
+  String get tutorialStep3Subtitle =>
+      'Only whoever unlocks can create or edit.';
+
+  @override
+  String get tutorialStep3Item1Title => 'Without a PIN';
+
+  @override
+  String get tutorialStep3Item1Body =>
+      'Hold the lock for 1.5 seconds to enter edit mode.';
+
+  @override
+  String get tutorialStep3Item2Title => 'With a PIN';
+
+  @override
+  String get tutorialStep3Item2Body =>
+      'Tap the lock and enter the code set in Settings.';
+
+  @override
+  String get tutorialStep3Item3Title => 'Automatic lock';
+
+  @override
+  String get tutorialStep3Item3Body =>
+      'Editing locks after a while without touches or when the app goes to the background.';
+
+  @override
+  String get tutorialStep4Subtitle =>
+      'In edit mode, make your cards and boards your own.';
+
+  @override
+  String get tutorialStep4Item1Title => 'Create a card';
+
+  @override
+  String get tutorialStep4Item1Body =>
+      'Tap + and use text, an ARASAAC pictogram or a photo. Choose the color and size too.';
+
+  @override
+  String get tutorialStep4Item2Title => 'Edit and move';
+
+  @override
+  String get tutorialStep4Item2Body =>
+      'Tap the card to edit it. Press and drag to move it; drop it on another card to swap the two.';
+
+  @override
+  String get tutorialStep4Item3Title => 'With a screen reader';
+
+  @override
+  String get tutorialStep4Item3Body =>
+      'Use the “Move…” button in the editor to change the card\'s position.';
+
+  @override
+  String get tutorialStep5Subtitle =>
+      'Share your boards and keep a safety copy.';
+
+  @override
+  String get tutorialStep5Item1Title => 'In each board\'s menu';
+
+  @override
+  String get tutorialStep5Item1Body =>
+      'Print, share as PDF or export the board file.';
+
+  @override
+  String get tutorialStep5Item2Title => 'In the board list';
+
+  @override
+  String get tutorialStep5Item2Body =>
+      'Export all boards of the profile or import a file. Importing only adds content.';
+
+  @override
+  String get tutorialStep5Item3Title => 'Make a safety copy';
+
+  @override
+  String get tutorialStep5Item3Body =>
+      'Save the “Backup of all profiles” and keep the file outside the device.';
+
+  @override
+  String get tutorialStep6Subtitle =>
+      'Profiles, preferences and help in one place.';
+
+  @override
+  String get tutorialStep6Item1Title => 'One profile for each person';
+
+  @override
+  String get tutorialStep6Item1Body =>
+      'In edit mode, tap the list title to switch or create profiles. Use only a name or code, no personal data.';
+
+  @override
+  String get tutorialStep6Item2Title => 'Your preferences';
+
+  @override
+  String get tutorialStep6Item2Body =>
+      'In Settings, set up theme, PIN, automatic lock and language.';
+
+  @override
+  String get tutorialStep6Item3Title => 'Help always at hand';
+
+  @override
+  String get tutorialStep6Item3Body =>
+      'Tap ? to open this tutorial whenever you want.';
+
+  @override
+  String get tutorialStep6Item4Title => 'Updates';
+
+  @override
+  String get tutorialStep6Item4Body =>
+      'An icon at the top of the screen tells you about a new version. Update it in edit mode.';
+
+  @override
+  String get tutorialWelcomeTitle => 'Hello!\nGreat to have you here.';
+
+  @override
+  String get tutorialWelcomeSubtitle =>
+      'Privox helps you communicate with pictures, words and voice.';
+
+  @override
+  String get tutorialWelcomeCardTitle => 'Shall we start, at your own pace?';
+
+  @override
+  String get tutorialWelcomeCardBody =>
+      'This tutorial shows the first steps. You can go back and review each explanation.';
+
+  @override
+  String get tutorialWelcomeButton => 'Discover Privox';
 }

@@ -7,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:prifono_caa/app/app.dart';
 import 'package:prifono_caa/app/app_scope.dart';
 import 'package:prifono_caa/app/l10n/app_localizations.dart';
+import 'package:prifono_caa/features/about/privox_mark.dart';
 import 'package:prifono_caa/features/boards/data/in_memory_board_repository.dart';
 import 'package:prifono_caa/features/boards/presentation/board_page.dart';
 import 'package:prifono_caa/features/boards/presentation/boards_list_page.dart';
@@ -27,7 +28,9 @@ AppLocalizations get _pt => lookupAppLocalizations(const Locale('pt'));
 
 const int _steps = 6;
 
-String _stepOf(int current) => _pt.tutorialStepOf(current, _steps);
+/// Como aparece na tela (em maiúsculas); o leitor de tela recebe o normal.
+String _stepOf(int current) =>
+    _pt.tutorialStepOf(current, _steps).toUpperCase();
 
 List<String> get _titles => [
   _pt.tutorialStep1Title,
@@ -36,6 +39,37 @@ List<String> get _titles => [
   _pt.tutorialStep4Title,
   _pt.tutorialStep5Title,
   _pt.tutorialStep6Title,
+];
+
+/// Os títulos dos cartões de cada passo.
+List<List<String>> get _cards => [
+  [_pt.tutorialStep1Item1Title, _pt.tutorialStep1Item2Title],
+  [
+    _pt.tutorialStep2Item1Title,
+    _pt.tutorialStep2Item2Title,
+    _pt.tutorialStep2Item3Title,
+  ],
+  [
+    _pt.tutorialStep3Item1Title,
+    _pt.tutorialStep3Item2Title,
+    _pt.tutorialStep3Item3Title,
+  ],
+  [
+    _pt.tutorialStep4Item1Title,
+    _pt.tutorialStep4Item2Title,
+    _pt.tutorialStep4Item3Title,
+  ],
+  [
+    _pt.tutorialStep5Item1Title,
+    _pt.tutorialStep5Item2Title,
+    _pt.tutorialStep5Item3Title,
+  ],
+  [
+    _pt.tutorialStep6Item1Title,
+    _pt.tutorialStep6Item2Title,
+    _pt.tutorialStep6Item3Title,
+    _pt.tutorialStep6Item4Title,
+  ],
 ];
 
 /// O app inteiro, com a splash, com o tutorial de primeira abertura ligado
@@ -66,6 +100,14 @@ Future<SettingsController> _pumpFirstRun(
   return used;
 }
 
+/// Sai das boas-vindas para o passo 1.
+Future<void> _start(WidgetTester tester) async {
+  await tester.tap(
+    find.widgetWithText(FilledButton, _pt.tutorialWelcomeButton),
+  );
+  await tester.pumpAndSettle();
+}
+
 Future<void> _next(WidgetTester tester) async {
   await tester.tap(find.widgetWithText(FilledButton, _pt.tutorialNext));
   await tester.pumpAndSettle();
@@ -84,17 +126,38 @@ void _reduceMotionOn(WidgetTester tester) {
 
 void main() {
   group('primeira abertura', () {
-    testWidgets('depois da splash vem o tutorial, no passo 1', (tester) async {
+    testWidgets('depois da splash vêm as boas-vindas', (tester) async {
       await _pumpFirstRun(tester);
 
       expect(find.byType(TutorialPage), findsOneWidget);
       expect(find.byType(BoardsListPage), findsNothing);
+      expect(find.text(_pt.tutorialWelcomeTitle), findsOneWidget);
+      expect(find.text(_stepOf(1)), findsNothing);
+    });
+
+    testWidgets('boas-vindas: a marca, o convite e um botão só', (
+      tester,
+    ) async {
+      await _pumpFirstRun(tester);
+
+      expect(find.byType(PrivoxMark), findsOneWidget);
+      expect(find.text(_pt.appName.toUpperCase()), findsOneWidget);
+      expect(find.text(_pt.tutorialWelcomeCardTitle), findsOneWidget);
+      expect(find.byType(OutlinedButton), findsNothing);
+
+      await _start(tester);
+
       expect(find.text(_stepOf(1)), findsOneWidget);
       expect(find.text(_pt.tutorialStep1Title), findsOneWidget);
     });
 
     testWidgets('"Pular" aparece em todos os seis passos', (tester) async {
       await _pumpFirstRun(tester);
+      expect(
+        find.widgetWithText(TextButton, _pt.tutorialSkip),
+        findsOneWidget,
+      );
+      await _start(tester);
 
       for (var step = 1; step <= _steps; step++) {
         expect(find.text(_stepOf(step)), findsOneWidget);
@@ -121,11 +184,12 @@ void main() {
       expect(settings.shouldShowTutorial, isFalse);
     });
 
-    testWidgets('no último passo o botão é "Concluir" e leva à lista', (
+    testWidgets('no último passo o botão é "Começar a usar" e leva à lista', (
       tester,
     ) async {
       final settings = await _pumpFirstRun(tester);
-      expect(find.text(_pt.tutorialDone), findsNothing);
+      expect(find.text(_pt.tutorialStart), findsNothing);
+      await _start(tester);
 
       for (var step = 1; step < _steps; step++) {
         await _next(tester);
@@ -133,30 +197,34 @@ void main() {
       expect(find.text(_stepOf(_steps)), findsOneWidget);
       expect(find.text(_pt.tutorialNext), findsNothing);
 
-      await tester.tap(find.widgetWithText(FilledButton, _pt.tutorialDone));
+      await tester.tap(find.widgetWithText(FilledButton, _pt.tutorialStart));
       await tester.pumpAndSettle();
 
       expect(find.byType(BoardsListPage), findsOneWidget);
       expect(settings.shouldShowTutorial, isFalse);
     });
 
-    testWidgets('"Anterior" volta um passo e está desligado no primeiro', (
+    testWidgets('"Voltar" volta um passo e, do primeiro, às boas-vindas', (
       tester,
     ) async {
       await _pumpFirstRun(tester);
+      await _start(tester);
       final previous = find.widgetWithText(OutlinedButton, _pt.tutorialPrevious);
-      expect(tester.widget<OutlinedButton>(previous).onPressed, isNull);
 
       await _next(tester);
       expect(find.text(_stepOf(2)), findsOneWidget);
       await tester.tap(previous);
       await tester.pumpAndSettle();
-
       expect(find.text(_stepOf(1)), findsOneWidget);
+
+      await tester.tap(previous);
+      await tester.pumpAndSettle();
+      expect(find.text(_pt.tutorialWelcomeTitle), findsOneWidget);
     });
 
     testWidgets('arrastar de lado troca de passo', (tester) async {
       await _pumpFirstRun(tester);
+      await _start(tester);
 
       await tester.fling(
         find.text(_pt.tutorialStep1Title),
@@ -168,10 +236,11 @@ void main() {
       expect(find.text(_stepOf(2)), findsOneWidget);
     });
 
-    testWidgets('o "voltar" do sistema volta um passo; no primeiro, sai', (
+    testWidgets('o "voltar" do sistema volta uma tela; na primeira, sai', (
       tester,
     ) async {
       await _pumpFirstRun(tester);
+      await _start(tester);
       await _next(tester);
       expect(find.text(_stepOf(2)), findsOneWidget);
 
@@ -179,6 +248,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(_stepOf(1)), findsOneWidget);
       expect(find.byType(TutorialPage), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text(_pt.tutorialWelcomeTitle), findsOneWidget);
 
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
@@ -190,7 +263,7 @@ void main() {
 
       await tester.pump(const Duration(minutes: 1));
 
-      expect(find.text(_stepOf(1)), findsOneWidget);
+      expect(find.text(_pt.tutorialWelcomeTitle), findsOneWidget);
     });
 
     testWidgets('na abertura seguinte vai direto para a lista', (tester) async {
@@ -217,6 +290,25 @@ void main() {
     });
   });
 
+  group('conteúdo', () {
+    testWidgets('cada passo mostra o título e os seus cartões', (tester) async {
+      await _pumpFirstRun(tester);
+      await _start(tester);
+
+      for (var step = 1; step <= _steps; step++) {
+        for (final title in _cards[step - 1]) {
+          expect(find.text(title), findsOneWidget, reason: 'passo $step');
+        }
+        if (step < _steps) await _next(tester);
+      }
+    });
+
+    test('cita o backup geral e o aviso de atualização como no app', () {
+      expect(_pt.tutorialStep5Item3Body, contains(_pt.backupMenu));
+      expect(_pt.tutorialStep6Item4Body, contains('modo de edição'));
+    });
+  });
+
   group('botão "?"', () {
     testWidgets('na lista de pranchas, em uso, abre o tutorial com "Fechar"', (
       tester,
@@ -227,7 +319,7 @@ void main() {
       await _openHelp(tester);
 
       expect(find.byType(TutorialPage), findsOneWidget);
-      expect(find.text(_stepOf(1)), findsOneWidget);
+      expect(find.text(_pt.tutorialWelcomeTitle), findsOneWidget);
       expect(find.text(_pt.tutorialSkip), findsNothing);
       expect(find.widgetWithText(TextButton, _pt.commonClose), findsOneWidget);
 
@@ -262,18 +354,19 @@ void main() {
       expect(find.byType(BoardPage), findsOneWidget);
 
       await _openHelp(tester);
+      await _start(tester);
       for (var step = 1; step < _steps; step++) {
         await _next(tester);
       }
-      // No último passo o botão de baixo também é "Fechar".
-      await tester.tap(find.widgetWithText(FilledButton, _pt.commonClose));
+      // No último passo o botão de baixo é "Começar a usar", e só fecha.
+      await tester.tap(find.widgetWithText(FilledButton, _pt.tutorialStart));
       await tester.pumpAndSettle();
 
       expect(find.byType(TutorialPage), findsNothing);
       expect(find.byType(BoardPage), findsOneWidget);
     });
 
-    testWidgets('o "voltar" do sistema no primeiro passo fecha o tutorial', (
+    testWidgets('o "voltar" do sistema nas boas-vindas fecha o tutorial', (
       tester,
     ) async {
       await pumpEditingApp(tester, boards: {'Casa': const []});
@@ -323,10 +416,12 @@ void main() {
       _reduceMotionOn(tester);
       await _pumpFirstRun(tester);
 
-      await tester.tap(find.widgetWithText(FilledButton, _pt.tutorialNext));
+      await tester.tap(
+        find.widgetWithText(FilledButton, _pt.tutorialWelcomeButton),
+      );
       await tester.pump();
 
-      expect(find.text(_stepOf(2)), findsOneWidget);
+      expect(find.text(_stepOf(1)), findsOneWidget);
     });
 
     testWidgets('texto em 200% no celular: sem estouro e botões grandes', (
@@ -338,6 +433,8 @@ void main() {
       tester.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await _pumpFirstRun(tester);
+      expect(tester.takeException(), isNull, reason: 'boas-vindas');
+      await _start(tester);
 
       for (var step = 1; step <= _steps; step++) {
         expect(tester.takeException(), isNull, reason: 'passo $step');
@@ -355,17 +452,20 @@ void main() {
       tester,
     ) async {
       await _pumpFirstRun(tester);
+      await _start(tester);
       final handle = tester.ensureSemantics();
       await tester.pump();
 
       final node = tester.getSemantics(find.text(_stepOf(1)));
+      final spoken = _pt.tutorialStepOf(1, _steps);
 
-      expect(node, isSemantics(label: _stepOf(1), isLiveRegion: true));
+      expect(node, isSemantics(label: spoken, isLiveRegion: true));
       handle.dispose();
     });
 
     testWidgets('o título de cada passo é um cabeçalho', (tester) async {
       await _pumpFirstRun(tester);
+      await _start(tester);
       final handle = tester.ensureSemantics();
       await tester.pump();
 

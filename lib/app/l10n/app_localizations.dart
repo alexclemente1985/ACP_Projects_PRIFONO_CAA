@@ -1633,14 +1633,8 @@ abstract class AppLocalizations {
   /// No description provided for @tutorialPrevious.
   ///
   /// In pt, this message translates to:
-  /// **'Anterior'**
+  /// **'Voltar'**
   String get tutorialPrevious;
-
-  /// No description provided for @tutorialDone.
-  ///
-  /// In pt, this message translates to:
-  /// **'Concluir'**
-  String get tutorialDone;
 
   /// No description provided for @tutorialStepOf.
   ///
@@ -1666,71 +1660,35 @@ abstract class AppLocalizations {
   /// **'Toque para falar'**
   String get tutorialStep1Title;
 
-  /// No description provided for @tutorialStep1Body.
-  ///
-  /// In pt, this message translates to:
-  /// **'Toque num card e o Privox fala a palavra dele. O card também entra na barra de frase, no alto da tela. Alguns cards abrem outra prancha depois de falar.'**
-  String get tutorialStep1Body;
-
   /// No description provided for @tutorialStep2Title.
   ///
   /// In pt, this message translates to:
-  /// **'A barra de frase'**
+  /// **'Monte sua frase'**
   String get tutorialStep2Title;
-
-  /// No description provided for @tutorialStep2Body.
-  ///
-  /// In pt, this message translates to:
-  /// **'Os cards que você toca formam uma frase na barra. Toque no botão de falar para ouvir a frase inteira. Dá para apagar a última palavra, limpar tudo e arrastar as palavras para mudar a ordem.'**
-  String get tutorialStep2Body;
 
   /// No description provided for @tutorialStep3Title.
   ///
   /// In pt, this message translates to:
-  /// **'Cadeado e PIN'**
+  /// **'Proteja o modo de edição'**
   String get tutorialStep3Title;
-
-  /// No description provided for @tutorialStep3Body.
-  ///
-  /// In pt, this message translates to:
-  /// **'Criar e editar só é possível no modo de edição. Segure o cadeado por 1,5 segundo para entrar. Se você ligou um PIN nos Ajustes, toque no cadeado e digite o PIN. A edição trava sozinha depois de um tempo sem toques e quando o app vai para segundo plano.'**
-  String get tutorialStep3Body;
 
   /// No description provided for @tutorialStep4Title.
   ///
   /// In pt, this message translates to:
-  /// **'Criar, editar e arrastar'**
+  /// **'Crie e organize'**
   String get tutorialStep4Title;
-
-  /// No description provided for @tutorialStep4Body.
-  ///
-  /// In pt, this message translates to:
-  /// **'No modo de edição, toque num + para criar um card: texto, pictograma do ARASAAC ou foto sua, cor e tamanho. Toque num card para editar. Segure e arraste para mover; soltar sobre outro card troca os dois de lugar. Com leitor de tela, use o botão Mover… do editor.'**
-  String get tutorialStep4Body;
 
   /// No description provided for @tutorialStep5Title.
   ///
   /// In pt, this message translates to:
-  /// **'Imprimir e guardar'**
+  /// **'Imprima e guarde'**
   String get tutorialStep5Title;
-
-  /// No description provided for @tutorialStep5Body.
-  ///
-  /// In pt, this message translates to:
-  /// **'No modo de edição, o menu ⋮ de cada prancha tem Imprimir, Compartilhar PDF e Exportar arquivo. O botão de arquivo, no alto da lista, exporta todas as pranchas do perfil ou importa pranchas de um arquivo. Importar só acrescenta. Guarde o arquivo fora do aparelho para ter uma cópia.'**
-  String get tutorialStep5Body;
 
   /// No description provided for @tutorialStep6Title.
   ///
   /// In pt, this message translates to:
-  /// **'Perfis, Ajustes e ajuda'**
+  /// **'Ajuste o Privox para você'**
   String get tutorialStep6Title;
-
-  /// No description provided for @tutorialStep6Body.
-  ///
-  /// In pt, this message translates to:
-  /// **'Perfis separam conjuntos de pranchas no mesmo aparelho, por exemplo um para cada criança. No modo de edição, toque no título da lista de pranchas para trocar ou criar perfis; use só um nome ou código, nunca dados pessoais. Nos Ajustes ficam o tema, o PIN, o bloqueio automático e o idioma. O botão ? abre este tutorial quando você quiser.'**
-  String get tutorialStep6Body;
 
   /// No description provided for @updateAvailable.
   ///
@@ -1851,6 +1809,294 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Há uma versão nova do Privox. Atualize no modo de edição.'**
   String get updateIndicator;
+
+  /// No description provided for @tutorialStart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Começar a usar'**
+  String get tutorialStart;
+
+  /// No description provided for @tutorialStep1Subtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Um toque é suficiente para se comunicar.'**
+  String get tutorialStep1Subtitle;
+
+  /// No description provided for @tutorialStep1Item1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque em um card'**
+  String get tutorialStep1Item1Title;
+
+  /// No description provided for @tutorialStep1Item1Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'O Privox fala a palavra e adiciona o card à barra de frase, no alto da tela.'**
+  String get tutorialStep1Item1Body;
+
+  /// No description provided for @tutorialStep1Item2Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Explore outras pranchas'**
+  String get tutorialStep1Item2Title;
+
+  /// No description provided for @tutorialStep1Item2Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alguns cards abrem outra prancha depois que a palavra é falada.'**
+  String get tutorialStep1Item2Body;
+
+  /// No description provided for @tutorialStep2Subtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Os cards tocados aparecem na barra de frase.'**
+  String get tutorialStep2Subtitle;
+
+  /// No description provided for @tutorialStep2Item1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouça a frase inteira'**
+  String get tutorialStep2Item1Title;
+
+  /// No description provided for @tutorialStep2Item1Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque no botão de falar para ouvir todos os cards da barra.'**
+  String get tutorialStep2Item1Body;
+
+  /// No description provided for @tutorialStep2Item2Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apague com controle'**
+  String get tutorialStep2Item2Title;
+
+  /// No description provided for @tutorialStep2Item2Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apague só a última palavra ou limpe toda a frase.'**
+  String get tutorialStep2Item2Body;
+
+  /// No description provided for @tutorialStep2Item3Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mude a ordem'**
+  String get tutorialStep2Item3Title;
+
+  /// No description provided for @tutorialStep2Item3Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arraste os cards na barra para reorganizar a frase.'**
+  String get tutorialStep2Item3Body;
+
+  /// No description provided for @tutorialStep3Subtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só quem desbloqueia pode criar ou editar.'**
+  String get tutorialStep3Subtitle;
+
+  /// No description provided for @tutorialStep3Item1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem PIN'**
+  String get tutorialStep3Item1Title;
+
+  /// No description provided for @tutorialStep3Item1Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Segure o cadeado por 1,5 segundo para entrar no modo de edição.'**
+  String get tutorialStep3Item1Body;
+
+  /// No description provided for @tutorialStep3Item2Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com PIN'**
+  String get tutorialStep3Item2Title;
+
+  /// No description provided for @tutorialStep3Item2Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque no cadeado e digite o código definido nos Ajustes.'**
+  String get tutorialStep3Item2Body;
+
+  /// No description provided for @tutorialStep3Item3Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bloqueio automático'**
+  String get tutorialStep3Item3Title;
+
+  /// No description provided for @tutorialStep3Item3Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'A edição trava após um tempo sem toques ou quando o app vai para segundo plano.'**
+  String get tutorialStep3Item3Body;
+
+  /// No description provided for @tutorialStep4Subtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'No modo de edição, deixe seus cards e pranchas do seu jeito.'**
+  String get tutorialStep4Subtitle;
+
+  /// No description provided for @tutorialStep4Item1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Crie um card'**
+  String get tutorialStep4Item1Title;
+
+  /// No description provided for @tutorialStep4Item1Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque em + e use texto, pictograma do ARASAAC ou foto. Escolha também a cor e o tamanho.'**
+  String get tutorialStep4Item1Body;
+
+  /// No description provided for @tutorialStep4Item2Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Edite e mova'**
+  String get tutorialStep4Item2Title;
+
+  /// No description provided for @tutorialStep4Item2Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque no card para editar. Segure e arraste para mover; solte sobre outro card para trocar os dois de lugar.'**
+  String get tutorialStep4Item2Body;
+
+  /// No description provided for @tutorialStep4Item3Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com leitor de tela'**
+  String get tutorialStep4Item3Title;
+
+  /// No description provided for @tutorialStep4Item3Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Use o botão “Mover…” no editor para mudar o card de posição.'**
+  String get tutorialStep4Item3Body;
+
+  /// No description provided for @tutorialStep5Subtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhe suas pranchas e mantenha uma cópia de segurança.'**
+  String get tutorialStep5Subtitle;
+
+  /// No description provided for @tutorialStep5Item1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'No menu de cada prancha'**
+  String get tutorialStep5Item1Title;
+
+  /// No description provided for @tutorialStep5Item1Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imprima, compartilhe em PDF ou exporte o arquivo da prancha.'**
+  String get tutorialStep5Item1Body;
+
+  /// No description provided for @tutorialStep5Item2Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na lista de pranchas'**
+  String get tutorialStep5Item2Title;
+
+  /// No description provided for @tutorialStep5Item2Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exporte todas as pranchas do perfil ou importe um arquivo. A importação só acrescenta conteúdo.'**
+  String get tutorialStep5Item2Body;
+
+  /// No description provided for @tutorialStep5Item3Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Faça uma cópia de segurança'**
+  String get tutorialStep5Item3Title;
+
+  /// No description provided for @tutorialStep5Item3Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salve o “Backup de todos os perfis” e guarde o arquivo fora do aparelho.'**
+  String get tutorialStep5Item3Body;
+
+  /// No description provided for @tutorialStep6Subtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfis, preferências e ajuda em um só lugar.'**
+  String get tutorialStep6Subtitle;
+
+  /// No description provided for @tutorialStep6Item1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Um perfil para cada pessoa'**
+  String get tutorialStep6Item1Title;
+
+  /// No description provided for @tutorialStep6Item1Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'No modo de edição, toque no título da lista para trocar ou criar perfis. Use apenas um nome ou código, sem dados pessoais.'**
+  String get tutorialStep6Item1Body;
+
+  /// No description provided for @tutorialStep6Item2Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Suas preferências'**
+  String get tutorialStep6Item2Title;
+
+  /// No description provided for @tutorialStep6Item2Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nos Ajustes, configure tema, PIN, bloqueio automático e idioma.'**
+  String get tutorialStep6Item2Body;
+
+  /// No description provided for @tutorialStep6Item3Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajuda sempre disponível'**
+  String get tutorialStep6Item3Title;
+
+  /// No description provided for @tutorialStep6Item3Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque em ? para abrir este tutorial quando quiser.'**
+  String get tutorialStep6Item3Body;
+
+  /// No description provided for @tutorialStep6Item4Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualizações'**
+  String get tutorialStep6Item4Title;
+
+  /// No description provided for @tutorialStep6Item4Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Um ícone no alto da tela avisa que há versão nova. A atualização é feita no modo de edição.'**
+  String get tutorialStep6Item4Body;
+
+  /// No description provided for @tutorialWelcomeTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Olá!\nQue bom ter você aqui.'**
+  String get tutorialWelcomeTitle;
+
+  /// No description provided for @tutorialWelcomeSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'O Privox ajuda você a se comunicar com imagens, palavras e voz.'**
+  String get tutorialWelcomeSubtitle;
+
+  /// No description provided for @tutorialWelcomeCardTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vamos começar, no seu ritmo?'**
+  String get tutorialWelcomeCardTitle;
+
+  /// No description provided for @tutorialWelcomeCardBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este tutorial mostra os primeiros passos. Você pode voltar e rever cada explicação.'**
+  String get tutorialWelcomeCardBody;
+
+  /// No description provided for @tutorialWelcomeButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conhecer o Privox'**
+  String get tutorialWelcomeButton;
 }
 
 class _AppLocalizationsDelegate
