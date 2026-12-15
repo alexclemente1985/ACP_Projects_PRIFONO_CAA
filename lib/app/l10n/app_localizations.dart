@@ -322,12 +322,6 @@ abstract class AppLocalizations {
   /// **'Salvando…'**
   String get cardSaving;
 
-  /// No description provided for @cardSymbolSectionTitle.
-  ///
-  /// In pt, this message translates to:
-  /// **'Pictograma'**
-  String get cardSymbolSectionTitle;
-
   /// No description provided for @cardSymbolChoose.
   ///
   /// In pt, this message translates to:
@@ -1258,12 +1252,6 @@ abstract class AppLocalizations {
   /// **'Arquivo de pranchas'**
   String get boardFilesSectionTitle;
 
-  /// No description provided for @boardFilesHelp.
-  ///
-  /// In pt, this message translates to:
-  /// **'Guarde uma cópia das pranchas no aparelho ou em um serviço de nuvem seu, ou traga pranchas de um arquivo. Importar só acrescenta: nada é substituído.'**
-  String get boardFilesHelp;
-
   /// No description provided for @boardFilesExportAll.
   ///
   /// In pt, this message translates to:
@@ -1527,6 +1515,588 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'{count, plural, =1{1 card sairá sem a imagem: a foto não está no aparelho ou o pictograma não pôde ser baixado.} other{{count} cards sairão sem a imagem: há fotos que não estão no aparelho ou pictogramas que não puderam ser baixados.}}'**
   String pdfMissingImagesMessage(int count);
+
+  /// No description provided for @boardsTitleWithProfile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pranchas · {name}'**
+  String boardsTitleWithProfile(String name);
+
+  /// No description provided for @profileDefaultName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfil 1'**
+  String get profileDefaultName;
+
+  /// No description provided for @profilesTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfis'**
+  String get profilesTitle;
+
+  /// No description provided for @profilesButtonHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trocar, criar, renomear ou excluir perfis'**
+  String get profilesButtonHint;
+
+  /// No description provided for @profileInUse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Em uso'**
+  String get profileInUse;
+
+  /// No description provided for @profileInUseAnnounce.
+  ///
+  /// In pt, this message translates to:
+  /// **'Em uso: {name}.'**
+  String profileInUseAnnounce(String name);
+
+  /// No description provided for @profileNew.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo perfil'**
+  String get profileNew;
+
+  /// No description provided for @profileRename.
+  ///
+  /// In pt, this message translates to:
+  /// **'Renomear perfil'**
+  String get profileRename;
+
+  /// No description provided for @profileDelete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir perfil'**
+  String get profileDelete;
+
+  /// No description provided for @profileNameLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome ou código do perfil'**
+  String get profileNameLabel;
+
+  /// No description provided for @profileNameHelp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Use só um nome ou código, como “Casa” ou “A1”. Não use dados pessoais, como o nome completo de uma pessoa.'**
+  String get profileNameHelp;
+
+  /// No description provided for @profileNameRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dê um nome ao perfil.'**
+  String get profileNameRequired;
+
+  /// No description provided for @profileDeleteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir perfil?'**
+  String get profileDeleteTitle;
+
+  /// No description provided for @profileDeleteMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'O perfil “{name}” será excluído. {count, plural, =0{Ele não tem pranchas.} =1{A prancha dele e os cards dela também serão excluídos.} other{As {count} pranchas dele e os cards delas também serão excluídos.}} Isso não pode ser desfeito.'**
+  String profileDeleteMessage(String name, int count);
+
+  /// No description provided for @profileDeleteLast.
+  ///
+  /// In pt, this message translates to:
+  /// **'O último perfil não pode ser excluído.'**
+  String get profileDeleteLast;
+
+  /// No description provided for @boardFilesExportAllProfile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar todas as pranchas de “{name}”'**
+  String boardFilesExportAllProfile(String name);
+
+  /// No description provided for @commonClose.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar'**
+  String get commonClose;
+
+  /// No description provided for @tutorialSkip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pular'**
+  String get tutorialSkip;
+
+  /// No description provided for @tutorialNext.
+  ///
+  /// In pt, this message translates to:
+  /// **'Próximo'**
+  String get tutorialNext;
+
+  /// No description provided for @tutorialPrevious.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar'**
+  String get tutorialPrevious;
+
+  /// No description provided for @tutorialStepOf.
+  ///
+  /// In pt, this message translates to:
+  /// **'Passo {current} de {total}'**
+  String tutorialStepOf(int current, int total);
+
+  /// No description provided for @tutorialHelpTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajuda: como usar o Privox'**
+  String get tutorialHelpTooltip;
+
+  /// No description provided for @tutorialSettingsButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver o tutorial'**
+  String get tutorialSettingsButton;
+
+  /// No description provided for @tutorialStep1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque para falar'**
+  String get tutorialStep1Title;
+
+  /// No description provided for @tutorialStep2Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Monte sua frase'**
+  String get tutorialStep2Title;
+
+  /// No description provided for @tutorialStep3Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Proteja o modo de edição'**
+  String get tutorialStep3Title;
+
+  /// No description provided for @tutorialStep4Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Crie e organize'**
+  String get tutorialStep4Title;
+
+  /// No description provided for @tutorialStep5Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imprima e guarde'**
+  String get tutorialStep5Title;
+
+  /// No description provided for @tutorialStep6Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajuste o Privox para você'**
+  String get tutorialStep6Title;
+
+  /// No description provided for @updateAvailable.
+  ///
+  /// In pt, this message translates to:
+  /// **'Há uma versão nova do Privox.'**
+  String get updateAvailable;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualizar'**
+  String get updateNow;
+
+  /// No description provided for @updateNotNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora não'**
+  String get updateNotNow;
+
+  /// No description provided for @updateDownloading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixando a atualização. Você pode continuar usando o app.'**
+  String get updateDownloading;
+
+  /// No description provided for @updateReady.
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualização baixada. Reinicie o Privox para concluir.'**
+  String get updateReady;
+
+  /// No description provided for @updateRestart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reiniciar'**
+  String get updateRestart;
+
+  /// No description provided for @updateLater.
+  ///
+  /// In pt, this message translates to:
+  /// **'Depois'**
+  String get updateLater;
+
+  /// No description provided for @updateFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível atualizar agora. Você também pode atualizar pela Play Store.'**
+  String get updateFailed;
+
+  /// No description provided for @backupMenu.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup de todos os perfis'**
+  String get backupMenu;
+
+  /// No description provided for @backupBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{O arquivo terá o nome do perfil e as pranchas dele.} other{O arquivo terá os nomes dos {count} perfis e as pranchas de cada um.}} Ele não tem senha: guarde em local seguro. Para restaurar, use “Importar pranchas”.'**
+  String backupBody(int count);
+
+  /// No description provided for @backupPhotos.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Há 1 foto própria. Sem ela, o card volta só com o texto e o pictograma.} other{Há {count} fotos próprias. Sem elas, os cards voltam só com o texto e o pictograma.}}'**
+  String backupPhotos(int count);
+
+  /// No description provided for @backupSave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar backup'**
+  String get backupSave;
+
+  /// No description provided for @backupTooLargeBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com as fotos, o backup passa do limite de tamanho. Sem elas, os cards voltam só com o texto e o pictograma.'**
+  String get backupTooLargeBody;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Backup salvo com 1 perfil.} other{Backup salvo com {count} perfis.}}'**
+  String backupSaved(int count);
+
+  /// No description provided for @backupRestoreTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar backup?'**
+  String get backupRestoreTitle;
+
+  /// No description provided for @backupRestoreBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Este arquivo tem 1 perfil.} other{Este arquivo tem {count} perfis.}} Os perfis e as pranchas serão acrescentados. Nada do que já está neste aparelho é apagado.'**
+  String backupRestoreBody(int count);
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar'**
+  String get backupRestore;
+
+  /// No description provided for @backupRestoring.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurando o backup…'**
+  String get backupRestoring;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 perfil restaurado.} other{{count} perfis restaurados.}}'**
+  String backupRestored(int count);
+
+  /// No description provided for @updateIndicator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Há uma versão nova do Privox. Atualize no modo de edição.'**
+  String get updateIndicator;
+
+  /// No description provided for @tutorialStart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Começar a usar'**
+  String get tutorialStart;
+
+  /// No description provided for @tutorialStep1Subtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Um toque é suficiente para se comunicar.'**
+  String get tutorialStep1Subtitle;
+
+  /// No description provided for @tutorialStep1Item1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque em um card'**
+  String get tutorialStep1Item1Title;
+
+  /// No description provided for @tutorialStep1Item1Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'O Privox fala a palavra e adiciona o card à barra de frase, no alto da tela.'**
+  String get tutorialStep1Item1Body;
+
+  /// No description provided for @tutorialStep1Item2Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Explore outras pranchas'**
+  String get tutorialStep1Item2Title;
+
+  /// No description provided for @tutorialStep1Item2Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alguns cards abrem outra prancha depois que a palavra é falada.'**
+  String get tutorialStep1Item2Body;
+
+  /// No description provided for @tutorialStep2Subtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Os cards tocados aparecem na barra de frase.'**
+  String get tutorialStep2Subtitle;
+
+  /// No description provided for @tutorialStep2Item1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouça a frase inteira'**
+  String get tutorialStep2Item1Title;
+
+  /// No description provided for @tutorialStep2Item1Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque no botão de falar para ouvir todos os cards da barra.'**
+  String get tutorialStep2Item1Body;
+
+  /// No description provided for @tutorialStep2Item2Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apague com controle'**
+  String get tutorialStep2Item2Title;
+
+  /// No description provided for @tutorialStep2Item2Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apague só a última palavra ou limpe toda a frase.'**
+  String get tutorialStep2Item2Body;
+
+  /// No description provided for @tutorialStep2Item3Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mude a ordem'**
+  String get tutorialStep2Item3Title;
+
+  /// No description provided for @tutorialStep2Item3Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arraste os cards na barra para reorganizar a frase.'**
+  String get tutorialStep2Item3Body;
+
+  /// No description provided for @tutorialStep3Subtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só quem desbloqueia pode criar ou editar.'**
+  String get tutorialStep3Subtitle;
+
+  /// No description provided for @tutorialStep3Item1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem PIN'**
+  String get tutorialStep3Item1Title;
+
+  /// No description provided for @tutorialStep3Item1Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Segure o cadeado por 1,5 segundo para entrar no modo de edição.'**
+  String get tutorialStep3Item1Body;
+
+  /// No description provided for @tutorialStep3Item2Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com PIN'**
+  String get tutorialStep3Item2Title;
+
+  /// No description provided for @tutorialStep3Item2Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque no cadeado e digite o código definido nos Ajustes.'**
+  String get tutorialStep3Item2Body;
+
+  /// No description provided for @tutorialStep3Item3Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bloqueio automático'**
+  String get tutorialStep3Item3Title;
+
+  /// No description provided for @tutorialStep3Item3Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'A edição trava após um tempo sem toques ou quando o app vai para segundo plano.'**
+  String get tutorialStep3Item3Body;
+
+  /// No description provided for @tutorialStep4Subtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'No modo de edição, deixe seus cards e pranchas do seu jeito.'**
+  String get tutorialStep4Subtitle;
+
+  /// No description provided for @tutorialStep4Item1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Crie um card'**
+  String get tutorialStep4Item1Title;
+
+  /// No description provided for @tutorialStep4Item1Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque em + e use texto, pictograma do ARASAAC ou foto. Escolha também a cor e o tamanho.'**
+  String get tutorialStep4Item1Body;
+
+  /// No description provided for @tutorialStep4Item2Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Edite e mova'**
+  String get tutorialStep4Item2Title;
+
+  /// No description provided for @tutorialStep4Item2Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque no card para editar. Segure e arraste para mover; solte sobre outro card para trocar os dois de lugar.'**
+  String get tutorialStep4Item2Body;
+
+  /// No description provided for @tutorialStep4Item3Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com leitor de tela'**
+  String get tutorialStep4Item3Title;
+
+  /// No description provided for @tutorialStep4Item3Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Use o botão “Mover…” no editor para mudar o card de posição.'**
+  String get tutorialStep4Item3Body;
+
+  /// No description provided for @tutorialStep5Subtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhe suas pranchas e mantenha uma cópia de segurança.'**
+  String get tutorialStep5Subtitle;
+
+  /// No description provided for @tutorialStep5Item1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'No menu de cada prancha'**
+  String get tutorialStep5Item1Title;
+
+  /// No description provided for @tutorialStep5Item1Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imprima, compartilhe em PDF ou exporte o arquivo da prancha.'**
+  String get tutorialStep5Item1Body;
+
+  /// No description provided for @tutorialStep5Item2Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na lista de pranchas'**
+  String get tutorialStep5Item2Title;
+
+  /// No description provided for @tutorialStep5Item2Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exporte todas as pranchas do perfil ou importe um arquivo. A importação só acrescenta conteúdo.'**
+  String get tutorialStep5Item2Body;
+
+  /// No description provided for @tutorialStep5Item3Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Faça uma cópia de segurança'**
+  String get tutorialStep5Item3Title;
+
+  /// No description provided for @tutorialStep5Item3Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salve o “Backup de todos os perfis” e guarde o arquivo fora do aparelho.'**
+  String get tutorialStep5Item3Body;
+
+  /// No description provided for @tutorialStep6Subtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfis, preferências e ajuda em um só lugar.'**
+  String get tutorialStep6Subtitle;
+
+  /// No description provided for @tutorialStep6Item1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Um perfil para cada pessoa'**
+  String get tutorialStep6Item1Title;
+
+  /// No description provided for @tutorialStep6Item1Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'No modo de edição, toque no título da lista para trocar ou criar perfis. Use apenas um nome ou código, sem dados pessoais.'**
+  String get tutorialStep6Item1Body;
+
+  /// No description provided for @tutorialStep6Item2Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Suas preferências'**
+  String get tutorialStep6Item2Title;
+
+  /// No description provided for @tutorialStep6Item2Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nos Ajustes, configure tema, PIN, bloqueio automático e idioma.'**
+  String get tutorialStep6Item2Body;
+
+  /// No description provided for @tutorialStep6Item3Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajuda sempre disponível'**
+  String get tutorialStep6Item3Title;
+
+  /// No description provided for @tutorialStep6Item3Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque em ? para abrir este tutorial quando quiser.'**
+  String get tutorialStep6Item3Body;
+
+  /// No description provided for @tutorialStep6Item4Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualizações'**
+  String get tutorialStep6Item4Title;
+
+  /// No description provided for @tutorialStep6Item4Body.
+  ///
+  /// In pt, this message translates to:
+  /// **'Um ícone no alto da tela avisa que há versão nova. A atualização é feita no modo de edição.'**
+  String get tutorialStep6Item4Body;
+
+  /// No description provided for @tutorialWelcomeTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Olá!\nQue bom ter você aqui.'**
+  String get tutorialWelcomeTitle;
+
+  /// No description provided for @tutorialWelcomeSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'O Privox ajuda você a se comunicar com imagens, palavras e voz.'**
+  String get tutorialWelcomeSubtitle;
+
+  /// No description provided for @tutorialWelcomeCardTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vamos começar, no seu ritmo?'**
+  String get tutorialWelcomeCardTitle;
+
+  /// No description provided for @tutorialWelcomeCardBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este tutorial mostra os primeiros passos. Você pode voltar e rever cada explicação.'**
+  String get tutorialWelcomeCardBody;
+
+  /// No description provided for @tutorialWelcomeButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conhecer o Privox'**
+  String get tutorialWelcomeButton;
 }
 
 class _AppLocalizationsDelegate

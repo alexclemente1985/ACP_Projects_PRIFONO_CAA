@@ -1,11 +1,24 @@
 import 'package:prifono_caa/features/boards/domain/board.dart';
 import 'package:prifono_caa/features/boards/domain/board_card.dart';
 import 'package:prifono_caa/features/boards/domain/new_board.dart';
+import 'package:prifono_caa/features/profiles/domain/new_profile.dart';
+import 'package:prifono_caa/features/profiles/domain/profile_repository.dart';
 
 /// Contrato de acesso a pranchas e cards. A UI só conhece esta interface.
-abstract interface class BoardRepository {
-  /// Pranchas na ordem de exibição.
+///
+/// As pranchas são separadas por perfil (ADR-052): listar, criar e importar
+/// valem para o perfil atual ([currentProfileId]).
+abstract interface class BoardRepository implements ProfileRepository {
+  /// Pranchas do perfil atual, na ordem de exibição.
   Future<List<Board>> listBoards();
+
+  /// Pranchas de TODOS os perfis. Só para a arrumação das imagens: quem
+  /// mostra ou exporta pranchas usa [listBoards].
+  Future<List<Board>> listAllBoards();
+
+  /// Pranchas do perfil [profileId], na ordem de exibição, sem trocar o perfil
+  /// em uso. Para o backup geral (ADR-074).
+  Future<List<Board>> listBoardsOf(int profileId);
 
   Future<Board?> getBoard(int id);
 
@@ -27,6 +40,13 @@ abstract interface class BoardRepository {
   /// os links entre elas. É tudo ou nada: lote inválido lança [ArgumentError]
   /// sem gravar coisa alguma (ADR-054).
   Future<List<Board>> importBoards(List<NewBoard> boards);
+
+  /// Restaura um backup (ADR-074): cria os [profiles] com as pranchas. Com
+  /// [into], o primeiro vai para esse perfil que já existe (e o renomeia); os
+  /// demais exigem nome. NÃO muda o perfil em uso. É tudo ou nada: lote
+  /// inválido lança [ArgumentError] e [into] inexistente, NotFoundException.
+  /// Devolve o id do perfil que recebeu o primeiro.
+  Future<int> importProfiles(List<NewProfile> profiles, {int? into});
 
   /// Apaga a prancha e seus cards. Idempotente (apagar de novo não falha).
   Future<void> deleteBoard(int id);

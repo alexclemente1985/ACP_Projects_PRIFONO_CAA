@@ -25,7 +25,10 @@ void main() {
       "SELECT name FROM sqlite_master WHERE type = 'table'",
     );
     final names = rows.map((r) => r['name']! as String).toSet();
-    expect(names, containsAll(<String>['boards', 'cards', 'app_settings']));
+    expect(
+      names,
+      containsAll(<String>['boards', 'cards', 'app_settings', 'profiles']),
+    );
   });
 
   test('foreign keys estão ligadas', () async {
@@ -204,5 +207,58 @@ void main() {
       const CardContent(label: 'Z'),
     );
     expect(added.placement, const CardPlacement(col: 0, row: 1));
+  });
+
+  test('migração real v3 → v4 põe as pranchas no primeiro perfil', () async {
+    final dir = Directory.systemTemp.createTempSync('privox_db_v4_');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final path = p.join(dir.path, 'test.db');
+
+    // "App antigo" (1.0.x): migrações 1 a 3, sem perfis.
+    final oldApp = await AppDatabase.open(
+      factory: databaseFactoryFfi,
+      path: path,
+      migrations: kMigrations.take(3).toList(),
+    );
+    final boardId = await oldApp.db.insert('boards', {
+      'name': 'Casa',
+      'created_at': 1,
+      'updated_at': 1,
+    });
+    await oldApp.db.insert('cards', {
+      'board_id': boardId,
+      'position': 0,
+      'label': 'Sim',
+      'image_path': 'foto.jpg',
+      'created_at': 1,
+      'updated_at': 1,
+    });
+    await oldApp.close();
+
+    // "App novo": todas as migrações de verdade.
+    final newApp = await AppDatabase.open(
+      factory: databaseFactoryFfi,
+      path: path,
+    );
+    addTearDown(newApp.close);
+    expect(await newApp.db.getVersion(), kMigrations.length);
+    expect(kMigrations.length, greaterThanOrEqualTo(4));
+    final repository = SqliteBoardRepository(newApp.db);
+
+    final profile = (await repository.listProfiles()).single;
+    expect(profile.id, 1);
+    expect(profile.name, isEmpty);
+    expect(repository.currentProfileId, 1);
+    expect((await repository.listBoards()).single.name, 'Casa');
+    final card = (await repository.listCards(boardId)).single;
+    expect(card.content.label, 'Sim');
+    expect(card.content.imagePath, 'foto.jpg');
+
+    // Apagar o perfil antigo leva as pranchas e os cards dele (no banco).
+    final other = await repository.createProfile('B');
+    await repository.deleteProfile(1);
+    expect(repository.currentProfileId, other.id);
+    expect(await newApp.db.query('boards'), isEmpty);
+    expect(await newApp.db.query('cards'), isEmpty);
   });
 }

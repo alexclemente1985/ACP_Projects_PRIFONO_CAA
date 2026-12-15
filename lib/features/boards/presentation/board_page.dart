@@ -26,6 +26,8 @@ import 'package:prifono_caa/features/sentence/domain/sentence_bar_layout.dart';
 import 'package:prifono_caa/features/sentence/domain/sentence_item.dart';
 import 'package:prifono_caa/features/sentence/presentation/sentence_bar.dart';
 import 'package:prifono_caa/features/speech/presentation/speak_with_feedback.dart';
+import 'package:prifono_caa/features/tutorial/presentation/help_button.dart';
+import 'package:prifono_caa/features/update/presentation/update_indicator.dart';
 
 /// Tela da prancha: cards em posições da grade (ADR-042), sem rolagem
 /// (ADR-025). A grade ocupa toda a área livre da tela e toda posição sem card
@@ -304,7 +306,7 @@ class _BoardPageState extends State<BoardPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.board.name),
-        actions: const [EditLockButton()],
+        actions: const [UpdateIndicator(), HelpButton(), EditLockButton()],
       ),
       body: SafeArea(
         child: ListenableBuilder(

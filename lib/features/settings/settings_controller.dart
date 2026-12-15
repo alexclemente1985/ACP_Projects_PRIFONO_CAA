@@ -18,6 +18,7 @@ class SettingsController extends ChangeNotifier {
     SettingsRepository? repository,
     this.defaultLanguage = AppLanguage.portuguese,
     List<Locale>? deviceLocales,
+    this.showTutorialOnFirstRun = false,
   })  : _repository = repository ?? InMemorySettingsRepository(),
         _language = defaultLanguage,
         _deviceLocales = deviceLocales ?? const [Locale('en')];
@@ -40,6 +41,18 @@ class SettingsController extends ChangeNotifier {
   /// mostrado: 'true' ou ausente (ADR-064).
   static const String photoNoticeSeenKey = 'photo_notice_seen';
 
+  /// Id do perfil em uso (ADR-069). Ausente = o primeiro.
+  static const String currentProfileKey = 'current_profile_id';
+
+  /// O tutorial já foi visto (ou pulado): 'true' ou ausente (ADR-069). Quem
+  /// atualiza da 1.0.x não tem a chave e vê o tutorial uma vez.
+  static const String tutorialSeenKey = 'tutorial_seen';
+
+  /// O tutorial aparece sozinho na primeira abertura (ADR-069). Só o
+  /// `main.dart` liga: os testes que abrem o app inteiro seguem direto para a
+  /// lista de pranchas.
+  final bool showTutorialOnFirstRun;
+
   final SettingsRepository _repository;
   final AppLanguage defaultLanguage;
   ThemeMode _themeMode = ThemeMode.system;
@@ -47,6 +60,8 @@ class SettingsController extends ChangeNotifier {
   int _editIdleMinutes = EditIdleTimeout.defaultMinutes;
   bool _sentenceBarFullWidth = true;
   bool _photoNoticeSeen = false;
+  int? _currentProfileId;
+  bool _tutorialSeen = false;
   AppLanguage _language;
   List<Locale> _deviceLocales;
 
@@ -76,6 +91,13 @@ class SettingsController extends ChangeNotifier {
   /// A pessoa já viu o aviso da primeira foto? Ele aparece uma vez só.
   bool get photoNoticeSeen => _photoNoticeSeen;
 
+  /// O perfil que estava em uso, como foi gravado; `null` = nada gravado.
+  /// Quem confere se ele ainda existe é o `ProfilesController`.
+  int? get currentProfileId => _currentProfileId;
+
+  /// O tutorial deve abrir agora, na abertura do app?
+  bool get shouldShowTutorial => showTutorialOnFirstRun && !_tutorialSeen;
+
   /// Carrega as preferências salvas. Chamar uma vez, antes do primeiro frame.
   Future<void> load() async {
     final stored = await _repository.read(themeModeKey);
@@ -98,6 +120,11 @@ class SettingsController extends ChangeNotifier {
     // Só o 'true' gravado vale como "já viu".
     final loadedPhotoNotice =
         await _repository.read(photoNoticeSeenKey) == 'true';
+    // Antes da comparação: nenhuma tela mostra estes valores.
+    _currentProfileId = int.tryParse(
+      await _repository.read(currentProfileKey) ?? '',
+    );
+    _tutorialSeen = await _repository.read(tutorialSeenKey) == 'true';
     if (loaded == _themeMode &&
         loadedPin == _pin &&
         loadedLanguage == _language &&
@@ -126,6 +153,25 @@ class SettingsController extends ChangeNotifier {
     } on Exception catch (error) {
       debugPrint('Falha ao salvar o aviso das fotos: $error');
     }
+  }
+
+  /// Anota que o tutorial foi visto ou pulado. Vale já e grava depois: se não
+  /// gravar, ele volta na próxima abertura, o que é inofensivo.
+  Future<void> markTutorialSeen() async {
+    if (_tutorialSeen) return;
+    _tutorialSeen = true;
+    try {
+      await _repository.write(tutorialSeenKey, 'true');
+    } on Exception catch (error) {
+      debugPrint('Falha ao salvar que o tutorial foi visto: $error');
+    }
+  }
+
+  /// Grava o perfil em uso. Não avisa ninguém: quem mostra o perfil é o
+  /// `ProfilesController`.
+  Future<void> setCurrentProfileId(int id) async {
+    _currentProfileId = id;
+    await _repository.write(currentProfileKey, id.toString());
   }
 
   /// Atualiza a tela primeiro e grava depois, como o tema.

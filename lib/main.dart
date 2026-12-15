@@ -14,12 +14,16 @@ import 'package:prifono_caa/features/board_pdf/data/printing_board_pdf_output.da
 import 'package:prifono_caa/features/boards/data/sqlite_board_repository.dart';
 import 'package:prifono_caa/features/photos/data/image_picker_photo_picker.dart';
 import 'package:prifono_caa/features/photos/data/photo_store.dart';
+import 'package:prifono_caa/features/profiles/presentation/profiles_controller.dart';
 import 'package:prifono_caa/features/settings/data/sqlite_settings_repository.dart';
 import 'package:prifono_caa/features/settings/domain/app_language.dart';
 import 'package:prifono_caa/features/settings/settings_controller.dart';
 import 'package:prifono_caa/features/speech/data/flutter_tts_speech_service.dart';
 import 'package:prifono_caa/features/symbols/data/arasaac_provider.dart';
 import 'package:prifono_caa/features/symbols/data/symbol_image_store.dart';
+import 'package:prifono_caa/features/update/data/play_app_updater.dart';
+import 'package:prifono_caa/features/update/data/silent_app_updater.dart';
+import 'package:prifono_caa/features/update/presentation/update_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,6 +36,8 @@ Future<void> main() async {
     repository: SqliteSettingsRepository(database.db),
     defaultLanguage: AppLanguage.system,
     deviceLocales: WidgetsBinding.instance.platformDispatcher.locales,
+    // A primeira abertura mostra o tutorial (ADR-069).
+    showTutorialOnFirstRun: true,
   );
   // Carregar antes do primeiro frame evita o tema "piscar" ao abrir.
   await settings.load();
@@ -56,6 +62,9 @@ Future<void> main() async {
   ImagePickerPhotoPicker.useAndroidPhotoPicker();
 
   final boards = SqliteBoardRepository(database.db);
+  // Antes do primeiro frame: a lista já abre no perfil em uso.
+  final profiles = ProfilesController(repository: boards, settings: settings);
+  await profiles.load();
   final photos = PhotoStore(
     root: Directory(p.join(supportDir.path, PhotoStore.folderName)),
   );
@@ -72,6 +81,7 @@ Future<void> main() async {
     AppScope(
       settings: settings,
       boards: boards,
+      profiles: profiles,
       symbols: symbols,
       symbolImages: symbolImages,
       speech: speech,
@@ -79,6 +89,13 @@ Future<void> main() async {
       boardFiles: const SystemBoardFileIo(),
       photos: photos,
       photoPicker: ImagePickerPhotoPicker(),
+      // Só no Android: é um recurso do Google Play (ADR-073). Nada é
+      // consultado agora, só quando alguém entra no modo de edição.
+      updates: UpdateController(
+        updater: Platform.isAndroid
+            ? const PlayAppUpdater()
+            : const SilentAppUpdater(),
+      ),
       child: const PrifonoApp(),
     ),
   );

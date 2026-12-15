@@ -71,7 +71,6 @@
   "cardSpeechLabel": "Texto falado (opcional)",
   "cardSpeechHelper": "Se ficar vazio, o app fala o texto do card.",
   "cardSaving": "Salvando…",
-  "cardSymbolSectionTitle": "Pictograma",
   "cardSymbolChoose": "Escolher pictograma",
   "cardSymbolChange": "Trocar pictograma",
   "cardSymbolRemove": "Remover pictograma",
@@ -370,7 +369,6 @@
   "creditsLicenses": "Licenças",
   "boardExportFile": "Exportar arquivo",
   "boardFilesSectionTitle": "Arquivo de pranchas",
-  "boardFilesHelp": "Guarde uma cópia das pranchas no aparelho ou em um serviço de nuvem seu, ou traga pranchas de um arquivo. Importar só acrescenta: nada é substituído.",
   "boardFilesExportAll": "Exportar todas as pranchas",
   "boardFilesImport": "Importar pranchas",
   "boardFileSaved": "{count, plural, =1{Arquivo salvo com 1 prancha.} other{Arquivo salvo com {count} pranchas.}}",
@@ -456,5 +454,178 @@
         "type": "int"
       }
     }
-  }
+  },
+  "boardsTitleWithProfile": "Pranchas · {name}",
+  "@boardsTitleWithProfile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileDefaultName": "Perfil 1",
+  "profilesTitle": "Perfis",
+  "profilesButtonHint": "Trocar, criar, renomear ou excluir perfis",
+  "profileInUse": "Em uso",
+  "profileInUseAnnounce": "Em uso: {name}.",
+  "@profileInUseAnnounce": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNew": "Novo perfil",
+  "profileRename": "Renomear perfil",
+  "profileDelete": "Excluir perfil",
+  "profileNameLabel": "Nome ou código do perfil",
+  "profileNameHelp": "Use só um nome ou código, como “Casa” ou “A1”. Não use dados pessoais, como o nome completo de uma pessoa.",
+  "profileNameRequired": "Dê um nome ao perfil.",
+  "profileDeleteTitle": "Excluir perfil?",
+  "profileDeleteMessage": "O perfil “{name}” será excluído. {count, plural, =0{Ele não tem pranchas.} =1{A prancha dele e os cards dela também serão excluídos.} other{As {count} pranchas dele e os cards delas também serão excluídos.}} Isso não pode ser desfeito.",
+  "@profileDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileDeleteLast": "O último perfil não pode ser excluído.",
+  "boardFilesExportAllProfile": "Exportar todas as pranchas de “{name}”",
+  "@boardFilesExportAllProfile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commonClose": "Fechar",
+  "tutorialSkip": "Pular",
+  "tutorialNext": "Próximo",
+  "tutorialPrevious": "Voltar",
+  "tutorialStepOf": "Passo {current} de {total}",
+  "@tutorialStepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tutorialHelpTooltip": "Ajuda: como usar o Privox",
+  "tutorialSettingsButton": "Ver o tutorial",
+  "tutorialStep1Title": "Toque para falar",
+  "tutorialStep2Title": "Monte sua frase",
+  "tutorialStep3Title": "Proteja o modo de edição",
+  "tutorialStep4Title": "Crie e organize",
+  "tutorialStep5Title": "Imprima e guarde",
+  "tutorialStep6Title": "Ajuste o Privox para você",
+  "updateAvailable": "Há uma versão nova do Privox.",
+  "updateNow": "Atualizar",
+  "updateNotNow": "Agora não",
+  "updateDownloading": "Baixando a atualização. Você pode continuar usando o app.",
+  "updateReady": "Atualização baixada. Reinicie o Privox para concluir.",
+  "updateRestart": "Reiniciar",
+  "updateLater": "Depois",
+  "updateFailed": "Não foi possível atualizar agora. Você também pode atualizar pela Play Store.",
+  "backupMenu": "Backup de todos os perfis",
+  "backupBody": "{count, plural, =1{O arquivo terá o nome do perfil e as pranchas dele.} other{O arquivo terá os nomes dos {count} perfis e as pranchas de cada um.}} Ele não tem senha: guarde em local seguro. Para restaurar, use “Importar pranchas”.",
+  "@backupBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPhotos": "{count, plural, =1{Há 1 foto própria. Sem ela, o card volta só com o texto e o pictograma.} other{Há {count} fotos próprias. Sem elas, os cards voltam só com o texto e o pictograma.}}",
+  "@backupPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupSave": "Salvar backup",
+  "backupTooLargeBody": "Com as fotos, o backup passa do limite de tamanho. Sem elas, os cards voltam só com o texto e o pictograma.",
+  "backupSaved": "{count, plural, =1{Backup salvo com 1 perfil.} other{Backup salvo com {count} perfis.}}",
+  "@backupSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreTitle": "Restaurar backup?",
+  "backupRestoreBody": "{count, plural, =1{Este arquivo tem 1 perfil.} other{Este arquivo tem {count} perfis.}} Os perfis e as pranchas serão acrescentados. Nada do que já está neste aparelho é apagado.",
+  "@backupRestoreBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestore": "Restaurar",
+  "backupRestoring": "Restaurando o backup…",
+  "backupRestored": "{count, plural, =1{1 perfil restaurado.} other{{count} perfis restaurados.}}",
+  "@backupRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updateIndicator": "Há uma versão nova do Privox. Atualize no modo de edição.",
+  "tutorialStart": "Começar a usar",
+  "tutorialStep1Subtitle": "Um toque é suficiente para se comunicar.",
+  "tutorialStep1Item1Title": "Toque em um card",
+  "tutorialStep1Item1Body": "O Privox fala a palavra e adiciona o card à barra de frase, no alto da tela.",
+  "tutorialStep1Item2Title": "Explore outras pranchas",
+  "tutorialStep1Item2Body": "Alguns cards abrem outra prancha depois que a palavra é falada.",
+  "tutorialStep2Subtitle": "Os cards tocados aparecem na barra de frase.",
+  "tutorialStep2Item1Title": "Ouça a frase inteira",
+  "tutorialStep2Item1Body": "Toque no botão de falar para ouvir todos os cards da barra.",
+  "tutorialStep2Item2Title": "Apague com controle",
+  "tutorialStep2Item2Body": "Apague só a última palavra ou limpe toda a frase.",
+  "tutorialStep2Item3Title": "Mude a ordem",
+  "tutorialStep2Item3Body": "Arraste os cards na barra para reorganizar a frase.",
+  "tutorialStep3Subtitle": "Só quem desbloqueia pode criar ou editar.",
+  "tutorialStep3Item1Title": "Sem PIN",
+  "tutorialStep3Item1Body": "Segure o cadeado por 1,5 segundo para entrar no modo de edição.",
+  "tutorialStep3Item2Title": "Com PIN",
+  "tutorialStep3Item2Body": "Toque no cadeado e digite o código definido nos Ajustes.",
+  "tutorialStep3Item3Title": "Bloqueio automático",
+  "tutorialStep3Item3Body": "A edição trava após um tempo sem toques ou quando o app vai para segundo plano.",
+  "tutorialStep4Subtitle": "No modo de edição, deixe seus cards e pranchas do seu jeito.",
+  "tutorialStep4Item1Title": "Crie um card",
+  "tutorialStep4Item1Body": "Toque em + e use texto, pictograma do ARASAAC ou foto. Escolha também a cor e o tamanho.",
+  "tutorialStep4Item2Title": "Edite e mova",
+  "tutorialStep4Item2Body": "Toque no card para editar. Segure e arraste para mover; solte sobre outro card para trocar os dois de lugar.",
+  "tutorialStep4Item3Title": "Com leitor de tela",
+  "tutorialStep4Item3Body": "Use o botão “Mover…” no editor para mudar o card de posição.",
+  "tutorialStep5Subtitle": "Compartilhe suas pranchas e mantenha uma cópia de segurança.",
+  "tutorialStep5Item1Title": "No menu de cada prancha",
+  "tutorialStep5Item1Body": "Imprima, compartilhe em PDF ou exporte o arquivo da prancha.",
+  "tutorialStep5Item2Title": "Na lista de pranchas",
+  "tutorialStep5Item2Body": "Exporte todas as pranchas do perfil ou importe um arquivo. A importação só acrescenta conteúdo.",
+  "tutorialStep5Item3Title": "Faça uma cópia de segurança",
+  "tutorialStep5Item3Body": "Salve o “Backup de todos os perfis” e guarde o arquivo fora do aparelho.",
+  "tutorialStep6Subtitle": "Perfis, preferências e ajuda em um só lugar.",
+  "tutorialStep6Item1Title": "Um perfil para cada pessoa",
+  "tutorialStep6Item1Body": "No modo de edição, toque no título da lista para trocar ou criar perfis. Use apenas um nome ou código, sem dados pessoais.",
+  "tutorialStep6Item2Title": "Suas preferências",
+  "tutorialStep6Item2Body": "Nos Ajustes, configure tema, PIN, bloqueio automático e idioma.",
+  "tutorialStep6Item3Title": "Ajuda sempre disponível",
+  "tutorialStep6Item3Body": "Toque em ? para abrir este tutorial quando quiser.",
+  "tutorialStep6Item4Title": "Atualizações",
+  "tutorialStep6Item4Body": "Um ícone no alto da tela avisa que há versão nova. A atualização é feita no modo de edição.",
+  "tutorialWelcomeTitle": "Olá!\nQue bom ter você aqui.",
+  "tutorialWelcomeSubtitle": "O Privox ajuda você a se comunicar com imagens, palavras e voz.",
+  "tutorialWelcomeCardTitle": "Vamos começar, no seu ritmo?",
+  "tutorialWelcomeCardBody": "Este tutorial mostra os primeiros passos. Você pode voltar e rever cada explicação.",
+  "tutorialWelcomeButton": "Conhecer o Privox"
 }

@@ -156,9 +156,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cardSaving => 'Guardando…';
 
   @override
-  String get cardSymbolSectionTitle => 'Pictograma';
-
-  @override
   String get cardSymbolChoose => 'Elegir pictograma';
 
   @override
@@ -703,10 +700,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get boardFilesSectionTitle => 'Archivo de tableros';
 
   @override
-  String get boardFilesHelp =>
-      'Guarda una copia de los tableros en el dispositivo o en un servicio en la nube tuyo, o trae tableros desde un archivo. Importar solo añade: no se sustituye nada.';
-
-  @override
   String get boardFilesExportAll => 'Exportar todos los tableros';
 
   @override
@@ -896,4 +889,387 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String boardsTitleWithProfile(String name) {
+    return 'Tableros · $name';
+  }
+
+  @override
+  String get profileDefaultName => 'Perfil 1';
+
+  @override
+  String get profilesTitle => 'Perfiles';
+
+  @override
+  String get profilesButtonHint =>
+      'Cambiar, crear, renombrar o eliminar perfiles';
+
+  @override
+  String get profileInUse => 'En uso';
+
+  @override
+  String profileInUseAnnounce(String name) {
+    return 'En uso: $name.';
+  }
+
+  @override
+  String get profileNew => 'Nuevo perfil';
+
+  @override
+  String get profileRename => 'Renombrar perfil';
+
+  @override
+  String get profileDelete => 'Eliminar perfil';
+
+  @override
+  String get profileNameLabel => 'Nombre o código del perfil';
+
+  @override
+  String get profileNameHelp =>
+      'Usa solo un nombre o código, como “Casa” o “A1”. No uses datos personales, como el nombre completo de una persona.';
+
+  @override
+  String get profileNameRequired => 'Ponle un nombre al perfil.';
+
+  @override
+  String get profileDeleteTitle => '¿Eliminar perfil?';
+
+  @override
+  String profileDeleteMessage(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Sus $count tableros y las tarjetas de estos también se eliminarán.',
+      one: 'Su tablero y las tarjetas de este también se eliminarán.',
+      zero: 'No tiene tableros.',
+    );
+    return 'El perfil “$name” se eliminará. $_temp0 Esta acción no se puede deshacer.';
+  }
+
+  @override
+  String get profileDeleteLast => 'El último perfil no se puede eliminar.';
+
+  @override
+  String boardFilesExportAllProfile(String name) {
+    return 'Exportar todos los tableros de “$name”';
+  }
+
+  @override
+  String get commonClose => 'Cerrar';
+
+  @override
+  String get tutorialSkip => 'Omitir';
+
+  @override
+  String get tutorialNext => 'Siguiente';
+
+  @override
+  String get tutorialPrevious => 'Atrás';
+
+  @override
+  String tutorialStepOf(int current, int total) {
+    return 'Paso $current de $total';
+  }
+
+  @override
+  String get tutorialHelpTooltip => 'Ayuda: cómo usar Privox';
+
+  @override
+  String get tutorialSettingsButton => 'Ver el tutorial';
+
+  @override
+  String get tutorialStep1Title => 'Toca para hablar';
+
+  @override
+  String get tutorialStep2Title => 'Forma tu frase';
+
+  @override
+  String get tutorialStep3Title => 'Protege el modo de edición';
+
+  @override
+  String get tutorialStep4Title => 'Crea y organiza';
+
+  @override
+  String get tutorialStep5Title => 'Imprime y guarda';
+
+  @override
+  String get tutorialStep6Title => 'Ajusta Privox a tu gusto';
+
+  @override
+  String get updateAvailable => 'Hay una versión nueva de Privox.';
+
+  @override
+  String get updateNow => 'Actualizar';
+
+  @override
+  String get updateNotNow => 'Ahora no';
+
+  @override
+  String get updateDownloading =>
+      'Descargando la actualización. Puedes seguir usando la app.';
+
+  @override
+  String get updateReady =>
+      'Actualización descargada. Reinicia Privox para terminar.';
+
+  @override
+  String get updateRestart => 'Reiniciar';
+
+  @override
+  String get updateLater => 'Más tarde';
+
+  @override
+  String get updateFailed =>
+      'No se pudo actualizar ahora. También puedes actualizar desde Play Store.';
+
+  @override
+  String get backupMenu => 'Copia de seguridad de todos los perfiles';
+
+  @override
+  String backupBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'El archivo tendrá los nombres de los $count perfiles y los tableros de cada uno.',
+      one: 'El archivo tendrá el nombre del perfil y sus tableros.',
+    );
+    return '$_temp0 No tiene contraseña: guárdalo en un lugar seguro. Para restaurar, usa “Importar tableros”.';
+  }
+
+  @override
+  String backupPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Hay $count fotos propias. Sin ellas, las tarjetas vuelven solo con el texto y el pictograma.',
+      one: 'Hay 1 foto propia. Sin ella, la tarjeta vuelve solo con el texto y el pictograma.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupSave => 'Guardar copia';
+
+  @override
+  String get backupTooLargeBody =>
+      'Con las fotos, la copia supera el límite de tamaño. Sin ellas, las tarjetas vuelven solo con el texto y el pictograma.';
+
+  @override
+  String backupSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Copia guardada con $count perfiles.',
+      one: 'Copia guardada con 1 perfil.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupRestoreTitle => '¿Restaurar la copia?';
+
+  @override
+  String backupRestoreBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Este archivo tiene $count perfiles.',
+      one: 'Este archivo tiene 1 perfil.',
+    );
+    return '$_temp0 Los perfiles y los tableros se añadirán. No se borra nada de lo que ya está en este dispositivo.';
+  }
+
+  @override
+  String get backupRestore => 'Restaurar';
+
+  @override
+  String get backupRestoring => 'Restaurando la copia…';
+
+  @override
+  String backupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count perfiles restaurados.',
+      one: '1 perfil restaurado.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get updateIndicator =>
+      'Hay una versión nueva de Privox. Actualízala en el modo de edición.';
+
+  @override
+  String get tutorialStart => 'Empezar a usar';
+
+  @override
+  String get tutorialStep1Subtitle => 'Un toque basta para comunicarse.';
+
+  @override
+  String get tutorialStep1Item1Title => 'Toca una tarjeta';
+
+  @override
+  String get tutorialStep1Item1Body =>
+      'Privox dice la palabra y añade la tarjeta a la barra de frase, arriba.';
+
+  @override
+  String get tutorialStep1Item2Title => 'Explora otros tableros';
+
+  @override
+  String get tutorialStep1Item2Body =>
+      'Algunas tarjetas abren otro tablero después de decir la palabra.';
+
+  @override
+  String get tutorialStep2Subtitle =>
+      'Las tarjetas que tocas aparecen en la barra de frase.';
+
+  @override
+  String get tutorialStep2Item1Title => 'Escucha la frase completa';
+
+  @override
+  String get tutorialStep2Item1Body =>
+      'Toca el botón de hablar para oír todas las tarjetas de la barra.';
+
+  @override
+  String get tutorialStep2Item2Title => 'Borra con control';
+
+  @override
+  String get tutorialStep2Item2Body =>
+      'Borra solo la última palabra o toda la frase.';
+
+  @override
+  String get tutorialStep2Item3Title => 'Cambia el orden';
+
+  @override
+  String get tutorialStep2Item3Body =>
+      'Arrastra las tarjetas en la barra para reorganizar la frase.';
+
+  @override
+  String get tutorialStep3Subtitle =>
+      'Solo quien desbloquea puede crear o editar.';
+
+  @override
+  String get tutorialStep3Item1Title => 'Sin PIN';
+
+  @override
+  String get tutorialStep3Item1Body =>
+      'Mantén pulsado el candado 1,5 segundos para entrar en el modo de edición.';
+
+  @override
+  String get tutorialStep3Item2Title => 'Con PIN';
+
+  @override
+  String get tutorialStep3Item2Body =>
+      'Toca el candado y escribe el código definido en Ajustes.';
+
+  @override
+  String get tutorialStep3Item3Title => 'Bloqueo automático';
+
+  @override
+  String get tutorialStep3Item3Body =>
+      'La edición se bloquea tras un tiempo sin toques o cuando la app pasa a segundo plano.';
+
+  @override
+  String get tutorialStep4Subtitle =>
+      'En el modo de edición, deja tus tarjetas y tableros a tu manera.';
+
+  @override
+  String get tutorialStep4Item1Title => 'Crea una tarjeta';
+
+  @override
+  String get tutorialStep4Item1Body =>
+      'Toca + y usa texto, pictograma de ARASAAC o foto. Elige también el color y el tamaño.';
+
+  @override
+  String get tutorialStep4Item2Title => 'Edita y mueve';
+
+  @override
+  String get tutorialStep4Item2Body =>
+      'Toca la tarjeta para editarla. Mantén pulsado y arrastra para moverla; suéltala sobre otra para intercambiarlas.';
+
+  @override
+  String get tutorialStep4Item3Title => 'Con lector de pantalla';
+
+  @override
+  String get tutorialStep4Item3Body =>
+      'Usa el botón “Mover…” del editor para cambiar la tarjeta de posición.';
+
+  @override
+  String get tutorialStep5Subtitle =>
+      'Comparte tus tableros y conserva una copia de seguridad.';
+
+  @override
+  String get tutorialStep5Item1Title => 'En el menú de cada tablero';
+
+  @override
+  String get tutorialStep5Item1Body =>
+      'Imprime, comparte en PDF o exporta el archivo del tablero.';
+
+  @override
+  String get tutorialStep5Item2Title => 'En la lista de tableros';
+
+  @override
+  String get tutorialStep5Item2Body =>
+      'Exporta todos los tableros del perfil o importa un archivo. Importar solo añade contenido.';
+
+  @override
+  String get tutorialStep5Item3Title => 'Haz una copia de seguridad';
+
+  @override
+  String get tutorialStep5Item3Body =>
+      'Guarda la “Copia de todos los perfiles” y conserva el archivo fuera del dispositivo.';
+
+  @override
+  String get tutorialStep6Subtitle =>
+      'Perfiles, preferencias y ayuda en un solo lugar.';
+
+  @override
+  String get tutorialStep6Item1Title => 'Un perfil para cada persona';
+
+  @override
+  String get tutorialStep6Item1Body =>
+      'En el modo de edición, toca el título de la lista para cambiar o crear perfiles. Usa solo un nombre o código, sin datos personales.';
+
+  @override
+  String get tutorialStep6Item2Title => 'Tus preferencias';
+
+  @override
+  String get tutorialStep6Item2Body =>
+      'En Ajustes, configura tema, PIN, bloqueo automático e idioma.';
+
+  @override
+  String get tutorialStep6Item3Title => 'Ayuda siempre disponible';
+
+  @override
+  String get tutorialStep6Item3Body =>
+      'Toca ? para abrir este tutorial cuando quieras.';
+
+  @override
+  String get tutorialStep6Item4Title => 'Actualizaciones';
+
+  @override
+  String get tutorialStep6Item4Body =>
+      'Un icono en la parte de arriba avisa de una versión nueva. Se actualiza en el modo de edición.';
+
+  @override
+  String get tutorialWelcomeTitle => '¡Hola!\nQué bueno tenerte aquí.';
+
+  @override
+  String get tutorialWelcomeSubtitle =>
+      'Privox te ayuda a comunicarte con imágenes, palabras y voz.';
+
+  @override
+  String get tutorialWelcomeCardTitle => '¿Empezamos a tu ritmo?';
+
+  @override
+  String get tutorialWelcomeCardBody =>
+      'Este tutorial muestra los primeros pasos. Puedes volver y repasar cada explicación.';
+
+  @override
+  String get tutorialWelcomeButton => 'Conocer Privox';
 }

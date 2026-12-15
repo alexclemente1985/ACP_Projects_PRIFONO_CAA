@@ -156,9 +156,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get cardSaving => 'Salvando…';
 
   @override
-  String get cardSymbolSectionTitle => 'Pictograma';
-
-  @override
   String get cardSymbolChoose => 'Escolher pictograma';
 
   @override
@@ -701,10 +698,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get boardFilesSectionTitle => 'Arquivo de pranchas';
 
   @override
-  String get boardFilesHelp =>
-      'Guarde uma cópia das pranchas no aparelho ou em um serviço de nuvem seu, ou traga pranchas de um arquivo. Importar só acrescenta: nada é substituído.';
-
-  @override
   String get boardFilesExportAll => 'Exportar todas as pranchas';
 
   @override
@@ -893,4 +886,386 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String boardsTitleWithProfile(String name) {
+    return 'Pranchas · $name';
+  }
+
+  @override
+  String get profileDefaultName => 'Perfil 1';
+
+  @override
+  String get profilesTitle => 'Perfis';
+
+  @override
+  String get profilesButtonHint => 'Trocar, criar, renomear ou excluir perfis';
+
+  @override
+  String get profileInUse => 'Em uso';
+
+  @override
+  String profileInUseAnnounce(String name) {
+    return 'Em uso: $name.';
+  }
+
+  @override
+  String get profileNew => 'Novo perfil';
+
+  @override
+  String get profileRename => 'Renomear perfil';
+
+  @override
+  String get profileDelete => 'Excluir perfil';
+
+  @override
+  String get profileNameLabel => 'Nome ou código do perfil';
+
+  @override
+  String get profileNameHelp =>
+      'Use só um nome ou código, como “Casa” ou “A1”. Não use dados pessoais, como o nome completo de uma pessoa.';
+
+  @override
+  String get profileNameRequired => 'Dê um nome ao perfil.';
+
+  @override
+  String get profileDeleteTitle => 'Excluir perfil?';
+
+  @override
+  String profileDeleteMessage(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'As $count pranchas dele e os cards delas também serão excluídos.',
+      one: 'A prancha dele e os cards dela também serão excluídos.',
+      zero: 'Ele não tem pranchas.',
+    );
+    return 'O perfil “$name” será excluído. $_temp0 Isso não pode ser desfeito.';
+  }
+
+  @override
+  String get profileDeleteLast => 'O último perfil não pode ser excluído.';
+
+  @override
+  String boardFilesExportAllProfile(String name) {
+    return 'Exportar todas as pranchas de “$name”';
+  }
+
+  @override
+  String get commonClose => 'Fechar';
+
+  @override
+  String get tutorialSkip => 'Pular';
+
+  @override
+  String get tutorialNext => 'Próximo';
+
+  @override
+  String get tutorialPrevious => 'Voltar';
+
+  @override
+  String tutorialStepOf(int current, int total) {
+    return 'Passo $current de $total';
+  }
+
+  @override
+  String get tutorialHelpTooltip => 'Ajuda: como usar o Privox';
+
+  @override
+  String get tutorialSettingsButton => 'Ver o tutorial';
+
+  @override
+  String get tutorialStep1Title => 'Toque para falar';
+
+  @override
+  String get tutorialStep2Title => 'Monte sua frase';
+
+  @override
+  String get tutorialStep3Title => 'Proteja o modo de edição';
+
+  @override
+  String get tutorialStep4Title => 'Crie e organize';
+
+  @override
+  String get tutorialStep5Title => 'Imprima e guarde';
+
+  @override
+  String get tutorialStep6Title => 'Ajuste o Privox para você';
+
+  @override
+  String get updateAvailable => 'Há uma versão nova do Privox.';
+
+  @override
+  String get updateNow => 'Atualizar';
+
+  @override
+  String get updateNotNow => 'Agora não';
+
+  @override
+  String get updateDownloading =>
+      'Baixando a atualização. Você pode continuar usando o app.';
+
+  @override
+  String get updateReady =>
+      'Atualização baixada. Reinicie o Privox para concluir.';
+
+  @override
+  String get updateRestart => 'Reiniciar';
+
+  @override
+  String get updateLater => 'Depois';
+
+  @override
+  String get updateFailed =>
+      'Não foi possível atualizar agora. Você também pode atualizar pela Play Store.';
+
+  @override
+  String get backupMenu => 'Backup de todos os perfis';
+
+  @override
+  String backupBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'O arquivo terá os nomes dos $count perfis e as pranchas de cada um.',
+      one: 'O arquivo terá o nome do perfil e as pranchas dele.',
+    );
+    return '$_temp0 Ele não tem senha: guarde em local seguro. Para restaurar, use “Importar pranchas”.';
+  }
+
+  @override
+  String backupPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Há $count fotos próprias. Sem elas, os cards voltam só com o texto e o pictograma.',
+      one: 'Há 1 foto própria. Sem ela, o card volta só com o texto e o pictograma.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupSave => 'Salvar backup';
+
+  @override
+  String get backupTooLargeBody =>
+      'Com as fotos, o backup passa do limite de tamanho. Sem elas, os cards voltam só com o texto e o pictograma.';
+
+  @override
+  String backupSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Backup salvo com $count perfis.',
+      one: 'Backup salvo com 1 perfil.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupRestoreTitle => 'Restaurar backup?';
+
+  @override
+  String backupRestoreBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Este arquivo tem $count perfis.',
+      one: 'Este arquivo tem 1 perfil.',
+    );
+    return '$_temp0 Os perfis e as pranchas serão acrescentados. Nada do que já está neste aparelho é apagado.';
+  }
+
+  @override
+  String get backupRestore => 'Restaurar';
+
+  @override
+  String get backupRestoring => 'Restaurando o backup…';
+
+  @override
+  String backupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count perfis restaurados.',
+      one: '1 perfil restaurado.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get updateIndicator =>
+      'Há uma versão nova do Privox. Atualize no modo de edição.';
+
+  @override
+  String get tutorialStart => 'Começar a usar';
+
+  @override
+  String get tutorialStep1Subtitle =>
+      'Um toque é suficiente para se comunicar.';
+
+  @override
+  String get tutorialStep1Item1Title => 'Toque em um card';
+
+  @override
+  String get tutorialStep1Item1Body =>
+      'O Privox fala a palavra e adiciona o card à barra de frase, no alto da tela.';
+
+  @override
+  String get tutorialStep1Item2Title => 'Explore outras pranchas';
+
+  @override
+  String get tutorialStep1Item2Body =>
+      'Alguns cards abrem outra prancha depois que a palavra é falada.';
+
+  @override
+  String get tutorialStep2Subtitle =>
+      'Os cards tocados aparecem na barra de frase.';
+
+  @override
+  String get tutorialStep2Item1Title => 'Ouça a frase inteira';
+
+  @override
+  String get tutorialStep2Item1Body =>
+      'Toque no botão de falar para ouvir todos os cards da barra.';
+
+  @override
+  String get tutorialStep2Item2Title => 'Apague com controle';
+
+  @override
+  String get tutorialStep2Item2Body =>
+      'Apague só a última palavra ou limpe toda a frase.';
+
+  @override
+  String get tutorialStep2Item3Title => 'Mude a ordem';
+
+  @override
+  String get tutorialStep2Item3Body =>
+      'Arraste os cards na barra para reorganizar a frase.';
+
+  @override
+  String get tutorialStep3Subtitle =>
+      'Só quem desbloqueia pode criar ou editar.';
+
+  @override
+  String get tutorialStep3Item1Title => 'Sem PIN';
+
+  @override
+  String get tutorialStep3Item1Body =>
+      'Segure o cadeado por 1,5 segundo para entrar no modo de edição.';
+
+  @override
+  String get tutorialStep3Item2Title => 'Com PIN';
+
+  @override
+  String get tutorialStep3Item2Body =>
+      'Toque no cadeado e digite o código definido nos Ajustes.';
+
+  @override
+  String get tutorialStep3Item3Title => 'Bloqueio automático';
+
+  @override
+  String get tutorialStep3Item3Body =>
+      'A edição trava após um tempo sem toques ou quando o app vai para segundo plano.';
+
+  @override
+  String get tutorialStep4Subtitle =>
+      'No modo de edição, deixe seus cards e pranchas do seu jeito.';
+
+  @override
+  String get tutorialStep4Item1Title => 'Crie um card';
+
+  @override
+  String get tutorialStep4Item1Body =>
+      'Toque em + e use texto, pictograma do ARASAAC ou foto. Escolha também a cor e o tamanho.';
+
+  @override
+  String get tutorialStep4Item2Title => 'Edite e mova';
+
+  @override
+  String get tutorialStep4Item2Body =>
+      'Toque no card para editar. Segure e arraste para mover; solte sobre outro card para trocar os dois de lugar.';
+
+  @override
+  String get tutorialStep4Item3Title => 'Com leitor de tela';
+
+  @override
+  String get tutorialStep4Item3Body =>
+      'Use o botão “Mover…” no editor para mudar o card de posição.';
+
+  @override
+  String get tutorialStep5Subtitle =>
+      'Compartilhe suas pranchas e mantenha uma cópia de segurança.';
+
+  @override
+  String get tutorialStep5Item1Title => 'No menu de cada prancha';
+
+  @override
+  String get tutorialStep5Item1Body =>
+      'Imprima, compartilhe em PDF ou exporte o arquivo da prancha.';
+
+  @override
+  String get tutorialStep5Item2Title => 'Na lista de pranchas';
+
+  @override
+  String get tutorialStep5Item2Body =>
+      'Exporte todas as pranchas do perfil ou importe um arquivo. A importação só acrescenta conteúdo.';
+
+  @override
+  String get tutorialStep5Item3Title => 'Faça uma cópia de segurança';
+
+  @override
+  String get tutorialStep5Item3Body =>
+      'Salve o “Backup de todos os perfis” e guarde o arquivo fora do aparelho.';
+
+  @override
+  String get tutorialStep6Subtitle =>
+      'Perfis, preferências e ajuda em um só lugar.';
+
+  @override
+  String get tutorialStep6Item1Title => 'Um perfil para cada pessoa';
+
+  @override
+  String get tutorialStep6Item1Body =>
+      'No modo de edição, toque no título da lista para trocar ou criar perfis. Use apenas um nome ou código, sem dados pessoais.';
+
+  @override
+  String get tutorialStep6Item2Title => 'Suas preferências';
+
+  @override
+  String get tutorialStep6Item2Body =>
+      'Nos Ajustes, configure tema, PIN, bloqueio automático e idioma.';
+
+  @override
+  String get tutorialStep6Item3Title => 'Ajuda sempre disponível';
+
+  @override
+  String get tutorialStep6Item3Body =>
+      'Toque em ? para abrir este tutorial quando quiser.';
+
+  @override
+  String get tutorialStep6Item4Title => 'Atualizações';
+
+  @override
+  String get tutorialStep6Item4Body =>
+      'Um ícone no alto da tela avisa que há versão nova. A atualização é feita no modo de edição.';
+
+  @override
+  String get tutorialWelcomeTitle => 'Olá!\nQue bom ter você aqui.';
+
+  @override
+  String get tutorialWelcomeSubtitle =>
+      'O Privox ajuda você a se comunicar com imagens, palavras e voz.';
+
+  @override
+  String get tutorialWelcomeCardTitle => 'Vamos começar, no seu ritmo?';
+
+  @override
+  String get tutorialWelcomeCardBody =>
+      'Este tutorial mostra os primeiros passos. Você pode voltar e rever cada explicação.';
+
+  @override
+  String get tutorialWelcomeButton => 'Conhecer o Privox';
 }

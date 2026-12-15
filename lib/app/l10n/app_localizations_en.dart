@@ -155,9 +155,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardSaving => 'Saving…';
 
   @override
-  String get cardSymbolSectionTitle => 'Pictogram';
-
-  @override
   String get cardSymbolChoose => 'Choose pictogram';
 
   @override
@@ -698,10 +695,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boardFilesSectionTitle => 'Board file';
 
   @override
-  String get boardFilesHelp =>
-      'Keep a copy of your boards on this device or in a cloud service of yours, or bring in boards from a file. Importing only adds: nothing is replaced.';
-
-  @override
   String get boardFilesExportAll => 'Export all boards';
 
   @override
@@ -889,4 +882,384 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String boardsTitleWithProfile(String name) {
+    return 'Boards · $name';
+  }
+
+  @override
+  String get profileDefaultName => 'Profile 1';
+
+  @override
+  String get profilesTitle => 'Profiles';
+
+  @override
+  String get profilesButtonHint => 'Switch, create, rename or delete profiles';
+
+  @override
+  String get profileInUse => 'In use';
+
+  @override
+  String profileInUseAnnounce(String name) {
+    return 'In use: $name.';
+  }
+
+  @override
+  String get profileNew => 'New profile';
+
+  @override
+  String get profileRename => 'Rename profile';
+
+  @override
+  String get profileDelete => 'Delete profile';
+
+  @override
+  String get profileNameLabel => 'Profile name or code';
+
+  @override
+  String get profileNameHelp =>
+      'Use only a name or code, like “Home” or “A1”. Do not use personal data, such as a person’s full name.';
+
+  @override
+  String get profileNameRequired => 'Give the profile a name.';
+
+  @override
+  String get profileDeleteTitle => 'Delete profile?';
+
+  @override
+  String profileDeleteMessage(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Its $count boards and the cards on them will be deleted too.',
+      one: 'Its board and the cards on it will be deleted too.',
+      zero: 'It has no boards.',
+    );
+    return 'The profile “$name” will be deleted. $_temp0 This cannot be undone.';
+  }
+
+  @override
+  String get profileDeleteLast => 'The last profile cannot be deleted.';
+
+  @override
+  String boardFilesExportAllProfile(String name) {
+    return 'Export all boards in “$name”';
+  }
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get tutorialSkip => 'Skip';
+
+  @override
+  String get tutorialNext => 'Next';
+
+  @override
+  String get tutorialPrevious => 'Back';
+
+  @override
+  String tutorialStepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get tutorialHelpTooltip => 'Help: how to use Privox';
+
+  @override
+  String get tutorialSettingsButton => 'View the tutorial';
+
+  @override
+  String get tutorialStep1Title => 'Tap to speak';
+
+  @override
+  String get tutorialStep2Title => 'Build your sentence';
+
+  @override
+  String get tutorialStep3Title => 'Protect edit mode';
+
+  @override
+  String get tutorialStep4Title => 'Create and organize';
+
+  @override
+  String get tutorialStep5Title => 'Print and keep';
+
+  @override
+  String get tutorialStep6Title => 'Make Privox yours';
+
+  @override
+  String get updateAvailable => 'A new version of Privox is available.';
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
+  String get updateNotNow => 'Not now';
+
+  @override
+  String get updateDownloading =>
+      'Downloading the update. You can keep using the app.';
+
+  @override
+  String get updateReady => 'Update downloaded. Restart Privox to finish.';
+
+  @override
+  String get updateRestart => 'Restart';
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get updateFailed =>
+      'Could not update now. You can also update from the Play Store.';
+
+  @override
+  String get backupMenu => 'Back up all profiles';
+
+  @override
+  String backupBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The file will have the names of the $count profiles and each one’s boards.',
+      one: 'The file will have the profile’s name and its boards.',
+    );
+    return '$_temp0 It has no password: keep it somewhere safe. To restore it, use “Import boards”.';
+  }
+
+  @override
+  String backupPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'There are $count photos of your own. Without them, the cards come back with only the text and pictogram.',
+      one: 'There is 1 photo of your own. Without it, the card comes back with only the text and pictogram.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupSave => 'Save backup';
+
+  @override
+  String get backupTooLargeBody =>
+      'With the photos, the backup is over the size limit. Without them, the cards come back with only the text and pictogram.';
+
+  @override
+  String backupSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Backup saved with $count profiles.',
+      one: 'Backup saved with 1 profile.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupRestoreTitle => 'Restore backup?';
+
+  @override
+  String backupRestoreBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This file has $count profiles.',
+      one: 'This file has 1 profile.',
+    );
+    return '$_temp0 The profiles and boards will be added. Nothing already on this device is deleted.';
+  }
+
+  @override
+  String get backupRestore => 'Restore';
+
+  @override
+  String get backupRestoring => 'Restoring the backup…';
+
+  @override
+  String backupRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count profiles restored.',
+      one: '1 profile restored.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get updateIndicator =>
+      'A new version of Privox is available. Update it in edit mode.';
+
+  @override
+  String get tutorialStart => 'Start using';
+
+  @override
+  String get tutorialStep1Subtitle => 'One tap is enough to communicate.';
+
+  @override
+  String get tutorialStep1Item1Title => 'Tap a card';
+
+  @override
+  String get tutorialStep1Item1Body =>
+      'Privox says the word and adds the card to the sentence bar at the top.';
+
+  @override
+  String get tutorialStep1Item2Title => 'Explore other boards';
+
+  @override
+  String get tutorialStep1Item2Body =>
+      'Some cards open another board after the word is spoken.';
+
+  @override
+  String get tutorialStep2Subtitle =>
+      'The cards you tap appear in the sentence bar.';
+
+  @override
+  String get tutorialStep2Item1Title => 'Hear the whole sentence';
+
+  @override
+  String get tutorialStep2Item1Body =>
+      'Tap the speak button to hear every card in the bar.';
+
+  @override
+  String get tutorialStep2Item2Title => 'Delete with control';
+
+  @override
+  String get tutorialStep2Item2Body =>
+      'Delete just the last word or clear the whole sentence.';
+
+  @override
+  String get tutorialStep2Item3Title => 'Change the order';
+
+  @override
+  String get tutorialStep2Item3Body =>
+      'Drag the cards in the bar to rearrange the sentence.';
+
+  @override
+  String get tutorialStep3Subtitle =>
+      'Only whoever unlocks can create or edit.';
+
+  @override
+  String get tutorialStep3Item1Title => 'Without a PIN';
+
+  @override
+  String get tutorialStep3Item1Body =>
+      'Hold the lock for 1.5 seconds to enter edit mode.';
+
+  @override
+  String get tutorialStep3Item2Title => 'With a PIN';
+
+  @override
+  String get tutorialStep3Item2Body =>
+      'Tap the lock and enter the code set in Settings.';
+
+  @override
+  String get tutorialStep3Item3Title => 'Automatic lock';
+
+  @override
+  String get tutorialStep3Item3Body =>
+      'Editing locks after a while without touches or when the app goes to the background.';
+
+  @override
+  String get tutorialStep4Subtitle =>
+      'In edit mode, make your cards and boards your own.';
+
+  @override
+  String get tutorialStep4Item1Title => 'Create a card';
+
+  @override
+  String get tutorialStep4Item1Body =>
+      'Tap + and use text, an ARASAAC pictogram or a photo. Choose the color and size too.';
+
+  @override
+  String get tutorialStep4Item2Title => 'Edit and move';
+
+  @override
+  String get tutorialStep4Item2Body =>
+      'Tap the card to edit it. Press and drag to move it; drop it on another card to swap the two.';
+
+  @override
+  String get tutorialStep4Item3Title => 'With a screen reader';
+
+  @override
+  String get tutorialStep4Item3Body =>
+      'Use the “Move…” button in the editor to change the card\'s position.';
+
+  @override
+  String get tutorialStep5Subtitle =>
+      'Share your boards and keep a safety copy.';
+
+  @override
+  String get tutorialStep5Item1Title => 'In each board\'s menu';
+
+  @override
+  String get tutorialStep5Item1Body =>
+      'Print, share as PDF or export the board file.';
+
+  @override
+  String get tutorialStep5Item2Title => 'In the board list';
+
+  @override
+  String get tutorialStep5Item2Body =>
+      'Export all boards of the profile or import a file. Importing only adds content.';
+
+  @override
+  String get tutorialStep5Item3Title => 'Make a safety copy';
+
+  @override
+  String get tutorialStep5Item3Body =>
+      'Save the “Backup of all profiles” and keep the file outside the device.';
+
+  @override
+  String get tutorialStep6Subtitle =>
+      'Profiles, preferences and help in one place.';
+
+  @override
+  String get tutorialStep6Item1Title => 'One profile for each person';
+
+  @override
+  String get tutorialStep6Item1Body =>
+      'In edit mode, tap the list title to switch or create profiles. Use only a name or code, no personal data.';
+
+  @override
+  String get tutorialStep6Item2Title => 'Your preferences';
+
+  @override
+  String get tutorialStep6Item2Body =>
+      'In Settings, set up theme, PIN, automatic lock and language.';
+
+  @override
+  String get tutorialStep6Item3Title => 'Help always at hand';
+
+  @override
+  String get tutorialStep6Item3Body =>
+      'Tap ? to open this tutorial whenever you want.';
+
+  @override
+  String get tutorialStep6Item4Title => 'Updates';
+
+  @override
+  String get tutorialStep6Item4Body =>
+      'An icon at the top of the screen tells you about a new version. Update it in edit mode.';
+
+  @override
+  String get tutorialWelcomeTitle => 'Hello!\nGreat to have you here.';
+
+  @override
+  String get tutorialWelcomeSubtitle =>
+      'Privox helps you communicate with pictures, words and voice.';
+
+  @override
+  String get tutorialWelcomeCardTitle => 'Shall we start, at your own pace?';
+
+  @override
+  String get tutorialWelcomeCardBody =>
+      'This tutorial shows the first steps. You can go back and review each explanation.';
+
+  @override
+  String get tutorialWelcomeButton => 'Discover Privox';
 }
