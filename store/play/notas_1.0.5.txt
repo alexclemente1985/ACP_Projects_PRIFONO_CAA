@@ -1,0 +1,4 @@
+<pt-BR>
+Novidades desta versão:
+• Ajustes internos de compatibilidade com versões futuras do Android.
+</pt-BR>

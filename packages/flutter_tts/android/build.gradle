@@ -1,0 +1,53 @@
+// ACP Projects (ADR-078): cópia local do flutter_tts 4.2.5 migrada para o
+// Kotlin embutido, seguindo o guia do Flutter para autores de plugin.
+// Diferenças em relação ao original da 4.2.5:
+//  - sem o bloco buildscript (AGP 8.13.0 e KGP 2.2.20 próprios, que não
+//    combinam com o AGP 9.1.0 e o KGP 2.4.0 do app);
+//  - sem `apply plugin: 'kotlin-android'` e sem `kotlinOptions`: o jvmTarget
+//    vai em `kotlin { compilerOptions { } }`;
+//  - sem a dependência explícita do kotlin-stdlib (vem com o Kotlin do app);
+//  - sem `rootProject.allprojects { repositories }`: o projeto raiz do app já
+//    declara google() e mavenCentral().
+// O resto é igual ao original.
+def args = ["-Xlint:deprecation"]
+
+group 'com.eyedeadevelopment.fluttertts'
+version '1.0-SNAPSHOT'
+
+project.getTasks().withType(JavaCompile).configureEach {
+    options.compilerArgs.addAll(args)
+}
+
+apply plugin: 'com.android.library'
+
+android {
+    compileSdk 36
+    if (project.android.hasProperty("namespace")) {
+        namespace 'com.eyedeadevelopment.fluttertts'
+    }
+
+    defaultConfig {
+        minSdkVersion 24
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    lintOptions {
+        disable 'InvalidPackage'
+        disable 'GradleDependency'
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
+    }
+}
+
+repositories {
+    mavenCentral()
+}
