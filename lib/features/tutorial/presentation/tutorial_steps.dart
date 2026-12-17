@@ -29,7 +29,14 @@ class TutorialStep {
 }
 
 /// O roteiro, na ordem em que aparece.
-List<TutorialStep> tutorialSteps(AppLocalizations l10n) {
+///
+/// [withUpdates]: inclui o cartão "Atualizações" do passo 6. O aviso de versão
+/// nova existe só no Android (pelo Google Play, ADR-073), então no iOS o
+/// cartão fica de fora (ADR-079); o iOS tem 3 cartões no passo 6.
+List<TutorialStep> tutorialSteps(
+  AppLocalizations l10n, {
+  bool withUpdates = true,
+}) {
   return [
     TutorialStep(
       art: const [Icons.touch_app, Icons.volume_up],
@@ -156,11 +163,12 @@ List<TutorialStep> tutorialSteps(AppLocalizations l10n) {
           l10n.tutorialStep6Item3Title,
           l10n.tutorialStep6Item3Body,
         ),
-        TutorialItem(
-          Icons.system_update,
-          l10n.tutorialStep6Item4Title,
-          l10n.tutorialStep6Item4Body,
-        ),
+        if (withUpdates)
+          TutorialItem(
+            Icons.system_update,
+            l10n.tutorialStep6Item4Title,
+            l10n.tutorialStep6Item4Body,
+          ),
       ],
     ),
   ];

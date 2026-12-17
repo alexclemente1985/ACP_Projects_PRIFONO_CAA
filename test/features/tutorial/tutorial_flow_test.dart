@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart'
+    show debugDefaultTargetPlatformOverride;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -17,6 +19,7 @@ import 'package:prifono_caa/features/settings/settings_controller.dart';
 import 'package:prifono_caa/features/symbols/data/arasaac_provider.dart';
 import 'package:prifono_caa/features/symbols/data/symbol_image_store.dart';
 import 'package:prifono_caa/features/tutorial/presentation/tutorial_page.dart';
+import 'package:prifono_caa/features/tutorial/presentation/tutorial_steps.dart';
 
 import '../../support/pump_editing_app.dart';
 import '../../support/unlock_edit_mode.dart';
@@ -306,6 +309,50 @@ void main() {
     test('cita o backup geral e o aviso de atualização como no app', () {
       expect(_pt.tutorialStep5Item3Body, contains(_pt.backupMenu));
       expect(_pt.tutorialStep6Item4Body, contains('modo de edição'));
+    });
+  });
+
+  group('plataforma (ADR-079)', () {
+    test('sem atualizações, o passo 6 perde só o último cartão', () {
+      final com = tutorialSteps(_pt);
+      final sem = tutorialSteps(_pt, withUpdates: false);
+
+      expect(sem.length, com.length);
+      for (var i = 0; i < sem.length - 1; i++) {
+        expect(
+          sem[i].items.length,
+          com[i].items.length,
+          reason: 'passo ${i + 1}',
+        );
+      }
+      expect(sem.last.items.length, com.last.items.length - 1);
+      expect(
+        sem.last.items.map((item) => item.title),
+        isNot(contains(_pt.tutorialStep6Item4Title)),
+      );
+    });
+
+    testWidgets('no iPhone o passo 6 não tem o cartão "Atualizações"', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      try {
+        await _pumpFirstRun(tester);
+        await _start(tester);
+        for (var step = 1; step < _steps; step++) {
+          await _next(tester);
+        }
+
+        expect(find.text(_stepOf(_steps)), findsOneWidget);
+        expect(find.text(_titles[_steps - 1]), findsOneWidget);
+        for (final title in _cards[_steps - 1].take(3)) {
+          expect(find.text(title), findsOneWidget);
+        }
+        expect(find.text(_pt.tutorialStep6Item4Title), findsNothing);
+        expect(find.text(_pt.tutorialStep6Item4Body), findsNothing);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
     });
   });
 

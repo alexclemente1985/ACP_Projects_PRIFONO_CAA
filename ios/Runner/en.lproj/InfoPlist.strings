@@ -1,0 +1,4 @@
+/* Privox system texts (ADR-079). English. */
+"CFBundleDisplayName" = "Privox";
+"NSCameraUsageDescription" = "Privox uses the camera so you can take a photo for a card. The photo stays only on this device.";
+"NSPhotoLibraryUsageDescription" = "Privox shows your photos so you can choose the image for a card. The chosen photo stays only on this device.";

@@ -80,8 +80,13 @@ class _TutorialPageState extends State<TutorialPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final steps = tutorialSteps(l10n);
-    final colors = _TutorialColors(Theme.of(context));
+    final theme = Theme.of(context);
+    // O cartão "Atualizações" só vale no Android (ADR-073 e 079).
+    final steps = tutorialSteps(
+      l10n,
+      withUpdates: theme.platform == TargetPlatform.android,
+    );
+    final colors = _TutorialColors(theme);
     // A página 0 são as boas-vindas; o passo N é a página N.
     final welcome = _index == 0;
     final last = _index == steps.length;

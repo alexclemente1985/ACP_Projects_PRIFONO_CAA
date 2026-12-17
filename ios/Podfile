@@ -1,5 +1,6 @@
-# Uncomment this line to define a global platform for your project
-# platform :ios, '15.0'
+# Piso do iOS do Privox: 15.0 (ADR-079). Mesmo valor do IPHONEOS_DEPLOYMENT_TARGET
+# do projeto Xcode; o Flutter também não vai abaixo disso.
+platform :ios, '15.0'
 
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
