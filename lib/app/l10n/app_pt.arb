@@ -13,6 +13,17 @@
   "languageAutomatic": "Automático",
   "languageHelp": "O idioma vale para o app, para a busca de pictogramas e para a voz.",
   "creditsButton": "Sobre e créditos",
+  "settingsVersion": "Versão {version} ({build})",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "int"
+      }
+    }
+  },
   "boardsTitle": "Pranchas",
   "boardsEmptyTitle": "Nenhuma prancha ainda",
   "boardsEmptyMessage": "Crie a sua primeira prancha de comunicação.",
@@ -156,8 +167,22 @@
   "creditsPrivacyBody": "Ao buscar pictogramas, a palavra digitada e o endereço IP do aparelho são enviados aos servidores do ARASAAC. O app não envia dados pessoais nem usa conta. Os pictogramas que você escolhe ficam salvos no aparelho para funcionar sem internet.",
   "aboutTagline": "Pranchas de comunicação gratuitas, sem conta e sem anúncios.",
   "aboutMakersTitle": "Quem faz o Privox",
-  "aboutMadeBy": "Desenvolvido por ACP Projects.",
-  "aboutClinic": "Em parceria com o consultório PRIFONO, da fonoaudióloga Priscilla de Sá.",
+  "aboutMadeBy": "Desenvolvido por ACP Projects ({url}).",
+  "@aboutMadeBy": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutClinic": "Em parceria com o consultório PRIFONO, da fonoaudióloga Priscilla de Sá CRFa 1-16134 ({url}).",
+  "@aboutClinic": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
   "aboutPolicyTitle": "Política de privacidade",
   "aboutPolicyBody": "A política de privacidade completa fica neste endereço:",
   "sentenceBarLabel": "Frase",

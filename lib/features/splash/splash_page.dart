@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:prifono_caa/app/app_scope.dart';
+import 'package:prifono_caa/app/app_version.dart';
 import 'package:prifono_caa/app/l10n/app_localizations.dart';
 import 'package:prifono_caa/app/navigation.dart';
 import 'package:prifono_caa/app/theme/brand_tokens.dart';
@@ -94,6 +95,22 @@ class _SplashPageState extends State<SplashPage>
     final theme = Theme.of(context);
 
     return Scaffold(
+      // Versão discreta no rodapé (E15-3). Fora do leitor de tela: ele já
+      // lê o nome do app e a ação de pular; a versão está nos Ajustes.
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: ExcludeSemantics(
+            child: Text(
+              'v$appVersionName',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ),
+      ),
       // Um nó só para o leitor de tela: nome do app + ação de pular. O
       // GestureDetector fica sem semântica própria (excludeSemantics).
       body: Semantics(
