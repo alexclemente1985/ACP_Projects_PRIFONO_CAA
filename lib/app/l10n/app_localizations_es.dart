@@ -50,6 +50,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get creditsButton => 'Acerca de y créditos';
 
   @override
+  String settingsVersion(String version, int build) {
+    return 'Versión $version ($build)';
+  }
+
+  @override
   String get boardsTitle => 'Tableros';
 
   @override
@@ -354,11 +359,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutMakersTitle => 'Quién hace Privox';
 
   @override
-  String get aboutMadeBy => 'Desarrollado por ACP Projects.';
+  String aboutMadeBy(String url) {
+    return 'Desarrollado por ACP Projects ($url).';
+  }
 
   @override
-  String get aboutClinic =>
-      'En colaboración con la consulta PRIFONO, de la logopeda Priscilla de Sá.';
+  String aboutClinic(String url) {
+    return 'En colaboración con la consulta PRIFONO, de la logopeda Priscilla de Sá CRFa 1-16134 ($url).';
+  }
 
   @override
   String get aboutPolicyTitle => 'Política de privacidad';

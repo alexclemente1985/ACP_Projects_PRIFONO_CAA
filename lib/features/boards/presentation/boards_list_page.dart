@@ -332,6 +332,10 @@ class _BoardsListPageState extends State<BoardsListPage> {
       ),
       floatingActionButton: editing
           ? FloatingActionButton.extended(
+              // Sem Hero (ADR-082): com a lista coberta, travar e destravar
+              // a edição deixa dois FABs na árvore e a tag padrão se repete,
+              // o que quebra a volta de tela.
+              heroTag: null,
               onPressed: _create,
               icon: const Icon(Icons.add),
               label: Text(l10n.boardNew),

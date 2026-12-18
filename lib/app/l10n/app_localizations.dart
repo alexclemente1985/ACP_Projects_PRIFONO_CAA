@@ -178,6 +178,12 @@ abstract class AppLocalizations {
   /// **'Sobre e créditos'**
   String get creditsButton;
 
+  /// No description provided for @settingsVersion.
+  ///
+  /// In pt, this message translates to:
+  /// **'Versão {version} ({build})'**
+  String settingsVersion(String version, int build);
+
   /// No description provided for @boardsTitle.
   ///
   /// In pt, this message translates to:
@@ -667,14 +673,14 @@ abstract class AppLocalizations {
   /// No description provided for @aboutMadeBy.
   ///
   /// In pt, this message translates to:
-  /// **'Desenvolvido por ACP Projects.'**
-  String get aboutMadeBy;
+  /// **'Desenvolvido por ACP Projects ({url}).'**
+  String aboutMadeBy(String url);
 
   /// No description provided for @aboutClinic.
   ///
   /// In pt, this message translates to:
-  /// **'Em parceria com o consultório PRIFONO, da fonoaudióloga Priscilla de Sá.'**
-  String get aboutClinic;
+  /// **'Em parceria com o consultório PRIFONO, da fonoaudióloga Priscilla de Sá CRFa 1-16134 ({url}).'**
+  String aboutClinic(String url);
 
   /// No description provided for @aboutPolicyTitle.
   ///

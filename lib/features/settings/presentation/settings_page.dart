@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:prifono_caa/app/app_scope.dart';
+import 'package:prifono_caa/app/app_version.dart';
 import 'package:prifono_caa/app/l10n/app_localizations.dart';
 import 'package:prifono_caa/features/about/credits_page.dart';
 import 'package:prifono_caa/features/pin/presentation/pin_flows.dart';
@@ -204,6 +205,13 @@ class SettingsPage extends StatelessWidget {
                   MaterialPageRoute<void>(builder: (_) => const CreditsPage()),
                 ),
                 child: Text(l10n.creditsButton),
+              ),
+              const SizedBox(height: 24),
+              Center(
+                child: Text(
+                  l10n.settingsVersion(appVersionName, appBuildNumber),
+                  style: textTheme.bodyMedium,
+                ),
               ),
             ],
           ),

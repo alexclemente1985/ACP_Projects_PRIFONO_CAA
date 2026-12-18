@@ -20,6 +20,12 @@ class CreditsPage extends StatelessWidget {
   // TODO(privox-site): publicar a página em privox.com.br antes da beta.
   static const String privacyPolicyUrl = 'privox.com.br/privacidade';
 
+  /// Sites de quem faz o app, escritos por extenso dentro das frases de
+  /// "Quem faz o Privox" e só como texto selecionável (ADR-083). Sem link
+  /// clicável pelo mesmo motivo da política: nenhum pacote novo.
+  static const String makerSiteUrl = 'https://acpsoftwareprojects.com.br/';
+  static const String clinicSiteUrl = 'https://fgaprisouzadesa.com.br/';
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -56,7 +62,10 @@ class CreditsPage extends StatelessWidget {
                   // enviada ao ARASAAC e antes da beta.
                   _Section(
                     title: l10n.aboutMakersTitle,
-                    paragraphs: [l10n.aboutMadeBy, l10n.aboutClinic],
+                    paragraphs: [
+                      l10n.aboutMadeBy(makerSiteUrl),
+                      l10n.aboutClinic(clinicSiteUrl),
+                    ],
                   ),
                   const SizedBox(height: 16),
                   _Section(
